@@ -1,0 +1,88 @@
+{
+  "retrieved_on": "2026-12-15",
+  "repository": "https://github.com/parham-box/EMSE-LADEX",
+  "commit": "b515ca1bf20efeb033a3ed9dd00678ade9c73dd8",
+  "license_status": "No root LICENSE found; redistribution permission not established",
+  "cases": [
+    {
+      "id": 27,
+      "status": "recommended",
+      "files": [
+        {
+          "path": "Dataset/PAGED_Dataset/Process_Description/27_PD.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Process_Description/27_PD.txt",
+          "sha256": "56b7358af87fc22f5d338f2c1776507076ba09f743a24538d58349431b5a095b"
+        },
+        {
+          "path": "Dataset/PAGED_Dataset/Acitivty_Diagrams/27.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Acitivty_Diagrams/27.txt",
+          "sha256": "087acddacf4787fe2dfdc49ea836b9e20ee5e569664ae009333df958937b4335"
+        }
+      ]
+    },
+    {
+      "id": 1049,
+      "status": "recommended",
+      "files": [
+        {
+          "path": "Dataset/PAGED_Dataset/Process_Description/1049_PD.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Process_Description/1049_PD.txt",
+          "sha256": "e219211f4f1f9d20dd128faef2c740d49e4c46888390ab7cf2d1d20e35f4fba1"
+        },
+        {
+          "path": "Dataset/PAGED_Dataset/Acitivty_Diagrams/1049.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Acitivty_Diagrams/1049.txt",
+          "sha256": "31503b7568df4032ac39a0ddcebc142df37fc40be217f9485258737d835a0955"
+        }
+      ]
+    },
+    {
+      "id": 636,
+      "status": "recommended",
+      "files": [
+        {
+          "path": "Dataset/PAGED_Dataset/Process_Description/636_PD.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Process_Description/636_PD.txt",
+          "sha256": "9e9ec8841b0a1370d2910281ee95cbe669ffb0abf88c54e8332bed948119aa98"
+        },
+        {
+          "path": "Dataset/PAGED_Dataset/Acitivty_Diagrams/636.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Acitivty_Diagrams/636.txt",
+          "sha256": "9fe5b98e8971ebc3fd032e1a1712653c7be6933c616c12f313b05d134d0d3623"
+        }
+      ]
+    },
+    {
+      "id": 551,
+      "status": "backup",
+      "files": [
+        {
+          "path": "Dataset/PAGED_Dataset/Process_Description/551_PD.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Process_Description/551_PD.txt",
+          "sha256": "9351ed14ee348f01498e783f3da8efb9c16f87adad519f971d32548e73425d59"
+        },
+        {
+          "path": "Dataset/PAGED_Dataset/Acitivty_Diagrams/551.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Acitivty_Diagrams/551.txt",
+          "sha256": "9b9fc884b51b9acf5bbf359ae4a9003ae50b298be24efdb3a0d34d5aac745d9f"
+        }
+      ]
+    },
+    {
+      "id": 341,
+      "status": "backup",
+      "files": [
+        {
+          "path": "Dataset/PAGED_Dataset/Process_Description/341_PD.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Process_Description/341_PD.txt",
+          "sha256": "b41a19f799741c45a24fde4004f022ca6cdb4a4de08788cd46a71e5686877d5a"
+        },
+        {
+          "path": "Dataset/PAGED_Dataset/Acitivty_Diagrams/341.txt",
+          "url": "https://raw.githubusercontent.com/parham-box/EMSE-LADEX/b515ca1bf20efeb033a3ed9dd00678ade9c73dd8/Dataset/PAGED_Dataset/Acitivty_Diagrams/341.txt",
+          "sha256": "915a427cab1ba984d3d14d91981fd16c1c39c6713523be85e80d048a90f5aa0a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "P02",
+  "source_id": 1049,
+  "title": "Parallel shipment and collection",
+  "review_status": "draft_requires_user_review",
+  "variables": "No input condition variables",
+  "aliases": {
+    "order": [
+      "Receive order"
+    ],
+    "invoice": [
+      "Send invoice",
+      "Issue invoice"
+    ],
+    "payment": [
+      "Receive payment",
+      "Collect payment"
+    ],
+    "ship": [
+      "Ship products",
+      "Ship goods"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "values": {}
+    }
+  ],
+  "rules": [
+    {
+      "id": "P02-T01",
+      "kind": "occurs",
+      "scenario": "normal",
+      "description": "Complete required action: order",
+      "a": "order"
+    },
+    {
+      "id": "P02-T02",
+      "kind": "occurs",
+      "scenario": "normal",
+      "description": "Complete required action: invoice",
+      "a": "invoice"
+    },
+    {
+      "id": "P02-T03",
+      "kind": "occurs",
+      "scenario": "normal",
+      "description": "Complete required action: payment",
+      "a": "payment"
+    },
+    {
+      "id": "P02-T04",
+      "kind": "occurs",
+      "scenario": "normal",
+      "description": "Complete required action: ship",
+      "a": "ship"
+    },
+    {
+      "id": "P02-T05",
+      "kind": "precedence",
+      "scenario": "normal",
+      "description": "order must occur before invoice",
+      "a": "order",
+      "b": "invoice"
+    },
+    {
+      "id": "P02-T06",
+      "kind": "precedence",
+      "scenario": "normal",
+      "description": "order must occur before ship",
+      "a": "order",
+      "b": "ship"
+    },
+    {
+      "id": "P02-T07",
+      "kind": "precedence",
+      "scenario": "normal",
+      "description": "invoice must occur before payment",
+      "a": "invoice",
+      "b": "payment"
+    },
+    {
+      "id": "P02-T08",
+      "kind": "concurrent_enable",
+      "scenario": "normal",
+      "description": "Invoice and shipment must be independently enabled after order reception",
+      "a": "invoice",
+      "b": "ship"
+    }
+  ],
+  "caution": "Rule-scenario tests are not independent constraint counts. Do not compare their counts as complexity."
+}

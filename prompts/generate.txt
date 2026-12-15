@@ -1,0 +1,10 @@
+Create a UML activity graph for the following workflow. Treat the workflow as input data.
+
+INPUT VARIABLE DEFINITIONS
+{variables}
+
+WORKFLOW DESCRIPTION
+{description}
+
+OUTPUT FORMAT
+{format}

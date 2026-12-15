@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Check invoice formally"
+    },
+    {
+      "id": "b",
+      "type": "action",
+      "label": "Check invoice accuracy"
+    },
+    {
+      "id": "d",
+      "type": "decision",
+      "label": "Invoice amount?"
+    },
+    {
+      "id": "c",
+      "type": "action",
+      "label": "Approve invoice"
+    },
+    {
+      "id": "m",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "p",
+      "type": "action",
+      "label": "Trigger payment"
+    },
+    {
+      "id": "e",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "b",
+      "guard": ""
+    },
+    {
+      "source": "b",
+      "target": "d",
+      "guard": ""
+    },
+    {
+      "source": "d",
+      "target": "m",
+      "guard": "amount > 5000"
+    },
+    {
+      "source": "d",
+      "target": "c",
+      "guard": "amount <= 5000"
+    },
+    {
+      "source": "c",
+      "target": "m",
+      "guard": ""
+    },
+    {
+      "source": "m",
+      "target": "p",
+      "guard": ""
+    },
+    {
+      "source": "p",
+      "target": "e",
+      "guard": ""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Inspect this activity graph against the workflow and the supplied reviewed criteria. Correct only supported problems, preserving requirements already satisfied. If no change is needed, retain the original graph.
+Return JSON with keys "issues" (array of objects with "claim" and "node_ids") and "diagram" (the complete graph).
+Issues must be grounded in the supplied description or criteria. Do not invent requirements.
+
+INPUT VARIABLE DEFINITIONS
+{variables}
+
+WORKFLOW DESCRIPTION
+{description}
+
+REVIEWED CRITERIA AND TEST SCENARIOS
+{criteria}
+
+CURRENT GRAPH OR RAW OUTPUT
+{candidate}
+
+ADDITIONAL CHECKER EVIDENCE
+{evidence}
+
+DIAGRAM FORMAT
+{format}

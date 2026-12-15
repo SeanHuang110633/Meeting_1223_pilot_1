@@ -1,0 +1,348 @@
+{
+  "id": "P03",
+  "source_id": 636,
+  "title": "Expense rework loop",
+  "review_status": "draft_requires_user_review",
+  "variables": "approved: boolean result of the current request review; may change after rework",
+  "aliases": {
+    "enter": [
+      "Enter expenses",
+      "Input expenses"
+    ],
+    "sheet": [
+      "Generate spreadsheet",
+      "Create spreadsheet"
+    ],
+    "review": [
+      "Review request",
+      "Approve or disapprove request"
+    ],
+    "pay": [
+      "Payout expenses",
+      "Pay expenses"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "first_approval",
+      "values": {},
+      "sequences": {
+        "approved": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "one_rejection",
+      "values": {},
+      "sequences": {
+        "approved": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "two_rejections",
+      "values": {},
+      "sequences": {
+        "approved": [
+          false,
+          false,
+          true
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P03-T01",
+      "kind": "occurs",
+      "scenario": "first_approval",
+      "description": "Complete required action: enter",
+      "a": "enter"
+    },
+    {
+      "id": "P03-T02",
+      "kind": "occurs",
+      "scenario": "first_approval",
+      "description": "Complete required action: sheet",
+      "a": "sheet"
+    },
+    {
+      "id": "P03-T03",
+      "kind": "occurs",
+      "scenario": "first_approval",
+      "description": "Complete required action: review",
+      "a": "review"
+    },
+    {
+      "id": "P03-T04",
+      "kind": "occurs",
+      "scenario": "first_approval",
+      "description": "Complete required action: pay",
+      "a": "pay"
+    },
+    {
+      "id": "P03-T05",
+      "kind": "precedence",
+      "scenario": "first_approval",
+      "description": "enter must occur before sheet",
+      "a": "enter",
+      "b": "sheet"
+    },
+    {
+      "id": "P03-T06",
+      "kind": "precedence",
+      "scenario": "first_approval",
+      "description": "sheet must occur before review",
+      "a": "sheet",
+      "b": "review"
+    },
+    {
+      "id": "P03-T07",
+      "kind": "precedence",
+      "scenario": "first_approval",
+      "description": "review must occur before pay",
+      "a": "review",
+      "b": "pay"
+    },
+    {
+      "id": "P03-T08",
+      "kind": "count",
+      "scenario": "first_approval",
+      "description": "Expected executions under this approval sequence: enter",
+      "a": "enter",
+      "n": 1
+    },
+    {
+      "id": "P03-T09",
+      "kind": "count",
+      "scenario": "first_approval",
+      "description": "Expected executions under this approval sequence: sheet",
+      "a": "sheet",
+      "n": 1
+    },
+    {
+      "id": "P03-T10",
+      "kind": "count",
+      "scenario": "first_approval",
+      "description": "Expected executions under this approval sequence: review",
+      "a": "review",
+      "n": 1
+    },
+    {
+      "id": "P03-T11",
+      "kind": "per_cycle",
+      "scenario": "first_approval",
+      "description": "Every expense entry traverses spreadsheet generation and review",
+      "a": "enter",
+      "segment": [
+        "enter",
+        "sheet",
+        "review"
+      ]
+    },
+    {
+      "id": "P03-T12",
+      "kind": "count",
+      "scenario": "first_approval",
+      "description": "Exactly one payout after final approval",
+      "a": "pay",
+      "n": 1
+    },
+    {
+      "id": "P03-T13",
+      "kind": "occurs",
+      "scenario": "one_rejection",
+      "description": "Complete required action: enter",
+      "a": "enter"
+    },
+    {
+      "id": "P03-T14",
+      "kind": "occurs",
+      "scenario": "one_rejection",
+      "description": "Complete required action: sheet",
+      "a": "sheet"
+    },
+    {
+      "id": "P03-T15",
+      "kind": "occurs",
+      "scenario": "one_rejection",
+      "description": "Complete required action: review",
+      "a": "review"
+    },
+    {
+      "id": "P03-T16",
+      "kind": "occurs",
+      "scenario": "one_rejection",
+      "description": "Complete required action: pay",
+      "a": "pay"
+    },
+    {
+      "id": "P03-T17",
+      "kind": "precedence",
+      "scenario": "one_rejection",
+      "description": "enter must occur before sheet",
+      "a": "enter",
+      "b": "sheet"
+    },
+    {
+      "id": "P03-T18",
+      "kind": "precedence",
+      "scenario": "one_rejection",
+      "description": "sheet must occur before review",
+      "a": "sheet",
+      "b": "review"
+    },
+    {
+      "id": "P03-T19",
+      "kind": "precedence",
+      "scenario": "one_rejection",
+      "description": "review must occur before pay",
+      "a": "review",
+      "b": "pay"
+    },
+    {
+      "id": "P03-T20",
+      "kind": "count",
+      "scenario": "one_rejection",
+      "description": "Expected executions under this approval sequence: enter",
+      "a": "enter",
+      "n": 2
+    },
+    {
+      "id": "P03-T21",
+      "kind": "count",
+      "scenario": "one_rejection",
+      "description": "Expected executions under this approval sequence: sheet",
+      "a": "sheet",
+      "n": 2
+    },
+    {
+      "id": "P03-T22",
+      "kind": "count",
+      "scenario": "one_rejection",
+      "description": "Expected executions under this approval sequence: review",
+      "a": "review",
+      "n": 2
+    },
+    {
+      "id": "P03-T23",
+      "kind": "per_cycle",
+      "scenario": "one_rejection",
+      "description": "Every expense entry traverses spreadsheet generation and review",
+      "a": "enter",
+      "segment": [
+        "enter",
+        "sheet",
+        "review"
+      ]
+    },
+    {
+      "id": "P03-T24",
+      "kind": "count",
+      "scenario": "one_rejection",
+      "description": "Exactly one payout after final approval",
+      "a": "pay",
+      "n": 1
+    },
+    {
+      "id": "P03-T25",
+      "kind": "occurs",
+      "scenario": "two_rejections",
+      "description": "Complete required action: enter",
+      "a": "enter"
+    },
+    {
+      "id": "P03-T26",
+      "kind": "occurs",
+      "scenario": "two_rejections",
+      "description": "Complete required action: sheet",
+      "a": "sheet"
+    },
+    {
+      "id": "P03-T27",
+      "kind": "occurs",
+      "scenario": "two_rejections",
+      "description": "Complete required action: review",
+      "a": "review"
+    },
+    {
+      "id": "P03-T28",
+      "kind": "occurs",
+      "scenario": "two_rejections",
+      "description": "Complete required action: pay",
+      "a": "pay"
+    },
+    {
+      "id": "P03-T29",
+      "kind": "precedence",
+      "scenario": "two_rejections",
+      "description": "enter must occur before sheet",
+      "a": "enter",
+      "b": "sheet"
+    },
+    {
+      "id": "P03-T30",
+      "kind": "precedence",
+      "scenario": "two_rejections",
+      "description": "sheet must occur before review",
+      "a": "sheet",
+      "b": "review"
+    },
+    {
+      "id": "P03-T31",
+      "kind": "precedence",
+      "scenario": "two_rejections",
+      "description": "review must occur before pay",
+      "a": "review",
+      "b": "pay"
+    },
+    {
+      "id": "P03-T32",
+      "kind": "count",
+      "scenario": "two_rejections",
+      "description": "Expected executions under this approval sequence: enter",
+      "a": "enter",
+      "n": 3
+    },
+    {
+      "id": "P03-T33",
+      "kind": "count",
+      "scenario": "two_rejections",
+      "description": "Expected executions under this approval sequence: sheet",
+      "a": "sheet",
+      "n": 3
+    },
+    {
+      "id": "P03-T34",
+      "kind": "count",
+      "scenario": "two_rejections",
+      "description": "Expected executions under this approval sequence: review",
+      "a": "review",
+      "n": 3
+    },
+    {
+      "id": "P03-T35",
+      "kind": "per_cycle",
+      "scenario": "two_rejections",
+      "description": "Every expense entry traverses spreadsheet generation and review",
+      "a": "enter",
+      "segment": [
+        "enter",
+        "sheet",
+        "review"
+      ]
+    },
+    {
+      "id": "P03-T36",
+      "kind": "count",
+      "scenario": "two_rejections",
+      "description": "Exactly one payout after final approval",
+      "a": "pay",
+      "n": 1
+    }
+  ],
+  "caution": "Rule-scenario tests are not independent constraint counts. Do not compare their counts as complexity."
+}

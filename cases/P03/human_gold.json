@@ -1,0 +1,55 @@
+{
+  "status": "draft_requires_user_review",
+  "criteria": [
+    {
+      "id": "P03-R1",
+      "description": "正常路徑先輸入費用、產表，再審核；允許合理活動分組。",
+      "source_span": {
+        "start": 53,
+        "end": 120,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P03-R2",
+      "description": "未核准要回到輸入費用，不得直接付款或當作成功結束。",
+      "source_span": {
+        "start": 201,
+        "end": 275,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P03-R3",
+      "description": "重送後仍須產表並重新審核，不得沿用上一輪核准或略過審核。",
+      "source_span": {
+        "start": 201,
+        "end": 275,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P03-R4",
+      "description": "當輪核准後才支付費用，支付後結束。",
+      "source_span": {
+        "start": 286,
+        "end": 342,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P03-R5",
+      "description": "退件循環可重複；文字重複句不解讀為固定審核兩次，也不要求永遠退件的執行最終付款。",
+      "source_span": {
+        "start": 409,
+        "end": 474,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    }
+  ]
+}

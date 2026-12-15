@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+.venv/
+private_sources/
+runs/
+setup_check/*.log
+setup_check/*.pid
+setup_check/*.lock
+cases/**/*.dot

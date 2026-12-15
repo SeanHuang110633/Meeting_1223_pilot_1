@@ -1,0 +1,76 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Receive order"
+    },
+    {
+      "id": "f",
+      "type": "fork",
+      "label": ""
+    },
+    {
+      "id": "i",
+      "type": "action",
+      "label": "Send invoice"
+    },
+    {
+      "id": "p",
+      "type": "action",
+      "label": "Receive payment"
+    },
+    {
+      "id": "h",
+      "type": "action",
+      "label": "Ship products"
+    },
+    {
+      "id": "e",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "f",
+      "guard": ""
+    },
+    {
+      "source": "f",
+      "target": "i",
+      "guard": ""
+    },
+    {
+      "source": "f",
+      "target": "h",
+      "guard": ""
+    },
+    {
+      "source": "i",
+      "target": "p",
+      "guard": ""
+    },
+    {
+      "source": "p",
+      "target": "e",
+      "guard": ""
+    },
+    {
+      "source": "h",
+      "target": "e",
+      "guard": ""
+    }
+  ]
+}

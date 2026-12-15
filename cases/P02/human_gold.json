@@ -1,0 +1,45 @@
+{
+  "status": "draft_requires_user_review",
+  "criteria": [
+    {
+      "id": "P02-R1",
+      "description": "收到訂單後才進行開票與出貨。",
+      "source_span": {
+        "start": 19,
+        "end": 57,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P02-R2",
+      "description": "開票與出貨可平行啟用，不能被畫成二選一或固定先後。",
+      "source_span": {
+        "start": 59,
+        "end": 162,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P02-R3",
+      "description": "收款必須在開票之後。",
+      "source_span": {
+        "start": 164,
+        "end": 227,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P02-R4",
+      "description": "出貨與收款都完成，流程才結束；不得由單側提前終止另一側。",
+      "source_span": {
+        "start": 229,
+        "end": 288,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    }
+  ]
+}

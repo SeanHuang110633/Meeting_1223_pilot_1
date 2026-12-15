@@ -1,0 +1,96 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "neutral_merge",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Receive order"
+    },
+    {
+      "id": "f",
+      "type": "fork",
+      "label": ""
+    },
+    {
+      "id": "i",
+      "type": "action",
+      "label": "Send invoice"
+    },
+    {
+      "id": "p",
+      "type": "action",
+      "label": "Receive payment"
+    },
+    {
+      "id": "h",
+      "type": "action",
+      "label": "Ship products"
+    },
+    {
+      "id": "j",
+      "type": "join",
+      "label": ""
+    },
+    {
+      "id": "e",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "neutral_merge",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "f",
+      "guard": ""
+    },
+    {
+      "source": "f",
+      "target": "i",
+      "guard": ""
+    },
+    {
+      "source": "f",
+      "target": "h",
+      "guard": ""
+    },
+    {
+      "source": "i",
+      "target": "p",
+      "guard": ""
+    },
+    {
+      "source": "p",
+      "target": "j",
+      "guard": ""
+    },
+    {
+      "source": "h",
+      "target": "j",
+      "guard": ""
+    },
+    {
+      "source": "j",
+      "target": "e",
+      "guard": ""
+    },
+    {
+      "source": "neutral_merge",
+      "target": "a",
+      "guard": ""
+    }
+  ]
+}

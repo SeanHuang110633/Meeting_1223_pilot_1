@@ -1,0 +1,45 @@
+{
+  "status": "draft_requires_user_review",
+  "criteria": [
+    {
+      "id": "P01-R1",
+      "description": "付款前完成發票形式檢查與正確性核對；允許合理活動分組。",
+      "source_span": {
+        "start": 96,
+        "end": 156,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P01-R2",
+      "description": "金額超過 5,000 美元時，必須完成核准才能付款。",
+      "source_span": {
+        "start": 158,
+        "end": 231,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P01-R3",
+      "description": "金額不超過 5,000 美元時略過此條件核准，繼續付款；不把核准變成每次必做。",
+      "source_span": {
+        "start": 233,
+        "end": 269,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "P01-R4",
+      "description": "付款後流程結束，不新增未寫明的拒付或失敗處理要求。",
+      "source_span": {
+        "start": 271,
+        "end": 329,
+        "unit": "Unicode character offset in ignored description.txt"
+      },
+      "review_status": "draft"
+    }
+  ]
+}
