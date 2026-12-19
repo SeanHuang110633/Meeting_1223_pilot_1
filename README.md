@@ -90,3 +90,5 @@ LADEX B-Match and its score is not a final semantic verdict.
 ## Activity matching calibration
 
 See [calibration protocol](calibration/README.md) for the independent 120-query labeling task, offline score cache and held-out evaluation.
+
+[2026-12-19 calibration results](calibration/REPORT_1219.md) — held-out precision was 11/13 (84.6%), below the 95% target. Production thresholds remain 0.85 and 0.08.
