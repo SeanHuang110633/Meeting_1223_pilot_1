@@ -75,6 +75,8 @@ def guard_value(expression, values):
             return node.value
         if isinstance(node, ast.Name) and node.id in values:
             return values[node.id]
+        if isinstance(node, ast.Name) and node.id.lower() in ("true", "false"):
+            return node.id.lower() == "true"
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
             return not walk(node.operand)
         if isinstance(node, ast.BoolOp):
@@ -204,13 +206,66 @@ def check_rule(rule, trace, scenario):
     raise ValueError("unsupported rule: " + kind)
 
 
-def evaluate(graph, specification):
+def evaluate(graph, specification, *, embedding=False):
+    """Preserve raw format failures, additionally diagnose safe single-token merges."""
     errors = validate(graph)
     if errors:
-        return {"format_status": "invalid", "format_errors": errors, "requirements": [], "needs_human_review": True}
+        result = {"format_status":"invalid", "format_errors":errors, "requirements":[], "needs_human_review":True}
+        if not all(e.startswith("degree: ") for e in errors):
+            return result
+        if any(n["type"] in ("fork","join") for n in graph["nodes"]):
+            return result
+        fixed = copy.deepcopy(graph)
+        ids = {n["id"] for n in graph["nodes"]}
+        repairs = []
+        for node in graph["nodes"]:
+            nid = node["id"]
+            incoming = [e for e in fixed["edges"] if e["target"] == nid]
+            if node["type"] != "action" or len(incoming)<2:
+                continue
+            mid = "merge_" + nid
+            while mid in ids:
+                mid += "_"
+            ids.add(mid)
+            for edge in incoming:
+                edge["target"] = mid
+            fixed["nodes"].append({"id":mid,"type":"merge","label":""})
+            fixed["edges"].append({"source":mid,"target":nid,"guard":""})
+            repairs.append({"before":nid,"merge":mid})
+        if repairs and not validate(fixed):
+            result["format_recheck"] = dict(repairs=repairs, graph=fixed,
+                evaluation=evaluate(fixed, specification, embedding=embedding))
+        return result
+    aliases = copy.deepcopy(specification["aliases"])
+    matches = {}
+    if embedding:
+        from semantic import suggest
+        known = {normalize(v) for vs in aliases.values() for v in vs}
+        for node in graph["nodes"]:
+            label = node["label"]
+            if node["type"] != "action" or normalize(label) in known:
+                continue
+            suggestion = suggest(label, specification["aliases"])
+            matches[node["id"]] = suggestion
+            if suggestion["match"]:
+                aliases[suggestion["match"]].append(label)
+    return score_valid(graph, specification, aliases, matches)
+
+
+def repair_evidence(evaluation):
+    recheck = evaluation.get("format_recheck")
+    scored = recheck["evaluation"] if recheck else evaluation
+    evidence = {"format_errors":evaluation.get("format_errors", []),
+                "violations":[r for r in scored.get("requirements", []) if r["status"]=="violated"]}
+    if recheck:
+        evidence["tested_after_inserting_merges"] = recheck["repairs"]
+    return evidence
+
+
+def score_valid(graph, specification, aliases, matches):
     simulations, results = {}, []
     for scenario in specification["scenarios"]:
-        simulations[scenario["id"]] = explore(graph, scenario, specification["aliases"])
+        simulations[scenario["id"]] = explore(graph, scenario, aliases)
     for rule in specification["rules"]:
         scenario = next(s for s in specification["scenarios"] if s["id"] == rule["scenario"])
         sim = simulations[scenario["id"]]
@@ -226,7 +281,7 @@ def evaluate(graph, specification):
         if sim["unmapped_actions"]: status = "pending"  # A name mismatch is not proof of omission.
         if rule['kind']=='concurrent_enable' and bad is not None and sim['unknown']: status='pending'
         results.append({"id":rule["id"], "status":status, "witness":bad, "scenario":scenario["id"]})
-    return {"format_status":"valid", "format_errors":[], "requirements":results, "simulations":simulations,
+    return {"action_matches":matches,"format_status":"valid", "format_errors":[], "requirements":results, "simulations":simulations,
             "needs_human_review":True, "scope":"Finite test scenarios; not full semantic correctness or soundness proof"}
 
 

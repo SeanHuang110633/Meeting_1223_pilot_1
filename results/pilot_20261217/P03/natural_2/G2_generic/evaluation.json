@@ -1,0 +1,9 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: action3 (action)",
+    "no_path_to_final: action3"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

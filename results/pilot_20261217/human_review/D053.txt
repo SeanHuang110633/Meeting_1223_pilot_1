@@ -1,0 +1,78 @@
+```json
+{
+  "issues": [
+    {
+      "claim": "The 'order' action should be the start node.",
+      "node_ids": ["start1"]
+    },
+    {
+      "claim": "The 'invoice' action should be the start node.",
+      "node_ids": ["action1"]
+    },
+    {
+      "claim": "The 'ship' action should be the start node.",
+      "node_ids": ["action2"]
+    },
+    {
+      "claim": "The 'payment' action should be the start node.",
+      "node_ids": ["action3"]
+    }
+  ],
+  "diagram": {
+    "nodes": [
+      {
+        "id": "start1",
+        "type": "start",
+        "label": "Receive Order"
+      },
+      {
+        "id": "action1",
+        "type": "action",
+        "label": "Send Invoice"
+      },
+      {
+        "id": "action2",
+        "type": "action",
+        "label": "Ship Products"
+      },
+      {
+        "id": "action3",
+        "type": "action",
+        "label": "Receive Payment"
+      },
+      {
+        "id": "end1",
+        "type": "end",
+        "label": "Workflow Complete"
+      }
+    ],
+    "edges": [
+      {
+        "source": "start1",
+        "target": "action1",
+        "guard": ""
+      },
+      {
+        "source": "start1",
+        "target": "action2",
+        "guard": ""
+      },
+      {
+        "source": "action1",
+        "target": "action3",
+        "guard": ""
+      },
+      {
+        "source": "action2",
+        "target": "action3",
+        "guard": ""
+      },
+      {
+        "source": "action3",
+        "target": "end1",
+        "guard": ""
+      }
+    ]
+  }
+}
+```

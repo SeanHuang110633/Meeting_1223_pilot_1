@@ -1,0 +1,64 @@
+```json
+{
+  "nodes": [
+    {
+      "id": "start1",
+      "type": "start",
+      "label": "Enter Expenses"
+    },
+    {
+      "id": "action1",
+      "type": "action",
+      "label": "Generate Spreadsheet"
+    },
+    {
+      "id": "decision1",
+      "type": "decision",
+      "label": "Request Approved?",
+      "guard": "approved == true"
+    },
+    {
+      "id": "action2",
+      "type": "action",
+      "label": "Pay Out Expenses"
+    },
+    {
+      "id": "end1",
+      "type": "end",
+      "label": "Workflow End"
+    },
+    {
+      "id": "action3",
+      "type": "action",
+      "label": "Enter Expenses"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start1",
+      "target": "action1",
+      "guard": ""
+    },
+    {
+      "source": "action1",
+      "target": "decision1",
+      "guard": ""
+    },
+    {
+      "source": "decision1",
+      "target": "action2",
+      "guard": "approved == true"
+    },
+    {
+      "source": "decision1",
+      "target": "action3",
+      "guard": "approved == false"
+    },
+    {
+      "source": "action2",
+      "target": "end1",
+      "guard": ""
+    }
+  ]
+}
+```

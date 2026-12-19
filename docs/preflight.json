@@ -3,7 +3,7 @@
   "cases": [
     {
       "id": "P01",
-      "review_status": "draft_requires_user_review",
+      "review_status": "approved_by_user",
       "business_requirements": 4,
       "scenario_test_items": 19,
       "source_sha256": "56b7358af87fc22f5d338f2c1776507076ba09f743a24538d58349431b5a095b",
@@ -33,7 +33,7 @@
     },
     {
       "id": "P02",
-      "review_status": "draft_requires_user_review",
+      "review_status": "approved_by_user",
       "business_requirements": 4,
       "scenario_test_items": 8,
       "source_sha256": "e219211f4f1f9d20dd128faef2c740d49e4c46888390ab7cf2d1d20e35f4fba1",
@@ -63,7 +63,7 @@
     },
     {
       "id": "P03",
-      "review_status": "draft_requires_user_review",
+      "review_status": "approved_by_user",
       "business_requirements": 5,
       "scenario_test_items": 36,
       "source_sha256": "9e9ec8841b0a1370d2910281ee95cbe669ffb0abf88c54e8332bed948119aa98",
@@ -94,7 +94,7 @@
   ],
   "model_test": "see setup_check/summary.json",
   "unit_checks_passed": true,
-  "unit_check_output": "{\"status\": \"success\"}\ntest_exhausted_loop_scenario_is_pending (test_activity.Checks) ... ok\ntest_exploration_limit_is_visible (test_activity.Checks) ... ok\ntest_gold_and_neutral_merge_are_supported (test_activity.Checks) ... ok\ntest_guard_parser_does_not_execute_code (test_activity.Checks) ... ok\ntest_invalid_reference_is_rejected (test_activity.Checks) ... ok\ntest_known_defects_have_behavior_witnesses (test_activity.Checks) ... ok\ntest_parallel_cannot_be_replaced_by_serial (test_activity.Checks) ... ok\ntest_unknown_label_is_pending (test_activity.Checks) ... ok\ntest_repairs_and_damage_are_counted_against_baseline (test_human_metrics.HumanMetrics) ... ok\ntest_complete_requires_successful_pull_and_json_smoke (test_setup_job.SetupJob) ... ok\ntest_failed_download_never_runs_smoke (test_setup_job.SetupJob) ... ok\ntest_execute_requires_review_flag (test_workflow.Workflow) ... ok\ntest_extra_prose_is_not_silently_extracted (test_workflow.Workflow) ... ok\ntest_neutral_ids_hide_probe_names (test_workflow.Workflow) ... ok\ntest_plan_makes_no_api_calls (test_workflow.Workflow) ... ok\ntest_request_is_fresh_and_truncation_is_kept (test_workflow.Workflow) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.037s\n\nOK\n",
+  "unit_check_output": "{\"status\": \"success\"}\ntest_exhausted_loop_scenario_is_pending (test_activity.Checks) ... ok\ntest_exploration_limit_is_visible (test_activity.Checks) ... ok\ntest_gold_and_neutral_merge_are_supported (test_activity.Checks) ... ok\ntest_guard_parser_does_not_execute_code (test_activity.Checks) ... ok\ntest_invalid_reference_is_rejected (test_activity.Checks) ... ok\ntest_known_defects_have_behavior_witnesses (test_activity.Checks) ... ok\ntest_parallel_cannot_be_replaced_by_serial (test_activity.Checks) ... ok\ntest_unknown_label_is_pending (test_activity.Checks) ... ok\ntest_repairs_and_damage_are_counted_against_baseline (test_human_metrics.HumanMetrics) ... ok\ntest_complete_requires_successful_pull_and_json_smoke (test_setup_job.SetupJob) ... ok\ntest_failed_download_never_runs_smoke (test_setup_job.SetupJob) ... ok\ntest_execute_requires_review_flag (test_workflow.Workflow) ... ok\ntest_extra_prose_is_not_silently_extracted (test_workflow.Workflow) ... ok\ntest_neutral_ids_hide_probe_names (test_workflow.Workflow) ... ok\ntest_plan_makes_no_api_calls (test_workflow.Workflow) ... ok\ntest_request_is_fresh_and_truncation_is_kept (test_workflow.Workflow) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.056s\n\nOK\n",
   "renderer_available": false,
   "renderings_complete": true
 }

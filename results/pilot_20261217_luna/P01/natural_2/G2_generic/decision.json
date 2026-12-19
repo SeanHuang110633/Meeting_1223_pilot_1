@@ -1,0 +1,12 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The invoice review and accuracy check are combined into one action, so the required formal review and accuracy actions are not represented as distinct observable steps.",
+      "node_ids": [
+        "n03"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

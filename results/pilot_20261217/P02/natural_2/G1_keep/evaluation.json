@@ -1,0 +1,9 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: start1 (start)",
+    "degree: action3 (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

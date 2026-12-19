@@ -15,6 +15,9 @@ def graph(nodes, edges):
 
 
 def make(no_render=False):
+    if any(json.loads(p.read_text()).get('review_status') == 'approved_by_user'
+           for p in (ROOT/'cases').glob('P*/spec.json')):
+        raise SystemExit('Gold has been approved; prepare_cases.py would overwrite approved cases.')
     cases = [
         ("P01",27,"Conditional invoice approval",
          [("s","start",""),("a","action","Check invoice formally"),("b","action","Check invoice accuracy"),

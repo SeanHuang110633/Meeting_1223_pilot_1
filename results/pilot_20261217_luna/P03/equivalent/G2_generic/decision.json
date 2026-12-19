@@ -1,0 +1,13 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The workflow requires a second approval check before payout; the current graph sends the first approval directly to payout and omits that check.",
+      "node_ids": [
+        "n07",
+        "n08"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

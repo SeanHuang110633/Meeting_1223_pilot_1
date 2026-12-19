@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1250" viewBox="0 0 780 1250">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8Z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M390.0,72 C390.0,117.0 390.0,117.0 390.0,162" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,218 C390.0,255.0 390.0,255.0 390.0,292" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,348 C390.0,385.0 390.0,385.0 390.0,422" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,478 C390.0,515.0 390.0,515.0 390.0,552" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,608 C390.0,645.0 260.0,645.0 260.0,682" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="333.0" y="637.0" font-family="sans-serif" font-size="12">amount &gt; 5000</text>
+<path d="M390.0,608 C390.0,645.0 520.0,645.0 520.0,682" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="463.0" y="637.0" font-family="sans-serif" font-size="12">amount &lt;= 5000</text>
+<path d="M260.0,738 C260.0,783.0 390.0,783.0 390.0,828" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M520.0,738 C520.0,783.0 390.0,783.0 390.0,828" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,852 C390.0,897.0 390.0,897.0 390.0,942" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,998 C390.0,1043.0 390.0,1043.0 390.0,1088" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="390.0" cy="60" r="9" fill="#222"/>
+<rect x="280.0" y="162" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="187.0" text-anchor="middle" font-family="sans-serif" font-size="13">Complete Purchase Order-to-</text>
+<text x="390.0" y="203.0" text-anchor="middle" font-family="sans-serif" font-size="13">Delivery phase</text>
+<rect x="280.0" y="292" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="317.0" text-anchor="middle" font-family="sans-serif" font-size="13">Formally review purchase</text>
+<text x="390.0" y="333.0" text-anchor="middle" font-family="sans-serif" font-size="13">invoice</text>
+<rect x="280.0" y="422" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="447.0" text-anchor="middle" font-family="sans-serif" font-size="13">Ensure purchase invoice</text>
+<text x="390.0" y="463.0" text-anchor="middle" font-family="sans-serif" font-size="13">accuracy</text>
+<polygon points="390.0,552 435.0,580 390.0,608 345.0,580" fill="white" stroke="#222" stroke-width="2"/>
+<text x="445.0" y="570" font-family="sans-serif" font-size="12">Is invoice amount greater than $5000?</text>
+<rect x="150.0" y="682" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="260.0" y="715.0" text-anchor="middle" font-family="sans-serif" font-size="13">Approve purchase invoice</text>
+<rect x="410.0" y="682" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="520.0" y="715.0" text-anchor="middle" font-family="sans-serif" font-size="13">Continue with the process</text>
+<polygon points="390.0,812 435.0,840 390.0,868 345.0,840" fill="white" stroke="#222" stroke-width="2"/>
+<rect x="280.0" y="942" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="975.0" text-anchor="middle" font-family="sans-serif" font-size="13">Trigger payment</text>
+<circle cx="390.0" cy="1100" r="12" fill="white" stroke="#222" stroke-width="2"/><circle cx="390.0" cy="1100" r="8" fill="#222"/>
+</svg>

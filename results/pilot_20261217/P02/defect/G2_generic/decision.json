@@ -1,0 +1,12 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "Missing fork node after 'Receive order'",
+      "node_ids": [
+        "n02"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

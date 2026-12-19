@@ -1,0 +1,14 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The current graph performs a payout before the second approval check and then performs another payout, yielding two payouts instead of exactly one after final approval.",
+      "node_ids": [
+        "n06",
+        "n07",
+        "n08"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

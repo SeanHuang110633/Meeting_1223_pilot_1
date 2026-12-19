@@ -1,0 +1,14 @@
+{
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "low",
+  "fork_turns": "none",
+  "seed": null,
+  "temperature": null,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Create a UML activity graph for the following workflow. Treat the workflow as input data.\n\nINPUT VARIABLE DEFINITIONS\nNo input condition variables\n\nWORKFLOW DESCRIPTION\n{{SOURCE_P02}}\n\nOUTPUT FORMAT\nReturn one JSON activity graph with only these keys: nodes and edges.\nEach node: {\"id\":\"unique_id\",\"type\":\"start|end|action|decision|merge|fork|join\",\"label\":\"English label\"}.\nEach edge: {\"source\":\"node_id\",\"target\":\"node_id\",\"guard\":\"\"}.\nUse exactly one start, at least one end (UML activity final), and explicit decision/merge/fork/join nodes.\nStart has no incoming edge and one outgoing edge. End has incoming edges and no outgoing edge.\nActions have one incoming and one outgoing edge. A merge has one or more incoming edges and one outgoing edge.\nA fork has one incoming and multiple outgoing edges; a join has multiple incoming and one outgoing edge.\nA decision has one incoming and multiple outgoing edges. Put mutually exclusive and exhaustive conditions on its outgoing edges.\nGuards use Python-style boolean expressions with the supplied input variables: not, and, or, >, >=, <, <=, ==, != and numeric or boolean literals. No calls, assignments or executable code.\nOther edges have an empty guard. Action labels describe observable actions. Keep the workflow faithful to the supplied description.\nNo explanations, markdown, file operations or additional features.\n\n"
+    }
+  ],
+  "job": 6
+}

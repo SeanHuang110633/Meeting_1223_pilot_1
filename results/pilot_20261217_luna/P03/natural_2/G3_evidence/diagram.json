@@ -1,0 +1,101 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "enter_expenses",
+      "type": "action",
+      "label": "Enter expenses"
+    },
+    {
+      "id": "generate_spreadsheet",
+      "type": "action",
+      "label": "Generate spreadsheet"
+    },
+    {
+      "id": "approval_decision_1",
+      "type": "decision",
+      "label": "Request approved?"
+    },
+    {
+      "id": "pay_expenses_1",
+      "type": "action",
+      "label": "Pay out expenses"
+    },
+    {
+      "id": "approval_decision_2",
+      "type": "decision",
+      "label": "Request approved after payout check?"
+    },
+    {
+      "id": "pay_expenses_2",
+      "type": "action",
+      "label": "Pay out expenses"
+    },
+    {
+      "id": "rework_merge",
+      "type": "merge",
+      "label": "Rework paths merge"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "rework_merge",
+      "guard": ""
+    },
+    {
+      "source": "rework_merge",
+      "target": "enter_expenses",
+      "guard": ""
+    },
+    {
+      "source": "enter_expenses",
+      "target": "generate_spreadsheet",
+      "guard": ""
+    },
+    {
+      "source": "generate_spreadsheet",
+      "target": "approval_decision_1",
+      "guard": ""
+    },
+    {
+      "source": "approval_decision_1",
+      "target": "pay_expenses_1",
+      "guard": "approved == True"
+    },
+    {
+      "source": "approval_decision_1",
+      "target": "rework_merge",
+      "guard": "approved == False"
+    },
+    {
+      "source": "pay_expenses_1",
+      "target": "approval_decision_2",
+      "guard": ""
+    },
+    {
+      "source": "approval_decision_2",
+      "target": "pay_expenses_2",
+      "guard": "approved == True"
+    },
+    {
+      "source": "approval_decision_2",
+      "target": "rework_merge",
+      "guard": "approved == False"
+    },
+    {
+      "source": "pay_expenses_2",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

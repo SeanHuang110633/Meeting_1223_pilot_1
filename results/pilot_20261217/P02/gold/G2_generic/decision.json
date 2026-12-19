@@ -1,0 +1,12 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The fork node n03 is not required. The workflow description states that invoice and shipment must be independently enabled after order reception. This can be achieved with a fork.",
+      "node_ids": [
+        "n03"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

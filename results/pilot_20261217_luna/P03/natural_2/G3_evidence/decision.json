@@ -1,0 +1,19 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The action node enter_expenses has two incoming edges (from start and rework_merge), violating the required one-incoming/one-outgoing action degree.",
+      "node_ids": [
+        "enter_expenses",
+        "start",
+        "rework_merge"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [
+      "degree: enter_expenses (action)"
+    ],
+    "violations": []
+  }
+}

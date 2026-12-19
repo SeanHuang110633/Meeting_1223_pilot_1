@@ -1,0 +1,56 @@
+```json
+{
+  "issues": [
+    {
+      "claim": "The decision node 'Invoice Amount > $5000?' is missing guards for the 'amount > 5000' condition.",
+      "node_ids": ["decision1"]
+    }
+  ],
+  "diagram": {
+    "nodes": [
+      {
+        "id": "start1",
+        "type": "start",
+        "label": "Purchase Order-to-Delivery"
+      },
+      {
+        "id": "decision1",
+        "type": "decision",
+        "label": "Invoice Amount > $5000?"
+      },
+      {
+        "id": "action1",
+        "type": "action",
+        "label": "Review Purchase Invoice"
+      },
+      {
+        "id": "end1",
+        "type": "end",
+        "label": "Payment Triggered"
+      }
+    ],
+    "edges": [
+      {
+        "source": "start1",
+        "target": "action1",
+        "guard": "amount > 5000"
+      },
+      {
+        "source": "action1",
+        "target": "decision1",
+        "guard": "amount > 5000"
+      },
+      {
+        "source": "decision1",
+        "target": "end1",
+        "guard": "amount <= 5000"
+      },
+      {
+        "source": "decision1",
+        "target": "action1",
+        "guard": "amount > 5000"
+      }
+    ]
+  }
+}
+```

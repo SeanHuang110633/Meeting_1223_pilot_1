@@ -1,5 +1,5 @@
 {
-  "status": "draft_requires_user_review",
+  "status": "approved_by_user",
   "criteria": [
     {
       "id": "P02-R1",
@@ -9,7 +9,7 @@
         "end": 57,
         "unit": "Unicode character offset in ignored description.txt"
       },
-      "review_status": "draft"
+      "review_status": "approved_by_user"
     },
     {
       "id": "P02-R2",
@@ -19,7 +19,7 @@
         "end": 162,
         "unit": "Unicode character offset in ignored description.txt"
       },
-      "review_status": "draft"
+      "review_status": "approved_by_user"
     },
     {
       "id": "P02-R3",
@@ -29,7 +29,7 @@
         "end": 227,
         "unit": "Unicode character offset in ignored description.txt"
       },
-      "review_status": "draft"
+      "review_status": "approved_by_user"
     },
     {
       "id": "P02-R4",
@@ -39,7 +39,8 @@
         "end": 288,
         "unit": "Unicode character offset in ignored description.txt"
       },
-      "review_status": "draft"
+      "review_status": "approved_by_user"
     }
-  ]
+  ],
+  "reviewed_on": "2026-12-17"
 }

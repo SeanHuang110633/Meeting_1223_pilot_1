@@ -1,0 +1,12 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The decision node n06 should have mutually exclusive and exhaustive conditions based on the 'approved' variable.",
+      "node_ids": [
+        "n06"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

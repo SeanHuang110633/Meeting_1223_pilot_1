@@ -1,0 +1,17 @@
+{
+  "model": "gemma3:4b",
+  "created_at": "2026-12-17T05:46:55.879888Z",
+  "message": {
+    "role": "assistant",
+    "content": "```json\n{\n  \"issues\": [\n    {\n      \"claim\": \"Missing precedence rule P02-T05: order must occur before invoice\",\n      \"node_ids\": [\n        \"start1\",\n        \"action1\"\n      ]\n    },\n    {\n      \"claim\": \"Missing precedence rule P02-T06: order must occur before ship\",\n      \"node_ids\": [\n        \"start1\",\n        \"action2\"\n      ]\n    },\n    {\n      \"claim\": \"Missing precedence rule P02-T07: invoice must occur before payment\",\n      \"node_ids\": [\n        \"action1\",\n        \"action3\"\n      ]\n    },\n    {\n      \"claim\": \"Concurrent enable rule P02-T08 is not implemented\",\n      \"node_ids\": [\n        \"action1\",\n        \"action2\"\n      ]\n    }\n  ],\n  \"diagram\": {\n    \"nodes\": [\n      {\n        \"id\": \"start1\",\n        \"type\": \"start\",\n        \"label\": \"Receive Order\"\n      },\n      {\n        \"id\": \"action1\",\n        \"type\": \"action\",\n        \"label\": \"Send Invoice\"\n      },\n      {\n        \"id\": \"action2\",\n        \"type\": \"action\",\n        \"label\": \"Ship Products\"\n      },\n      {\n        \"id\": \"action3\",\n        \"type\": \"action\",\n        \"label\": \"Receive Payment\"\n      },\n      {\n        \"id\": \"end1\",\n        \"type\": \"end\",\n        \"label\": \"Workflow Complete\"\n      },\n      {\n        \"id\": \"decision1\",\n        \"type\": \"decision\",\n        \"label\": \"Payment Received?\"\n      }\n    ],\n    \"edges\": [\n      {\n        \"source\": \"start1\",\n        \"target\": \"action1\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"start1\",\n        \"target\": \"action2\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"action1\",\n        \"target\": \"decision1\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"action2\",\n        \"target\": \"decision1\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"decision1\",\n        \"target\": \"action3\",\n        \"guard\": \"==True\"\n      },\n      {\n        \"source\": \"decision1\",\n        \"target\": \"end1\",\n        \"guard\": \"==False\"\n      },\n      {\n        \"source\": \"end1\",\n        \"target\": \"end1\",\n        \"guard\": \"\"\n      }\n    ]\n  }\n}\n```"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 25686555084,
+  "load_duration": 2594993084,
+  "prompt_eval_count": 1104,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 1937406000,
+  "eval_count": 658,
+  "eval_duration": 21150741000
+}

@@ -1,0 +1,13 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The graph has two payout actions on every approved path, so first_approval and rejection scenarios execute payout twice instead of exactly once.",
+      "node_ids": [
+        "n06",
+        "n08"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

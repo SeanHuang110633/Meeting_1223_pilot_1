@@ -7,7 +7,7 @@ import json
 import time
 import urllib.request
 from pathlib import Path
-from activity import evaluate, parse_response, render
+from activity import repair_evidence, evaluate, parse_response, render
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE='http://127.0.0.1:11434/api'
@@ -90,12 +90,11 @@ def main():
         for name,graph,error,seed in starts:
             root=batch/cid/name
             graph=neutral_ids(graph)
-            evaluation=error or evaluate(graph,spec)
+            evaluation=error or evaluate(graph,spec,embedding=True)
             candidate=json.dumps(graph,ensure_ascii=False) if graph is not None else (root/'generation/raw_output.txt').read_text()
             for arm in ['G1_keep','G2_generic','G3_evidence']:
                 output=root/arm
-                evidence={'format_errors':evaluation.get('format_errors',[]),
-                          'violations':[r for r in evaluation.get('requirements',[]) if r['status']=='violated']}
+                evidence=repair_evidence(evaluation)
                 trigger=bool(evidence['format_errors'] or evidence['violations'])
                 if arm=='G1_keep' or (arm=='G3_evidence' and not trigger):
                     final=graph;scored=evaluation;issues=[];action='kept' if arm=='G1_keep' else 'deferred' if any(r['status']=='pending' for r in evaluation.get('requirements',[])) else 'no_trigger'
@@ -107,7 +106,7 @@ def main():
                         err={'format_status':'invalid','format_errors':['repair_response_schema'],'requirements':[]}
                     final=result.get('diagram') if isinstance(result,dict) else None
                     issues=result.get('issues',[]) if isinstance(result,dict) else []
-                    scored=err or evaluate(final,spec);action='repair_attempt'
+                    scored=err or evaluate(final,spec,embedding=True);action='repair_attempt'
                 if final is not None:dump(output/'diagram.json',final)
                 dump(output/'evaluation.json',scored);dump(output/'decision.json',{'action':action,'reported_issues':issues,'trigger_evidence':evidence if arm=='G3_evidence' else None})
                 if final is not None and scored['format_status']=='valid':render(final,output/'diagram.svg')

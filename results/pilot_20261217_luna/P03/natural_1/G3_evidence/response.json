@@ -1,0 +1,6 @@
+{
+  "message": {
+    "content": "{\"issues\":[{\"claim\":\"The graph performs payout twice on the first approval path and includes an unsupported second approval check; the criteria require review before exactly one payout after final approval.\",\"node_ids\":[\"n06\",\"n07\",\"n08\"]}],\"diagram\":{\"nodes\":[{\"id\":\"n01\",\"type\":\"start\",\"label\":\"Start\"},{\"id\":\"n02\",\"type\":\"merge\",\"label\":\"Merge expense entry paths\"},{\"id\":\"n03\",\"type\":\"action\",\"label\":\"Enter expenses\"},{\"id\":\"n04\",\"type\":\"action\",\"label\":\"Generate spreadsheet\"},{\"id\":\"n05\",\"type\":\"decision\",\"label\":\"Request approved?\"},{\"id\":\"n06\",\"type\":\"action\",\"label\":\"Pay out expenses\"},{\"id\":\"n09\",\"type\":\"end\",\"label\":\"End\"}],\"edges\":[{\"source\":\"n01\",\"target\":\"n02\",\"guard\":\"\"},{\"source\":\"n02\",\"target\":\"n03\",\"guard\":\"\"},{\"source\":\"n03\",\"target\":\"n04\",\"guard\":\"\"},{\"source\":\"n04\",\"target\":\"n05\",\"guard\":\"\"},{\"source\":\"n05\",\"target\":\"n02\",\"guard\":\"approved == False\"},{\"source\":\"n05\",\"target\":\"n06\",\"guard\":\"approved == True\"},{\"source\":\"n06\",\"target\":\"n09\",\"guard\":\"\"}]}}\n"
+  },
+  "job": 41
+}

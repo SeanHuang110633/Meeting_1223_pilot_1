@@ -2,7 +2,7 @@
   "id": "P03",
   "source_id": 636,
   "title": "Expense rework loop",
-  "review_status": "draft_requires_user_review",
+  "review_status": "approved_by_user",
   "variables": "approved: boolean result of the current request review; may change after rework",
   "aliases": {
     "enter": [
@@ -344,5 +344,6 @@
       "n": 1
     }
   ],
-  "caution": "Rule-scenario tests are not independent constraint counts. Do not compare their counts as complexity."
+  "caution": "Rule-scenario tests are not independent constraint counts. Do not compare their counts as complexity.",
+  "reviewed_on": "2026-12-17"
 }

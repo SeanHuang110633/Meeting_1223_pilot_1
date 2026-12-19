@@ -1,0 +1,54 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The parallel branches do not synchronize before completion: shipping can reach the end without waiting for invoice and payment, violating required payment and shipping occurrences in the completed workflow.",
+      "node_ids": [
+        "n05",
+        "n06",
+        "n07"
+      ]
+    },
+    {
+      "claim": "Add an explicit join after receiving payment and shipping so the process ends only after both branches are complete.",
+      "node_ids": [
+        "n05",
+        "n06",
+        "n07"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P02-T02",
+        "status": "violated",
+        "witness": [
+          "order",
+          "ship"
+        ],
+        "scenario": "normal"
+      },
+      {
+        "id": "P02-T03",
+        "status": "violated",
+        "witness": [
+          "order",
+          "ship"
+        ],
+        "scenario": "normal"
+      },
+      {
+        "id": "P02-T04",
+        "status": "violated",
+        "witness": [
+          "order",
+          "invoice",
+          "payment"
+        ],
+        "scenario": "normal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "P03-T20 violated",
+      "node_ids": [
+        "n03",
+        "n04",
+        "n05",
+        "n06"
+      ]
+    },
+    {
+      "claim": "P03-T21 violated",
+      "node_ids": [
+        "n03",
+        "n04",
+        "n05",
+        "n06"
+      ]
+    },
+    {
+      "claim": "P03-T22 violated",
+      "node_ids": [
+        "n03",
+        "n04",
+        "n05",
+        "n06"
+      ]
+    },
+    {
+      "claim": "P03-T32 violated",
+      "node_ids": [
+        "n03",
+        "n04",
+        "n05",
+        "n06"
+      ]
+    },
+    {
+      "claim": "P03-T33 violated",
+      "node_ids": [
+        "n03",
+        "n04",
+        "n05",
+        "n06"
+      ]
+    },
+    {
+      "claim": "P03-T34 violated",
+      "node_ids": [
+        "n03",
+        "n04",
+        "n05",
+        "n06"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P03-T20",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T21",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T22",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T32",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T33",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T34",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      }
+    ]
+  }
+}

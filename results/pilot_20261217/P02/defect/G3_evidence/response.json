@@ -1,0 +1,17 @@
+{
+  "model": "gemma3:4b",
+  "created_at": "2026-12-17T05:46:01.512356Z",
+  "message": {
+    "role": "assistant",
+    "content": "```json\n{\n  \"issues\": [\n    {\n      \"claim\": \"P02-T02 violated: 'invoice' must occur before 'payment'\",\n      \"node_ids\": [\n        \"n02\",\n        \"n05\"\n      ]\n    },\n    {\n      \"claim\": \"P02-T03 violated: 'invoice' must occur before 'payment'\",\n      \"node_ids\": [\n        \"n02\",\n        \"n05\"\n      ]\n    },\n    {\n      \"claim\": \"P02-T04 violated: 'order' must occur before 'ship'\",\n      \"node_ids\": [\n        \"n02\",\n        \"n06\"\n      ]\n    }\n  ],\n  \"diagram\": {\n    \"nodes\": [\n      {\n        \"id\": \"n01\",\n        \"type\": \"start\",\n        \"label\": \"\"\n      },\n      {\n        \"id\": \"n02\",\n        \"type\": \"action\",\n        \"label\": \"Receive order\"\n      },\n      {\n        \"id\": \"n03\",\n        \"type\": \"decision\",\n        \"label\": \"\"\n      },\n      {\n        \"id\": \"n04\",\n        \"type\": \"action\",\n        \"label\": \"Send invoice\"\n      },\n      {\n        \"id\": \"n05\",\n        \"type\": \"action\",\n        \"label\": \"Receive payment\"\n      },\n      {\n        \"id\": \"n06\",\n        \"type\": \"action\",\n        \"label\": \"Ship products\"\n      },\n      {\n        \"id\": \"n07\",\n        \"type\": \"end\",\n        \"label\": \"\"\n      }\n    ],\n    \"edges\": [\n      {\n        \"source\": \"n01\",\n        \"target\": \"n02\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"n02\",\n        \"target\": \"n03\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"n03\",\n        \"target\": \"n04\",\n        \"guard\": \"order == True\"\n      },\n      {\n        \"source\": \"n03\",\n        \"target\": \"n06\",\n        \"guard\": \"order == True\"\n      },\n      {\n        \"source\": \"n03\",\n        \"target\": \"n05\",\n        \"guard\": \"invoice == True\"\n      },\n      {\n        \"source\": \"n05\",\n        \"target\": \"n07\",\n        \"guard\": \"payment == True\"\n      },\n      {\n        \"source\": \"n06\",\n        \"target\": \"n07\",\n        \"guard\": \"ship == True\"\n      }\n    ]\n  }\n}\n```"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 26589457042,
+  "load_duration": 2660505417,
+  "prompt_eval_count": 1284,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 2147740000,
+  "eval_count": 676,
+  "eval_duration": 21772770000
+}

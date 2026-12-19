@@ -1,0 +1,12 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The invoice review and accuracy checks must be separate ordered actions, with formal review preceding accuracy as required by the criteria.",
+      "node_ids": [
+        "n03"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

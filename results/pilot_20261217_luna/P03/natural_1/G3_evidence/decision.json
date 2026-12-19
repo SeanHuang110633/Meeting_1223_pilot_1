@@ -1,0 +1,73 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The graph performs payout twice on the first approval path and includes an unsupported second approval check; the criteria require review before exactly one payout after final approval.",
+      "node_ids": [
+        "n06",
+        "n07",
+        "n08"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P03-T03",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T07",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T10",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T11",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T12",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      }
+    ]
+  }
+}

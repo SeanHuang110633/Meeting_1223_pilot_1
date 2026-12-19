@@ -2,7 +2,7 @@
   "id": "P02",
   "source_id": 1049,
   "title": "Parallel shipment and collection",
-  "review_status": "draft_requires_user_review",
+  "review_status": "approved_by_user",
   "variables": "No input condition variables",
   "aliases": {
     "order": [
@@ -89,5 +89,6 @@
       "b": "ship"
     }
   ],
-  "caution": "Rule-scenario tests are not independent constraint counts. Do not compare their counts as complexity."
+  "caution": "Rule-scenario tests are not independent constraint counts. Do not compare their counts as complexity.",
+  "reviewed_on": "2026-12-17"
 }

@@ -1,0 +1,30 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The 'order' action should be the start node.",
+      "node_ids": [
+        "start1"
+      ]
+    },
+    {
+      "claim": "The 'invoice' action should be the start node.",
+      "node_ids": [
+        "action1"
+      ]
+    },
+    {
+      "claim": "The 'ship' action should be the start node.",
+      "node_ids": [
+        "action2"
+      ]
+    },
+    {
+      "claim": "The 'payment' action should be the start node.",
+      "node_ids": [
+        "action3"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

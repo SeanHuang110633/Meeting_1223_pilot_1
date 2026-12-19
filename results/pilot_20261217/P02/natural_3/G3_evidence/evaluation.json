@@ -1,0 +1,12 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: start1 (start)",
+    "degree: action3 (action)",
+    "degree: end1 (end)",
+    "degree: decision1 (decision)",
+    "no_path_to_final: action3"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

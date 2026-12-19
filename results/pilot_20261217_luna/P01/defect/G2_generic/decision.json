@@ -1,0 +1,14 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The decision branches are reversed: approval must occur when amount > 5000, while amounts <= 5000 should continue without approval.",
+      "node_ids": [
+        "n04",
+        "n05",
+        "n06"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

@@ -1,0 +1,209 @@
+{
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P01-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T06",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T07",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T08",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T09",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T10",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T11",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T12",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T13",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T14",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T15",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T16",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T17",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T18",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T19",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    }
+  ],
+  "simulations": {
+    "low": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Complete Purchase Order-to-Delivery phase",
+          "formal",
+          "accuracy",
+          "pay"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "unmapped_actions": [
+        "Complete Purchase Order-to-Delivery phase"
+      ],
+      "enabled_action_sets": [
+        [
+          "formal"
+        ],
+        [
+          "accuracy"
+        ],
+        [
+          "pay"
+        ]
+      ],
+      "states": 9
+    },
+    "boundary": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Complete Purchase Order-to-Delivery phase",
+          "formal",
+          "accuracy",
+          "pay"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "unmapped_actions": [
+        "Complete Purchase Order-to-Delivery phase"
+      ],
+      "enabled_action_sets": [
+        [
+          "formal"
+        ],
+        [
+          "accuracy"
+        ],
+        [
+          "pay"
+        ]
+      ],
+      "states": 9
+    },
+    "high": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Complete Purchase Order-to-Delivery phase",
+          "formal",
+          "accuracy",
+          "approve",
+          "pay"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "unmapped_actions": [
+        "Complete Purchase Order-to-Delivery phase"
+      ],
+      "enabled_action_sets": [
+        [
+          "formal"
+        ],
+        [
+          "accuracy"
+        ],
+        [
+          "approve"
+        ],
+        [
+          "pay"
+        ]
+      ],
+      "states": 10
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

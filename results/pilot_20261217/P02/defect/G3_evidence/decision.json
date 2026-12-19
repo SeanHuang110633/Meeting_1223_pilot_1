@@ -1,0 +1,59 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "P02-T02 violated: 'invoice' must occur before 'payment'",
+      "node_ids": [
+        "n02",
+        "n05"
+      ]
+    },
+    {
+      "claim": "P02-T03 violated: 'invoice' must occur before 'payment'",
+      "node_ids": [
+        "n02",
+        "n05"
+      ]
+    },
+    {
+      "claim": "P02-T04 violated: 'order' must occur before 'ship'",
+      "node_ids": [
+        "n02",
+        "n06"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P02-T02",
+        "status": "violated",
+        "witness": [
+          "order",
+          "ship"
+        ],
+        "scenario": "normal"
+      },
+      {
+        "id": "P02-T03",
+        "status": "violated",
+        "witness": [
+          "order",
+          "ship"
+        ],
+        "scenario": "normal"
+      },
+      {
+        "id": "P02-T04",
+        "status": "violated",
+        "witness": [
+          "order",
+          "invoice",
+          "payment"
+        ],
+        "scenario": "normal"
+      }
+    ]
+  }
+}

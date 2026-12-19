@@ -1,0 +1,40 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "Missing precedence rule P02-T05: order must occur before invoice",
+      "node_ids": [
+        "start1",
+        "action1"
+      ]
+    },
+    {
+      "claim": "Missing precedence rule P02-T06: order must occur before ship",
+      "node_ids": [
+        "start1",
+        "action2"
+      ]
+    },
+    {
+      "claim": "Missing precedence rule P02-T07: invoice must occur before payment",
+      "node_ids": [
+        "action1",
+        "action3"
+      ]
+    },
+    {
+      "claim": "Concurrent enable rule P02-T08 is not implemented",
+      "node_ids": [
+        "action1",
+        "action2"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [
+      "degree: start1 (start)",
+      "degree: action3 (action)"
+    ],
+    "violations": []
+  }
+}

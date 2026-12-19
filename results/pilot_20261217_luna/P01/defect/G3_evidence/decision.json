@@ -1,0 +1,69 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The decision branches are reversed: amount > 5000 must lead to approval, while amount <= 5000 must bypass approval.",
+      "node_ids": [
+        "n04",
+        "n05",
+        "n06"
+      ]
+    },
+    {
+      "claim": "Approval must precede payment when amount exceeds 5000; the high-amount path currently skips approval.",
+      "node_ids": [
+        "n04",
+        "n05",
+        "n06",
+        "n07"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P01-T06",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "approve",
+          "pay"
+        ],
+        "scenario": "low"
+      },
+      {
+        "id": "P01-T12",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "approve",
+          "pay"
+        ],
+        "scenario": "boundary"
+      },
+      {
+        "id": "P01-T18",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "pay"
+        ],
+        "scenario": "high"
+      },
+      {
+        "id": "P01-T19",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "pay"
+        ],
+        "scenario": "high"
+      }
+    ]
+  }
+}

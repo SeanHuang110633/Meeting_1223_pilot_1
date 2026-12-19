@@ -1,0 +1,76 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "P01-T06 violated",
+      "node_ids": [
+        "n04"
+      ]
+    },
+    {
+      "claim": "P01-T12 violated",
+      "node_ids": [
+        "n04"
+      ]
+    },
+    {
+      "claim": "P01-T18 violated",
+      "node_ids": [
+        "n04"
+      ]
+    },
+    {
+      "claim": "P01-T19 violated",
+      "node_ids": [
+        "n06"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P01-T06",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "approve",
+          "pay"
+        ],
+        "scenario": "low"
+      },
+      {
+        "id": "P01-T12",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "approve",
+          "pay"
+        ],
+        "scenario": "boundary"
+      },
+      {
+        "id": "P01-T18",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "pay"
+        ],
+        "scenario": "high"
+      },
+      {
+        "id": "P01-T19",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "pay"
+        ],
+        "scenario": "high"
+      }
+    ]
+  }
+}

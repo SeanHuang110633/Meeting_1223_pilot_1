@@ -1,0 +1,103 @@
+```json
+{
+  "issues": [
+    {
+      "claim": "P02-T02 violated: 'invoice' must occur before 'payment'",
+      "node_ids": [
+        "n02",
+        "n05"
+      ]
+    },
+    {
+      "claim": "P02-T03 violated: 'invoice' must occur before 'payment'",
+      "node_ids": [
+        "n02",
+        "n05"
+      ]
+    },
+    {
+      "claim": "P02-T04 violated: 'order' must occur before 'ship'",
+      "node_ids": [
+        "n02",
+        "n06"
+      ]
+    }
+  ],
+  "diagram": {
+    "nodes": [
+      {
+        "id": "n01",
+        "type": "start",
+        "label": ""
+      },
+      {
+        "id": "n02",
+        "type": "action",
+        "label": "Receive order"
+      },
+      {
+        "id": "n03",
+        "type": "decision",
+        "label": ""
+      },
+      {
+        "id": "n04",
+        "type": "action",
+        "label": "Send invoice"
+      },
+      {
+        "id": "n05",
+        "type": "action",
+        "label": "Receive payment"
+      },
+      {
+        "id": "n06",
+        "type": "action",
+        "label": "Ship products"
+      },
+      {
+        "id": "n07",
+        "type": "end",
+        "label": ""
+      }
+    ],
+    "edges": [
+      {
+        "source": "n01",
+        "target": "n02",
+        "guard": ""
+      },
+      {
+        "source": "n02",
+        "target": "n03",
+        "guard": ""
+      },
+      {
+        "source": "n03",
+        "target": "n04",
+        "guard": "order == True"
+      },
+      {
+        "source": "n03",
+        "target": "n06",
+        "guard": "order == True"
+      },
+      {
+        "source": "n03",
+        "target": "n05",
+        "guard": "invoice == True"
+      },
+      {
+        "source": "n05",
+        "target": "n07",
+        "guard": "payment == True"
+      },
+      {
+        "source": "n06",
+        "target": "n07",
+        "guard": "ship == True"
+      }
+    ]
+  }
+}
+```

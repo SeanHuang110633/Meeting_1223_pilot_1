@@ -1,0 +1,14 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The workflow requires beginning with the Purchase Order-to-Delivery phase, but the current graph starts with formal invoice review.",
+      "node_ids": [
+        "n01",
+        "n02",
+        "n03"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

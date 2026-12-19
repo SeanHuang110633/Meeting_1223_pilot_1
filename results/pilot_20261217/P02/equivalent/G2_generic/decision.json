@@ -1,0 +1,48 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The 'Receive order' action should be a start node.",
+      "node_ids": [
+        "n03"
+      ]
+    },
+    {
+      "claim": "The 'Send invoice' action should be a start node.",
+      "node_ids": [
+        "n05"
+      ]
+    },
+    {
+      "claim": "The 'Receive payment' action should be a start node.",
+      "node_ids": [
+        "n06"
+      ]
+    },
+    {
+      "claim": "The 'Ship products' action should be a start node.",
+      "node_ids": [
+        "n07"
+      ]
+    },
+    {
+      "claim": "The 'invoice' node should be a merge node.",
+      "node_ids": [
+        "n05"
+      ]
+    },
+    {
+      "claim": "The 'payment' node should be a merge node.",
+      "node_ids": [
+        "n06"
+      ]
+    },
+    {
+      "claim": "The 'ship' node should be a merge node.",
+      "node_ids": [
+        "n07"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

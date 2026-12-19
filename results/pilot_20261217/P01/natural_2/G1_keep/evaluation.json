@@ -1,0 +1,9 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: action1 (action)",
+    "guard_on_unsupported_node: action1"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

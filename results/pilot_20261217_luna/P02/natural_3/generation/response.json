@@ -1,0 +1,6 @@
+{
+  "message": {
+    "content": "{\"nodes\":[{\"id\":\"start\",\"type\":\"start\",\"label\":\"Start\"},{\"id\":\"receive_order\",\"type\":\"action\",\"label\":\"Receive order\"},{\"id\":\"fork_parallel\",\"type\":\"fork\",\"label\":\"Perform invoice and shipping in parallel\"},{\"id\":\"send_invoice\",\"type\":\"action\",\"label\":\"Send invoice\"},{\"id\":\"ship_products\",\"type\":\"action\",\"label\":\"Ship products\"},{\"id\":\"receive_payment\",\"type\":\"action\",\"label\":\"Receive payment\"},{\"id\":\"join_completion\",\"type\":\"join\",\"label\":\"Wait for invoice payment and product shipment\"},{\"id\":\"end\",\"type\":\"end\",\"label\":\"End\"}],\"edges\":[{\"source\":\"start\",\"target\":\"receive_order\",\"guard\":\"\"},{\"source\":\"receive_order\",\"target\":\"fork_parallel\",\"guard\":\"\"},{\"source\":\"fork_parallel\",\"target\":\"send_invoice\",\"guard\":\"\"},{\"source\":\"fork_parallel\",\"target\":\"ship_products\",\"guard\":\"\"},{\"source\":\"send_invoice\",\"target\":\"receive_payment\",\"guard\":\"\"},{\"source\":\"receive_payment\",\"target\":\"join_completion\",\"guard\":\"\"},{\"source\":\"ship_products\",\"target\":\"join_completion\",\"guard\":\"\"},{\"source\":\"join_completion\",\"target\":\"end\",\"guard\":\"\"}]}\n"
+  },
+  "job": 6
+}

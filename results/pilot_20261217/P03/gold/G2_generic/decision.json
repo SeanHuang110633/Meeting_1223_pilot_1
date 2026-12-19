@@ -1,0 +1,18 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The 'Review request' node should be a decision node with two outgoing edges, one for 'approved' and one for 'not approved'.",
+      "node_ids": [
+        "n05"
+      ]
+    },
+    {
+      "claim": "The 'decision' node should have guards based on the 'approved' variable.",
+      "node_ids": [
+        "n06"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

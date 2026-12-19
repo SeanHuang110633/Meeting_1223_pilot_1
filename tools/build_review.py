@@ -5,6 +5,9 @@ import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+if any(json.loads(p.read_text()).get('review_status') == 'approved_by_user'
+       for p in (ROOT/'cases').glob('P*/spec.json')):
+    raise SystemExit('Gold has been approved; build_review.py would overwrite approved review decisions.')
 items={
  'P01':[
   ('R1','付款前完成發票形式檢查與正確性核對；允許合理活動分組。','formally review the purchase invoice and ensure its accuracy'),

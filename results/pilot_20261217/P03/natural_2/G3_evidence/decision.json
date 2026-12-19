@@ -1,0 +1,16 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "Missing action node for entering expenses after rejection",
+      "node_ids": "action3"
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [
+      "degree: action3 (action)",
+      "no_path_to_final: action3"
+    ],
+    "violations": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The decision node n04 should be named 'Invoice amount?' to align with the review criteria.",
+      "node_ids": "n04"
+    }
+  ],
+  "trigger_evidence": null
+}

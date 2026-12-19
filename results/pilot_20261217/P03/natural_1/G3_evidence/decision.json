@@ -1,0 +1,18 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "Missing 'Enter Expenses' node after 'end1'",
+      "node_ids": [
+        "end1"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [
+      "degree: action3 (action)",
+      "no_path_to_final: action3"
+    ],
+    "violations": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The decision node needs a guard condition to reflect the approval status.",
+      "node_ids": [
+        "decision1"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

@@ -1,0 +1,18 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "Decision node 'decision1' does not have outgoing edges for all possible outcomes of the condition 'amount > 5000'.",
+      "node_ids": [
+        "decision1"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [
+      "degree: action1 (action)",
+      "guard_on_unsupported_node: action1"
+    ],
+    "violations": []
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "status": "valid",
+  "node_f1": 1.0,
+  "edge_f1": 1.0,
+  "model_matching_score": 1.0,
+  "node_precision": 1.0,
+  "node_recall": 1.0,
+  "edge_precision": 1.0,
+  "edge_recall": 1.0,
+  "avg_task_similarity": 1.0,
+  "matched_nodes": [
+    {
+      "gt_id": "s",
+      "candidate_id": "n01",
+      "type": "startEvent",
+      "score": 1.0
+    },
+    {
+      "gt_id": "e",
+      "candidate_id": "n08",
+      "type": "endEvent",
+      "score": 1.0
+    },
+    {
+      "gt_id": "f",
+      "candidate_id": "n03",
+      "type": "parallelGateway",
+      "score": 1.0
+    },
+    {
+      "gt_id": "j",
+      "candidate_id": "n07",
+      "type": "parallelGateway",
+      "score": 1.0
+    },
+    {
+      "gt_id": "a",
+      "candidate_id": "n02",
+      "type": "task",
+      "score": 1.0
+    },
+    {
+      "gt_id": "h",
+      "candidate_id": "n06",
+      "type": "task",
+      "score": 1.0
+    },
+    {
+      "gt_id": "i",
+      "candidate_id": "n04",
+      "type": "task",
+      "score": 1.0
+    },
+    {
+      "gt_id": "p",
+      "candidate_id": "n05",
+      "type": "task",
+      "score": 1.0
+    }
+  ],
+  "unmatched_gt_nodes": [],
+  "unmatched_candidate_nodes": [],
+  "ambiguities": [],
+  "matched_edges": [
+    {
+      "gt_id": "f0",
+      "candidate_id": "f0"
+    },
+    {
+      "gt_id": "f1",
+      "candidate_id": "f1"
+    },
+    {
+      "gt_id": "f2",
+      "candidate_id": "f2"
+    },
+    {
+      "gt_id": "f3",
+      "candidate_id": "f3"
+    },
+    {
+      "gt_id": "f4",
+      "candidate_id": "f4"
+    },
+    {
+      "gt_id": "f5",
+      "candidate_id": "f5"
+    },
+    {
+      "gt_id": "f6",
+      "candidate_id": "f6"
+    },
+    {
+      "gt_id": "f7",
+      "candidate_id": "f7"
+    }
+  ],
+  "missing_gt_edges": [],
+  "extra_candidate_edges": [],
+  "label_mismatches": [],
+  "method": "Earlier modified one-to-one node/edge matcher, adapted to pilot control graph; not original LADEX B-Match",
+  "embedding": {
+    "model": "Alibaba-NLP/gte-base-en-v1.5",
+    "revision": "a829fd0e060bb84554da0dfd354d0de0f7712b7f",
+    "code_revision": "40ced75c3017eb27626c9d4ea981bde21a2662f4",
+    "threshold": 0.75
+  },
+  "source_hashes": {
+    "bpmn_matcher.py": "e52e68bce58df46e2b2bcdf4ab12c87ef62b8e3f0c8ae4185ed9f288851297a6",
+    "bpmn_evaluator.py": "eefe22f544d123c77eee228eb7350a313549d0991f2686c1790cdc365aefc954"
+  }
+}

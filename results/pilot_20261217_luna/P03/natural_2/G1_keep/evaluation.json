@@ -1,0 +1,8 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: enter_expenses (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

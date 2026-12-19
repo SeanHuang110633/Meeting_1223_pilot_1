@@ -6,8 +6,8 @@ Small pilot preparation for UML activity-diagram evaluation and evidence-guided 
 - [Fixed source versions and hashes](source_manifest.json)
 - [Pilot protocol](docs/PILOT_PROTOCOL.md)
 - [Evaluation definitions and limits](docs/EVALUATION.md)
-- [Gold draft gallery](review.html)
-- [Preparation status and remaining review](docs/PREPARATION_STATUS.md)
+- [Approved Gold gallery](review.html)
+- [Preparation status](docs/PREPARATION_STATUS.md)
 
 ## Local model
 
@@ -46,13 +46,15 @@ permission is not yet established. Retrieve and verify fixed source files:
 
 ```sh
 python3 tools/fetch_sources.py
+
+# Draft creation only. Skip these two scripts for approved cases.
 python3 tools/prepare_cases.py
 python3 tools/build_review.py
 python3 -m unittest discover -s tests -v
 ```
 
-Open `review.html` locally and record decisions in `docs/gold_review.csv`.
-The authored graphs and requirements are review drafts, not approved Gold.
+The Gold, equivalent graphs, defect probes, and 13 human criteria were approved by the user on 2026-12-17; decisions are recorded in `docs/gold_review.csv`.
+The two preparation scripts now stop if rerun against approved cases, so they cannot silently overwrite those decisions.
 
 ## Plan and execute
 
@@ -64,19 +66,18 @@ The default only lists the planned 18 starting graphs and three arms; it makes n
 model calls. After user approval of Gold and the protocol:
 
 ```sh
-python3 tools/run_pilot.py --execute --review-approved
+../Meeting_1124/BPMN_BMatch_Pilot_AgentPack/.venv/bin/python tools/run_pilot.py --execute --review-approved
 python3 tools/export_human_review.py runs/BATCH_ID
 python3 tools/summarize_human.py runs/BATCH_ID
 ```
 
 Complete the exported worksheet before summarizing. Keep `blind_key.json` separate
 from the reviewer. Transport errors stop the batch; they are not silently retried.
-Actual runs are ignored by Git by default to preserve raw outputs locally until
-reviewed for publication.
+Local runs remain in `runs/`. See [archived results](results/README.md) for both batches and the offline validator replay.
 
 ## Optional modified B-Match comparison
 
-The core tools use Python's standard library. The earlier modified matcher uses
+Generation runners and rescoring need the existing embedding environment for unfamiliar labels. See [validator revision](docs/VALIDATOR_1219.md). The earlier modified matcher uses
 the existing embedding environment and cache, without another installation:
 
 ```sh

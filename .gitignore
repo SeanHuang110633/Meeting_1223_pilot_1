@@ -3,7 +3,6 @@ __pycache__/
 .venv/
 private_sources/
 runs/
-setup_check/*.log
-setup_check/*.pid
-setup_check/*.lock
+setup_check/
+results/**/blind_key.json
 cases/**/*.dot

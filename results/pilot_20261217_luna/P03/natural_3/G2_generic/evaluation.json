@@ -1,0 +1,277 @@
+{
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P03-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T06",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T07",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T08",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T09",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T10",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T11",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T12",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first_approval"
+    },
+    {
+      "id": "P03-T13",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T14",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T15",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T16",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T17",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T18",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T19",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T20",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T21",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T22",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T23",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T24",
+      "status": "pending",
+      "witness": null,
+      "scenario": "one_rejection"
+    },
+    {
+      "id": "P03-T25",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T26",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T27",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T28",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T29",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T30",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T31",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T32",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T33",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T34",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T35",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    },
+    {
+      "id": "P03-T36",
+      "status": "pending",
+      "witness": null,
+      "scenario": "two_rejections"
+    }
+  ],
+  "simulations": {
+    "first_approval": {
+      "complete_paths": [],
+      "deadlocks": [],
+      "unknown": [
+        "unsupported_or_exhausted_guard: n05"
+      ],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "enter"
+        ],
+        [
+          "sheet"
+        ]
+      ],
+      "states": 5
+    },
+    "one_rejection": {
+      "complete_paths": [],
+      "deadlocks": [],
+      "unknown": [
+        "unsupported_or_exhausted_guard: n05"
+      ],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "enter"
+        ],
+        [
+          "sheet"
+        ]
+      ],
+      "states": 5
+    },
+    "two_rejections": {
+      "complete_paths": [],
+      "deadlocks": [],
+      "unknown": [
+        "unsupported_or_exhausted_guard: n05"
+      ],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "enter"
+        ],
+        [
+          "sheet"
+        ]
+      ],
+      "states": 5
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

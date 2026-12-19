@@ -1,0 +1,10 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: n05 (action)",
+    "guard_on_unsupported_node: n05",
+    "degree: n07 (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

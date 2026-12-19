@@ -1,0 +1,96 @@
+{
+  "nodes": [
+    {
+      "id": "n01",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "n02",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "n03",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "n04",
+      "type": "action",
+      "label": "Enter expenses"
+    },
+    {
+      "id": "n05",
+      "type": "action",
+      "label": "Generate spreadsheet"
+    },
+    {
+      "id": "n06",
+      "type": "action",
+      "label": "Review request"
+    },
+    {
+      "id": "n07",
+      "type": "decision",
+      "label": "Approved?"
+    },
+    {
+      "id": "n08",
+      "type": "action",
+      "label": "Payout expenses"
+    },
+    {
+      "id": "n09",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "n01",
+      "target": "n02",
+      "guard": ""
+    },
+    {
+      "source": "n03",
+      "target": "n04",
+      "guard": ""
+    },
+    {
+      "source": "n04",
+      "target": "n05",
+      "guard": ""
+    },
+    {
+      "source": "n05",
+      "target": "n06",
+      "guard": ""
+    },
+    {
+      "source": "n06",
+      "target": "n07",
+      "guard": ""
+    },
+    {
+      "source": "n07",
+      "target": "n03",
+      "guard": "not approved"
+    },
+    {
+      "source": "n07",
+      "target": "n08",
+      "guard": "approved"
+    },
+    {
+      "source": "n08",
+      "target": "n09",
+      "guard": ""
+    },
+    {
+      "source": "n02",
+      "target": "n03",
+      "guard": ""
+    }
+  ]
+}

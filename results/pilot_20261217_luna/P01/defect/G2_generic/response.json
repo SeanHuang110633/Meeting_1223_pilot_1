@@ -1,0 +1,6 @@
+{
+  "message": {
+    "content": "{\"issues\":[{\"claim\":\"The decision branches are reversed: approval must occur when amount > 5000, while amounts <= 5000 should continue without approval.\",\"node_ids\":[\"n04\",\"n05\",\"n06\"]}],\"diagram\":{\"nodes\":[{\"id\":\"n01\",\"type\":\"start\",\"label\":\"\"},{\"id\":\"n02\",\"type\":\"action\",\"label\":\"Check invoice formally\"},{\"id\":\"n03\",\"type\":\"action\",\"label\":\"Check invoice accuracy\"},{\"id\":\"n04\",\"type\":\"decision\",\"label\":\"Invoice amount?\"},{\"id\":\"n05\",\"type\":\"action\",\"label\":\"Approve invoice\"},{\"id\":\"n06\",\"type\":\"merge\",\"label\":\"\"},{\"id\":\"n07\",\"type\":\"action\",\"label\":\"Trigger payment\"},{\"id\":\"n08\",\"type\":\"end\",\"label\":\"\"}],\"edges\":[{\"source\":\"n01\",\"target\":\"n02\",\"guard\":\"\"},{\"source\":\"n02\",\"target\":\"n03\",\"guard\":\"\"},{\"source\":\"n03\",\"target\":\"n04\",\"guard\":\"\"},{\"source\":\"n04\",\"target\":\"n05\",\"guard\":\"amount > 5000\"},{\"source\":\"n04\",\"target\":\"n06\",\"guard\":\"amount <= 5000\"},{\"source\":\"n05\",\"target\":\"n06\",\"guard\":\"\"},{\"source\":\"n06\",\"target\":\"n07\",\"guard\":\"\"},{\"source\":\"n07\",\"target\":\"n08\",\"guard\":\"\"}]}}\n"
+  },
+  "job": 14
+}

@@ -1,0 +1,8 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "guard_on_unsupported_node: n05"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

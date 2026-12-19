@@ -1,0 +1,92 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The not approved branch must return to entering expenses so each rejection repeats entering, spreadsheet generation, and review; it must not proceed to payout.",
+      "node_ids": [
+        "n06",
+        "n09",
+        "n03"
+      ]
+    },
+    {
+      "claim": "The approved branch should lead to payout, while the loop merge should feed back into entering expenses rather than payout.",
+      "node_ids": [
+        "n06",
+        "n07",
+        "n09"
+      ]
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P03-T20",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T21",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T22",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T32",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T33",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T34",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
   "id": "P01",
   "source_id": 27,
   "title": "Conditional invoice approval",
-  "review_status": "draft_requires_user_review",
+  "review_status": "approved_by_user",
   "variables": "amount: numeric invoice amount in USD",
   "aliases": {
     "formal": [
@@ -187,5 +187,6 @@
       "b": "pay"
     }
   ],
-  "caution": "Rule-scenario tests are not independent constraint counts. Do not compare their counts as complexity."
+  "caution": "Rule-scenario tests are not independent constraint counts. Do not compare their counts as complexity.",
+  "reviewed_on": "2026-12-17"
 }

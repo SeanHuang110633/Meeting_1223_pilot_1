@@ -1,0 +1,6 @@
+{
+  "message": {
+    "content": "{\"nodes\":[{\"id\":\"start\",\"type\":\"start\",\"label\":\"Start\"},{\"id\":\"receive_order\",\"type\":\"action\",\"label\":\"Receive order\"},{\"id\":\"fork_1\",\"type\":\"fork\",\"label\":\"Fork parallel tasks\"},{\"id\":\"send_invoice\",\"type\":\"action\",\"label\":\"Send invoice\"},{\"id\":\"receive_payment\",\"type\":\"action\",\"label\":\"Receive payment\"},{\"id\":\"ship_products\",\"type\":\"action\",\"label\":\"Ship products\"},{\"id\":\"join_1\",\"type\":\"join\",\"label\":\"Join completed tasks\"},{\"id\":\"end\",\"type\":\"end\",\"label\":\"End\"}],\"edges\":[{\"source\":\"start\",\"target\":\"receive_order\",\"guard\":\"\"},{\"source\":\"receive_order\",\"target\":\"fork_1\",\"guard\":\"\"},{\"source\":\"fork_1\",\"target\":\"send_invoice\",\"guard\":\"\"},{\"source\":\"fork_1\",\"target\":\"ship_products\",\"guard\":\"\"},{\"source\":\"send_invoice\",\"target\":\"receive_payment\",\"guard\":\"\"},{\"source\":\"receive_payment\",\"target\":\"join_1\",\"guard\":\"\"},{\"source\":\"ship_products\",\"target\":\"join_1\",\"guard\":\"\"},{\"source\":\"join_1\",\"target\":\"end\",\"guard\":\"\"}]}\n"
+  },
+  "job": 4
+}

@@ -1,0 +1,13 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The graph performs a second payout after the approval check, but the reviewed criteria require exactly one payout after final approval in every scenario.",
+      "node_ids": [
+        "approval_decision_2",
+        "pay_expenses_2"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}

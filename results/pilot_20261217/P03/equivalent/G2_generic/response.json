@@ -1,0 +1,17 @@
+{
+  "model": "gemma3:4b",
+  "created_at": "2026-12-17T05:50:51.329586Z",
+  "message": {
+    "role": "assistant",
+    "content": "```json\n{\n  \"issues\": [\n    {\n      \"claim\": \"The decision node 'n07' should have mutually exclusive and exhaustive conditions based on the 'approved' variable.\",\n      \"node_ids\": [\n        \"n07\"\n      ]\n    }\n  ],\n  \"diagram\": {\n    \"nodes\": [\n      {\n        \"id\": \"n01\",\n        \"type\": \"start\",\n        \"label\": \"\"\n      },\n      {\n        \"id\": \"n02\",\n        \"type\": \"merge\",\n        \"label\": \"\"\n      },\n      {\n        \"id\": \"n03\",\n        \"type\": \"merge\",\n        \"label\": \"\"\n      },\n      {\n        \"id\": \"n04\",\n        \"type\": \"action\",\n        \"label\": \"Enter expenses\"\n      },\n      {\n        \"id\": \"n05\",\n        \"type\": \"action\",\n        \"label\": \"Generate spreadsheet\"\n      },\n      {\n        \"id\": \"n06\",\n        \"type\": \"action\",\n        \"label\": \"Review request\"\n      },\n      {\n        \"id\": \"n07\",\n        \"type\": \"decision\",\n        \"label\": \"Approved?\"\n      },\n      {\n        \"id\": \"n08\",\n        \"type\": \"action\",\n        \"label\": \"Payout expenses\"\n      },\n      {\n        \"id\": \"n09\",\n        \"type\": \"end\",\n        \"label\": \"\"\n      }\n    ],\n    \"edges\": [\n      {\n        \"source\": \"n01\",\n        \"target\": \"n02\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"n03\",\n        \"target\": \"n04\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"n04\",\n        \"target\": \"n05\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"n05\",\n        \"target\": \"n06\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"n06\",\n        \"target\": \"n07\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"n07\",\n        \"target\": \"n03\",\n        \"guard\": \"not approved\"\n      },\n      {\n        \"source\": \"n07\",\n        \"target\": \"n08\",\n        \"guard\": \"approved\"\n      },\n      {\n        \"source\": \"n08\",\n        \"target\": \"n09\",\n        \"guard\": \"\"\n      },\n      {\n        \"source\": \"n02\",\n        \"target\": \"n03\",\n        \"guard\": \"\"\n      }\n    ]\n  }\n}\n```"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 38529210500,
+  "load_duration": 11680081292,
+  "prompt_eval_count": 2822,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 4274010000,
+  "eval_count": 675,
+  "eval_duration": 22555048000
+}

@@ -1,0 +1,24 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The 'Send Invoice' action should be named 'Issue Invoice' to align with the review criteria.",
+      "node_ids": "action1"
+    },
+    {
+      "claim": "The 'Ship Products' action should be named 'Ship Goods' to align with the review criteria.",
+      "node_ids": "action2"
+    },
+    {
+      "claim": "The 'Receive Payment' action should be named 'Collect Payment' to align with the review criteria.",
+      "node_ids": "action3"
+    }
+  ],
+  "trigger_evidence": {
+    "format_errors": [
+      "degree: start1 (start)",
+      "degree: action3 (action)"
+    ],
+    "violations": []
+  }
+}

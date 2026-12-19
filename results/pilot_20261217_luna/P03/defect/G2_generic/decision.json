@@ -1,0 +1,14 @@
+{
+  "action": "repair_attempt",
+  "reported_issues": [
+    {
+      "claim": "The not-approved branch must return to entering expenses rather than proceeding to payout.",
+      "node_ids": [
+        "n06",
+        "n09",
+        "n07"
+      ]
+    }
+  ],
+  "trigger_evidence": null
+}
