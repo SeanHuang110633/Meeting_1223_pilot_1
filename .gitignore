@@ -6,8 +6,13 @@ runs/
 setup_check/
 results/**/blind_key.json
 cases/**/*.dot
-calibration/review.html
+calibration/shared/*.html
+calibration/shared/data.json
+calibration/shared/labels*.json
+calibration/M1_embedding/scores.json
+calibration/M?_*/inputs/
+calibration/M?_*/runs/
+calibration/comparison/runs/
 calibration/data.json
+calibration/labels.json
 calibration/scores.json
-calibration/labels*.json
-calibration/review_draft.html

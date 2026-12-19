@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib, json, random, sys, subprocess, csv
 here=Path(__file__).resolve().parent
 repo=Path(sys.argv[1])
-commit=json.loads((here.parent/'source_manifest.json').read_text())['commit']
+commit=json.loads((here.parents[1]/'source_manifest.json').read_text())['commit']
 assert subprocess.check_output(['git','-C',repo,'rev-parse','HEAD'],text=True).strip()==commit
 rng=random.Random(1219)
 cases={}

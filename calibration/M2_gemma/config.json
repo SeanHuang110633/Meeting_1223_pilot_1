@@ -1,0 +1,1 @@
+{"model":"gemma3:4b","options":{"temperature":0,"seed":1219,"num_ctx":4096,"num_predict":512}}
