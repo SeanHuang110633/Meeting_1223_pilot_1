@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>活動對應審核</title>
+<style>body{margin:3em auto;max-width:1060px;font:17px/1.6 system-ui;color:#212529}header{position:sticky;top:0;background:white;padding:14px 0;border-bottom:2px solid}button,select,input{font:inherit;padding:6px}button{float:right;background:#222;color:white}section{margin:32px 0}article{display:grid;grid-template-columns:38% 39% 23%;padding:9px;background:#f2f3f4}article:nth-child(odd){background:white}input,select{min-width:0}</style>
+<h1>活動語意對應審核</h1><p>每個流程有 12 個候選說法。請選擇一個完整同義的活動。動作、對象或數值不同選「無對應」。合併多項、僅涵蓋部分或語意不足選「需人工判斷」。備註可留空。請下載標註留存，瀏覽器暫存可能被清除。</p>
+<header><button id="save">下載標註 JSON</button><span id="progress"></span>　匯入 <input type=file id="load"></header>
+<main></main><script>
+const data=DATA_HERE, key='HASH_HERE',fields={}
+let labels={}
+try{labels=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function update(){
+ document.querySelector('#progress').textContent=Object.values(labels).filter(x=>x.label).length+' / 120'
+ try{localStorage.setItem(key,JSON.stringify(labels))}catch{}
+}
+for(const [id,c] of Object.entries(data.cases)){
+ let s=document.createElement('section');document.querySelector('main').append(s)
+ let h=document.createElement('h2');h.textContent='PAGED #'+id;s.append(h)
+ c.queries.forEach((q,i)=>{
+ let k=id+'-'+i,row=document.createElement('article'),t=document.createElement('span'),sel=document.createElement('select'),n=document.createElement('input')
+ t.textContent=q;n.placeholder='備註'
+ sel.add(new Option('待標註',''));c.actions.forEach((a,j)=>sel.add(new Option(a,'A'+j)))
+ sel.add(new Option('無對應','none'));sel.add(new Option('需人工判斷','review'))
+ fields[k]=()=>{sel.value=labels[k]?.label||'';n.value=labels[k]?.note||''};fields[k]()
+ sel.onchange=n.oninput=()=>{labels[k]={label:sel.value,note:n.value};update()}
+ row.append(t,sel,n);s.append(row)
+ })
+}
+update()
+document.querySelector('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({key,labels},null,2)],{type:'application/json'}));a.download='labels.json';a.click()}
+document.querySelector('#load').onchange=async e=>{let x=JSON.parse(await e.target.files[0].text());if(x.key!==key)return alert('版本不同');labels=x.labels;Object.values(fields).forEach(f=>f());update()}
+</script>

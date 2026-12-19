@@ -6,3 +6,7 @@ runs/
 setup_check/
 results/**/blind_key.json
 cases/**/*.dot
+calibration/review.html
+calibration/data.json
+calibration/scores.json
+calibration/labels*.json

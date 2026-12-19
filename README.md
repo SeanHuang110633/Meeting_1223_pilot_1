@@ -86,3 +86,7 @@ the existing embedding environment and cache, without another installation:
 
 This adapted one-to-one node/edge matcher is supplementary; it is not the original
 LADEX B-Match and its score is not a final semantic verdict.
+
+## Activity matching calibration
+
+See [calibration protocol](calibration/README.md) for the independent 120-query labeling task, offline score cache and held-out evaluation.
