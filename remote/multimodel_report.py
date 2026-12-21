@@ -159,7 +159,23 @@ if __name__=='__main__':
     if sys.argv[1]=='compare':
         dest = Path('results/multimodel_comparison')
         dest.mkdir(exist_ok=True)
-        sections = ['# 跨模型探索性預試\n\n僅列同口徑自動評估。三批各自生成自然圖，跨模型不視為同一起始圖。']
+        sections = ["""# 跨模型探索性預試
+
+三批均已完成。僅列同口徑自動評估。三批各自生成自然圖，跨模型不視為同一起始圖。每批各有 24 份初始生成、48 張起始圖、192 個組合。各組評分分母為 48，順序為通過／違反／格式無效／待判。準則分母為零時 0/0 表示無法估計。未能配對的無效圖不可解讀為沒有副作用。
+
+|模型|G1|G2|G3|G4|正式呼叫|匹配失敗/呼叫|截斷|輸入 token|輸出 token|API 秒|
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|"""]
+        for model in MODELS:
+            stats, usage = audit(model)
+            total = sum(stats.values(),Counter())
+            scores = []
+            for arm in p.ARMS:
+                c = sum((v for k,v in stats.items() if k[2]==arm),Counter())
+                scores.append('/'.join(str(c[k]) for k in ('pass','failed','invalid','pending')))
+            sections[0] += '\n|'+'|'.join(map(str,[model,*scores,len(usage),
+                f"{total['err_match']}/{total['match']}",total['length'],total['prompt_eval_count'],
+                total['eval_count'],round(total['total_duration']/1e9,2)]))+'|'
+        sections.append("""三批皆送出 think=false。DeepSeek-R1 的正式回應仍全部含獨立 thinking，只有 content 參與評估。7 份空答案與 8 次截斷重疊，不能相加。Qwen3 與 DeepSeek 測通的匹配結果多包一層物件，仍沿用原驗證規則。正式匹配失敗表示未通過解析或契約驗證，不能直接解讀為語意錯誤。人工覆核應涵蓋待判、匹配失敗、無效圖及截斷，另查 P06 終點與 P08 歧義。盲審請使用各批本機 human_review，公開 review 含組別。""")
         for model in MODELS:
             path = Path('results')/root(model).name/'report.md'
             sections.append(path.read_text().split('## 公開範圍')[0].strip())
