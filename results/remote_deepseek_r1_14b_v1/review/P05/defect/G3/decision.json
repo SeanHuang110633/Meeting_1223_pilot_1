@@ -1,0 +1,34 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P05-T05",
+        "status": "violated",
+        "witness": [
+          "risk",
+          "credit",
+          "assess",
+          "reject",
+          "pack",
+          "send"
+        ],
+        "scenario": "eligible_false"
+      },
+      {
+        "id": "P05-T06",
+        "status": "violated",
+        "witness": [
+          "risk",
+          "credit",
+          "assess",
+          "reject",
+          "pack",
+          "send"
+        ],
+        "scenario": "eligible_false"
+      }
+    ]
+  }
+}

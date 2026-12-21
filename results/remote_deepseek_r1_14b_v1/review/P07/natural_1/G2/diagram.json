@@ -1,0 +1,111 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "low_inventory",
+      "type": "action",
+      "label": "Low Inventory"
+    },
+    {
+      "id": "create_pr1",
+      "type": "action",
+      "label": "Create P.R."
+    },
+    {
+      "id": "submit_po",
+      "type": "action",
+      "label": "Submit P.O."
+    },
+    {
+      "id": "ship_material",
+      "type": "action",
+      "label": "Ship Material"
+    },
+    {
+      "id": "decision_shipment",
+      "type": "decision",
+      "label": "Is shipment okay?"
+    },
+    {
+      "id": "communicate_problems",
+      "type": "action",
+      "label": "Communicate Shipment Problems"
+    },
+    {
+      "id": "merge_shipment",
+      "type": "merge",
+      "label": "Merge Shipment Check"
+    },
+    {
+      "id": "send_payment",
+      "type": "action",
+      "label": "Send Payment"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "low_inventory",
+      "guard": ""
+    },
+    {
+      "source": "low_inventory",
+      "target": "create_pr1",
+      "guard": ""
+    },
+    {
+      "source": "create_pr1",
+      "target": "submit_po",
+      "guard": ""
+    },
+    {
+      "source": "submit_po",
+      "target": "ship_material",
+      "guard": ""
+    },
+    {
+      "source": "ship_material",
+      "target": "decision_shipment",
+      "guard": ""
+    },
+    {
+      "source": "decision_shipment",
+      "target": "send_payment",
+      "guard": "accepted == true"
+    },
+    {
+      "source": "decision_shipment",
+      "target": "communicate_problems",
+      "guard": "accepted == false"
+    },
+    {
+      "source": "communicate_problems",
+      "target": "merge_shipment",
+      "guard": ""
+    },
+    {
+      "source": "send_payment",
+      "target": "merge_shipment",
+      "guard": ""
+    },
+    {
+      "source": "merge_shipment",
+      "target": "send_payment",
+      "guard": ""
+    },
+    {
+      "source": "send_payment",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "When 'invite' is false, the process should end without scheduling an interview. However, the graph continues to the interview step.",
+        "node_ids": [
+          "n03",
+          "n04",
+          "n05"
+        ]
+      }
+    ]
+  }
+}

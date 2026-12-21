@@ -1,0 +1,71 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "review_cv",
+      "type": "action",
+      "label": "Review CV"
+    },
+    {
+      "id": "review_cv_decision",
+      "type": "decision",
+      "label": "Decision"
+    },
+    {
+      "id": "send_negative_email",
+      "type": "action",
+      "label": "Send Negative Email"
+    },
+    {
+      "id": "invite_candidate",
+      "type": "action",
+      "label": "Invite Candidate"
+    },
+    {
+      "id": "schedule_interview",
+      "type": "action",
+      "label": "Schedule Interview"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "review_cv",
+      "guard": ""
+    },
+    {
+      "source": "review_cv",
+      "target": "review_cv_decision",
+      "guard": ""
+    },
+    {
+      "source": "review_cv_decision",
+      "target": "send_negative_email",
+      "guard": "invite == False"
+    },
+    {
+      "source": "review_cv_decision",
+      "target": "invite_candidate",
+      "guard": "invite == True"
+    },
+    {
+      "source": "invite_candidate",
+      "target": "schedule_interview",
+      "guard": ""
+    },
+    {
+      "source": "schedule_interview",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "schema: nodes and edges must be arrays"
+    ],
+    "violations": []
+  }
+}

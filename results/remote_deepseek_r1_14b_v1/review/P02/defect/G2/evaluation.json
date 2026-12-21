@@ -1,0 +1,174 @@
+{
+  "action_matches": {},
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P02-T01",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "normal"
+    },
+    {
+      "id": "P02-T02",
+      "status": "violated",
+      "witness": [
+        "order",
+        "ship"
+      ],
+      "scenario": "normal"
+    },
+    {
+      "id": "P02-T03",
+      "status": "violated",
+      "witness": [
+        "order",
+        "ship"
+      ],
+      "scenario": "normal"
+    },
+    {
+      "id": "P02-T04",
+      "status": "violated",
+      "witness": [
+        "order",
+        "invoice",
+        "payment"
+      ],
+      "scenario": "normal"
+    },
+    {
+      "id": "P02-T05",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "normal"
+    },
+    {
+      "id": "P02-T06",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "normal"
+    },
+    {
+      "id": "P02-T07",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "normal"
+    },
+    {
+      "id": "P02-T08",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "normal"
+    }
+  ],
+  "simulations": {
+    "normal": {
+      "complete_paths": [
+        [
+          "order",
+          "ship"
+        ],
+        [
+          "order",
+          "invoice",
+          "payment"
+        ],
+        [
+          "order",
+          "invoice",
+          "ship"
+        ],
+        [
+          "order",
+          "ship",
+          "invoice"
+        ],
+        [
+          "order",
+          "invoice",
+          "payment",
+          "ship"
+        ],
+        [
+          "order",
+          "invoice",
+          "payment",
+          "ship"
+        ],
+        [
+          "order",
+          "invoice",
+          "ship",
+          "payment"
+        ],
+        [
+          "order",
+          "invoice",
+          "ship",
+          "payment"
+        ],
+        [
+          "order",
+          "ship",
+          "invoice",
+          "payment"
+        ],
+        [
+          "order",
+          "ship",
+          "invoice",
+          "payment"
+        ],
+        [
+          "order",
+          "invoice",
+          "payment",
+          "ship"
+        ],
+        [
+          "order",
+          "invoice",
+          "ship",
+          "payment"
+        ],
+        [
+          "order",
+          "ship",
+          "invoice",
+          "payment"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "order"
+        ],
+        [
+          "invoice",
+          "ship"
+        ],
+        [
+          "payment",
+          "ship"
+        ],
+        [
+          "invoice"
+        ],
+        [
+          "ship"
+        ],
+        [
+          "payment"
+        ]
+      ],
+      "states": 25
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

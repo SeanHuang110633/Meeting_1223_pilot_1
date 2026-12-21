@@ -1,0 +1,15 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: add_description_and_upload_image (action)"
+    ],
+    "violations": [],
+    "tested_after_inserting_merges": [
+      {
+        "before": "add_description_and_upload_image",
+        "merge": "merge_add_description_and_upload_image"
+      }
+    ]
+  }
+}

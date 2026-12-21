@@ -1,0 +1,26 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: trigger (action)"
+    ],
+    "critique": [
+      {
+        "claim": "The workflow requires a formal review followed by an accuracy check, but the graph omits the accuracy check. Additionally, the graph does not ensure that the accuracy check occurs before payment.",
+        "node_ids": [
+          "review",
+          "decision",
+          "trigger"
+        ]
+      },
+      {
+        "claim": "The workflow specifies that the accuracy check must occur after the formal review and before payment, but the graph does not enforce this precedence.",
+        "node_ids": [
+          "review",
+          "decision",
+          "trigger"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: add_description_and_upload_image (action)"
+    ],
+    "critique": []
+  }
+}

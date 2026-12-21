@@ -142,6 +142,8 @@ def export(model):
 
 正式批次 24 份自然生成原文及 48 份 G1 圖形紀錄已保留，192 個唯一組合，佇列清空。共 {len(usage)} 次呼叫，空答案 {sum(x['empty']=='True' for x in usage)}，含 thinking {sum(x['thinking']=='True' for x in usage)}，截斷 {total['length']}。失敗與待判留供人工覆核。各階段失敗可能重疊。
 
+截斷中有思考且答案空白 {sum(x['done_reason']=='length' and x['thinking']=='True' and x['empty']=='True' for x in usage)} 次。輸出 token 採 API eval_count，未拆估思考與答案各自的 token。
+
 {table(stats)}
 
 ## 公開範圍

@@ -1,0 +1,237 @@
+{
+  "decision_violations": [],
+  "action_matches": {},
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P06-T01",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "first"
+    },
+    {
+      "id": "P06-T02",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "first"
+    },
+    {
+      "id": "P06-T03",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "first"
+    },
+    {
+      "id": "P06-T04",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "abort"
+    },
+    {
+      "id": "P06-T05",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "abort"
+    },
+    {
+      "id": "P06-T06",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "abort"
+    },
+    {
+      "id": "P06-T07",
+      "status": "violated",
+      "witness": [
+        "desc",
+        "upload",
+        "desc",
+        "upload"
+      ],
+      "scenario": "retry_ok"
+    },
+    {
+      "id": "P06-T08",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "retry_ok"
+    },
+    {
+      "id": "P06-T09",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "retry_ok"
+    },
+    {
+      "id": "P06-T10",
+      "status": "violated",
+      "witness": [
+        "desc",
+        "upload",
+        "desc",
+        "upload"
+      ],
+      "scenario": "retry_abort"
+    },
+    {
+      "id": "P06-T11",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "retry_abort"
+    },
+    {
+      "id": "P06-T12",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "retry_abort"
+    },
+    {
+      "id": "P06-T13",
+      "status": "violated",
+      "witness": [
+        "desc",
+        "upload",
+        "desc",
+        "upload",
+        "desc",
+        "upload"
+      ],
+      "scenario": "twice"
+    },
+    {
+      "id": "P06-T14",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "twice"
+    },
+    {
+      "id": "P06-T15",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "twice"
+    }
+  ],
+  "simulations": {
+    "first": {
+      "complete_paths": [
+        [
+          "desc",
+          "upload"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "desc"
+        ],
+        [
+          "upload"
+        ]
+      ],
+      "states": 6
+    },
+    "abort": {
+      "complete_paths": [
+        [
+          "desc",
+          "upload"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "desc"
+        ],
+        [
+          "upload"
+        ]
+      ],
+      "states": 7
+    },
+    "retry_ok": {
+      "complete_paths": [
+        [
+          "desc",
+          "upload",
+          "desc",
+          "upload"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "desc"
+        ],
+        [
+          "upload"
+        ]
+      ],
+      "states": 11
+    },
+    "retry_abort": {
+      "complete_paths": [
+        [
+          "desc",
+          "upload",
+          "desc",
+          "upload"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "desc"
+        ],
+        [
+          "upload"
+        ]
+      ],
+      "states": 12
+    },
+    "twice": {
+      "complete_paths": [
+        [
+          "desc",
+          "upload",
+          "desc",
+          "upload",
+          "desc",
+          "upload"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "desc"
+        ],
+        [
+          "upload"
+        ]
+      ],
+      "states": 16
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

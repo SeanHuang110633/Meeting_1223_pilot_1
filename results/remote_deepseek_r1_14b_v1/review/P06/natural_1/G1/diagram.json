@@ -1,0 +1,91 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "action1",
+      "type": "action",
+      "label": "Add image description and upload image"
+    },
+    {
+      "id": "decision1",
+      "type": "decision",
+      "label": "Upload successful?"
+    },
+    {
+      "id": "action2",
+      "type": "action",
+      "label": "Display 'Image upload successful'"
+    },
+    {
+      "id": "action3",
+      "type": "action",
+      "label": "Display 'Unsuccessful upload, try again'"
+    },
+    {
+      "id": "decision2",
+      "type": "decision",
+      "label": "Retry upload?"
+    },
+    {
+      "id": "action4",
+      "type": "action",
+      "label": "Handle upload error"
+    },
+    {
+      "id": "end1",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "action1",
+      "guard": ""
+    },
+    {
+      "source": "action1",
+      "target": "decision1",
+      "guard": ""
+    },
+    {
+      "source": "decision1",
+      "target": "action2",
+      "guard": "success"
+    },
+    {
+      "source": "decision1",
+      "target": "action3",
+      "guard": "not success"
+    },
+    {
+      "source": "action2",
+      "target": "end1",
+      "guard": ""
+    },
+    {
+      "source": "action3",
+      "target": "decision2",
+      "guard": ""
+    },
+    {
+      "source": "decision2",
+      "target": "action1",
+      "guard": "retry"
+    },
+    {
+      "source": "decision2",
+      "target": "action4",
+      "guard": "not retry"
+    },
+    {
+      "source": "action4",
+      "target": "end1",
+      "guard": ""
+    }
+  ]
+}

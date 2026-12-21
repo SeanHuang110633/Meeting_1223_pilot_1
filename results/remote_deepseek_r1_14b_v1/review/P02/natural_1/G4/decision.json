@@ -1,0 +1,15 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires that payment occurs after invoice, but the graph incorrectly requires payment to wait for both invoice and shipping. The payment should not depend on shipping.",
+        "node_ids": [
+          "n04",
+          "n06"
+        ]
+      }
+    ]
+  }
+}

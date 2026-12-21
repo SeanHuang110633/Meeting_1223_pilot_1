@@ -1,0 +1,15 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The graph incorrectly routes low and boundary amounts to the approval action (n05) when it should not occur, and fails to route high amounts to approval, violating the workflow's conditional approval requirement.",
+        "node_ids": [
+          "n04",
+          "n05"
+        ]
+      }
+    ]
+  }
+}

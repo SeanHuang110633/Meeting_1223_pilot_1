@@ -1,0 +1,38 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P02-T01",
+        "status": "violated",
+        "witness": [
+          "invoice",
+          "payment",
+          "ship"
+        ],
+        "scenario": "normal"
+      },
+      {
+        "id": "P02-T05",
+        "status": "violated",
+        "witness": [
+          "invoice",
+          "payment",
+          "ship"
+        ],
+        "scenario": "normal"
+      },
+      {
+        "id": "P02-T06",
+        "status": "violated",
+        "witness": [
+          "invoice",
+          "payment",
+          "ship"
+        ],
+        "scenario": "normal"
+      }
+    ]
+  }
+}

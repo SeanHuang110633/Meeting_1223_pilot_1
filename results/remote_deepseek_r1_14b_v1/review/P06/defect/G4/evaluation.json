@@ -1,0 +1,7 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "schema: nodes and edges must be arrays"
+  ],
+  "requirements": []
+}

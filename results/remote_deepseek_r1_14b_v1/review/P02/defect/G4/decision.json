@@ -1,0 +1,14 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The process should end only after both payment and shipping are completed, but the graph allows ending after shipping alone.",
+        "node_ids": [
+          "n07"
+        ]
+      }
+    ]
+  }
+}

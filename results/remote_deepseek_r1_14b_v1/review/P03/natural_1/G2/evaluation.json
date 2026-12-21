@@ -1,0 +1,445 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: enter_expenses (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true,
+  "format_recheck": {
+    "repairs": [
+      {
+        "before": "enter_expenses",
+        "merge": "merge_enter_expenses"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "label": "Start"
+        },
+        {
+          "id": "enter_expenses",
+          "type": "action",
+          "label": "Enter Expenses"
+        },
+        {
+          "id": "generate_spreadsheet",
+          "type": "action",
+          "label": "Generate Spreadsheet"
+        },
+        {
+          "id": "approve_request",
+          "type": "decision",
+          "label": "Approve Request?"
+        },
+        {
+          "id": "approve_yes",
+          "type": "action",
+          "label": "Approved"
+        },
+        {
+          "id": "approve_no",
+          "type": "action",
+          "label": "Not Approved"
+        },
+        {
+          "id": "pay_expenses",
+          "type": "action",
+          "label": "Pay Expenses"
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "label": "End"
+        },
+        {
+          "id": "merge_enter_expenses",
+          "type": "merge",
+          "label": ""
+        }
+      ],
+      "edges": [
+        {
+          "source": "start",
+          "target": "merge_enter_expenses"
+        },
+        {
+          "source": "enter_expenses",
+          "target": "generate_spreadsheet"
+        },
+        {
+          "source": "generate_spreadsheet",
+          "target": "approve_request"
+        },
+        {
+          "source": "approve_request",
+          "target": "approve_yes",
+          "guard": "approved"
+        },
+        {
+          "source": "approve_request",
+          "target": "approve_no",
+          "guard": "not approved"
+        },
+        {
+          "source": "approve_no",
+          "target": "merge_enter_expenses"
+        },
+        {
+          "source": "approve_yes",
+          "target": "pay_expenses"
+        },
+        {
+          "source": "pay_expenses",
+          "target": "end"
+        },
+        {
+          "source": "merge_enter_expenses",
+          "target": "enter_expenses",
+          "guard": ""
+        }
+      ]
+    },
+    "evaluation": {
+      "action_matches": {
+        "approve_yes": {
+          "match": null,
+          "reason": "missing",
+          "label": "Approved",
+          "model": "deepseek-r1:14b"
+        },
+        "approve_no": {
+          "match": null,
+          "reason": "missing",
+          "label": "Not Approved",
+          "model": "deepseek-r1:14b"
+        }
+      },
+      "format_status": "valid",
+      "format_errors": [],
+      "requirements": [
+        {
+          "id": "P03-T01",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T02",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T03",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T04",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T05",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T06",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T07",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T08",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T09",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T10",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T11",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T12",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T13",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T14",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T15",
+          "status": "pending",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T16",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T17",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T18",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T19",
+          "status": "pending",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T20",
+          "status": "pending",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T21",
+          "status": "pending",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T22",
+          "status": "pending",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T23",
+          "status": "pending",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T24",
+          "status": "pending",
+          "witness": null,
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T25",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T26",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T27",
+          "status": "pending",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T28",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T29",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T30",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T31",
+          "status": "pending",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T32",
+          "status": "pending",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T33",
+          "status": "pending",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T34",
+          "status": "pending",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T35",
+          "status": "pending",
+          "witness": null,
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T36",
+          "status": "pending",
+          "witness": null,
+          "scenario": "two_rejections"
+        }
+      ],
+      "simulations": {
+        "first_approval": {
+          "complete_paths": [
+            [
+              "enter",
+              "sheet",
+              "UNMAPPED:Approved",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Approved",
+            "Not Approved"
+          ],
+          "enabled_action_sets": [
+            [
+              "enter"
+            ],
+            [
+              "sheet"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 8
+        },
+        "one_rejection": {
+          "complete_paths": [
+            [
+              "enter",
+              "sheet",
+              "UNMAPPED:Not Approved",
+              "enter",
+              "sheet",
+              "UNMAPPED:Approved",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Approved",
+            "Not Approved"
+          ],
+          "enabled_action_sets": [
+            [
+              "enter"
+            ],
+            [
+              "sheet"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 13
+        },
+        "two_rejections": {
+          "complete_paths": [
+            [
+              "enter",
+              "sheet",
+              "UNMAPPED:Not Approved",
+              "enter",
+              "sheet",
+              "UNMAPPED:Not Approved",
+              "enter",
+              "sheet",
+              "UNMAPPED:Approved",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Approved",
+            "Not Approved"
+          ],
+          "enabled_action_sets": [
+            [
+              "enter"
+            ],
+            [
+              "sheet"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 18
+        }
+      },
+      "needs_human_review": true,
+      "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+    }
+  }
+}

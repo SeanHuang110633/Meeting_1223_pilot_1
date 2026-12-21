@@ -1,0 +1,95 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "enter_expenses",
+      "type": "action",
+      "label": "Enter Expenses"
+    },
+    {
+      "id": "generate_spreadsheet",
+      "type": "action",
+      "label": "Generate Spreadsheet"
+    },
+    {
+      "id": "review_request",
+      "type": "decision",
+      "label": "Review Request"
+    },
+    {
+      "id": "request_disapproved",
+      "type": "action",
+      "label": "Request Disapproved"
+    },
+    {
+      "id": "request_approved",
+      "type": "action",
+      "label": "Request Approved"
+    },
+    {
+      "id": "check_approval_again",
+      "type": "decision",
+      "label": "Check Approval Again"
+    },
+    {
+      "id": "pay_expenses",
+      "type": "action",
+      "label": "Pay Expenses"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "enter_expenses"
+    },
+    {
+      "source": "enter_expenses",
+      "target": "generate_spreadsheet"
+    },
+    {
+      "source": "generate_spreadsheet",
+      "target": "review_request"
+    },
+    {
+      "source": "review_request",
+      "target": "request_disapproved",
+      "guard": "not approved"
+    },
+    {
+      "source": "review_request",
+      "target": "request_approved",
+      "guard": "approved"
+    },
+    {
+      "source": "request_disapproved",
+      "target": "enter_expenses"
+    },
+    {
+      "source": "request_approved",
+      "target": "check_approval_again"
+    },
+    {
+      "source": "check_approval_again",
+      "target": "pay_expenses",
+      "guard": "approved"
+    },
+    {
+      "source": "check_approval_again",
+      "target": "request_disapproved",
+      "guard": "not approved"
+    },
+    {
+      "source": "pay_expenses",
+      "target": "end"
+    }
+  ]
+}

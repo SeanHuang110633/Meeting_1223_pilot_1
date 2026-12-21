@@ -1,0 +1,10 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: enter_expenses (action)",
+      "degree: request_disapproved (action)"
+    ],
+    "critique": []
+  }
+}

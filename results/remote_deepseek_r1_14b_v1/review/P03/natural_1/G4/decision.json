@@ -1,0 +1,19 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: enter_expenses (action)",
+      "degree: approve_no (action)"
+    ],
+    "critique": [
+      {
+        "claim": "The workflow requires that after each payout, the process checks again if the request is approved. However, the graph only allows a single payout and does not loop back to check approval status after payout.",
+        "node_ids": [
+          "approve_request",
+          "is_approved",
+          "pay_expenses"
+        ]
+      }
+    ]
+  }
+}

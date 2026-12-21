@@ -1,0 +1,393 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: action2 (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true,
+  "format_recheck": {
+    "repairs": [
+      {
+        "before": "action2",
+        "merge": "merge_action2"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "label": "Start"
+        },
+        {
+          "id": "action1",
+          "type": "action",
+          "label": "Add image description"
+        },
+        {
+          "id": "action2",
+          "type": "action",
+          "label": "Upload image"
+        },
+        {
+          "id": "decision1",
+          "type": "decision",
+          "label": "Upload successful?"
+        },
+        {
+          "id": "action3",
+          "type": "action",
+          "label": "Display 'Image upload successful'"
+        },
+        {
+          "id": "action4",
+          "type": "action",
+          "label": "Display 'Unsuccessful upload, try again'"
+        },
+        {
+          "id": "decision2",
+          "type": "decision",
+          "label": "Retry upload?"
+        },
+        {
+          "id": "action5",
+          "type": "action",
+          "label": "Handle upload error"
+        },
+        {
+          "id": "end1",
+          "type": "end",
+          "label": "End"
+        },
+        {
+          "id": "merge_action2",
+          "type": "merge",
+          "label": ""
+        }
+      ],
+      "edges": [
+        {
+          "source": "start",
+          "target": "action1",
+          "guard": ""
+        },
+        {
+          "source": "action1",
+          "target": "merge_action2",
+          "guard": ""
+        },
+        {
+          "source": "action2",
+          "target": "decision1",
+          "guard": ""
+        },
+        {
+          "source": "decision1",
+          "target": "action3",
+          "guard": "success"
+        },
+        {
+          "source": "decision1",
+          "target": "action4",
+          "guard": "not success"
+        },
+        {
+          "source": "action3",
+          "target": "end1",
+          "guard": ""
+        },
+        {
+          "source": "action4",
+          "target": "decision2",
+          "guard": ""
+        },
+        {
+          "source": "decision2",
+          "target": "merge_action2",
+          "guard": "retry"
+        },
+        {
+          "source": "decision2",
+          "target": "action5",
+          "guard": "not retry"
+        },
+        {
+          "source": "action5",
+          "target": "end1",
+          "guard": ""
+        },
+        {
+          "source": "merge_action2",
+          "target": "action2",
+          "guard": ""
+        }
+      ]
+    },
+    "evaluation": {
+      "decision_violations": [],
+      "action_matches": {
+        "action3": {
+          "match": null,
+          "reason": "missing",
+          "label": "Display 'Image upload successful'",
+          "model": "deepseek-r1:14b"
+        },
+        "action4": {
+          "match": null,
+          "reason": "missing",
+          "label": "Display 'Unsuccessful upload, try again'",
+          "model": "deepseek-r1:14b"
+        },
+        "action5": {
+          "match": null,
+          "reason": "missing",
+          "label": "Handle upload error",
+          "model": "deepseek-r1:14b"
+        }
+      },
+      "format_status": "valid",
+      "format_errors": [],
+      "requirements": [
+        {
+          "id": "P06-T01",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T02",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T03",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T04",
+          "status": "pending",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T05",
+          "status": "pending",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T06",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T07",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T08",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T09",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T10",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T11",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T12",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T13",
+          "status": "pending",
+          "witness": null,
+          "scenario": "twice"
+        },
+        {
+          "id": "P06-T14",
+          "status": "pending",
+          "witness": null,
+          "scenario": "twice"
+        },
+        {
+          "id": "P06-T15",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "twice"
+        }
+      ],
+      "simulations": {
+        "first": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload",
+              "UNMAPPED:Display 'Image upload successful'"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Display 'Image upload successful'",
+            "Display 'Unsuccessful upload, try again'",
+            "Handle upload error"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 7
+        },
+        "abort": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload",
+              "UNMAPPED:Display 'Unsuccessful upload, try again'",
+              "UNMAPPED:Handle upload error"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Display 'Image upload successful'",
+            "Display 'Unsuccessful upload, try again'",
+            "Handle upload error"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 9
+        },
+        "retry_ok": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload",
+              "UNMAPPED:Display 'Unsuccessful upload, try again'",
+              "upload",
+              "UNMAPPED:Display 'Image upload successful'"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Display 'Image upload successful'",
+            "Display 'Unsuccessful upload, try again'",
+            "Handle upload error"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 12
+        },
+        "retry_abort": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload",
+              "UNMAPPED:Display 'Unsuccessful upload, try again'",
+              "upload",
+              "UNMAPPED:Display 'Unsuccessful upload, try again'",
+              "UNMAPPED:Handle upload error"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Display 'Image upload successful'",
+            "Display 'Unsuccessful upload, try again'",
+            "Handle upload error"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 14
+        },
+        "twice": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload",
+              "UNMAPPED:Display 'Unsuccessful upload, try again'",
+              "upload",
+              "UNMAPPED:Display 'Unsuccessful upload, try again'",
+              "upload",
+              "UNMAPPED:Display 'Image upload successful'"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Display 'Image upload successful'",
+            "Display 'Unsuccessful upload, try again'",
+            "Handle upload error"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 17
+        }
+      },
+      "needs_human_review": true,
+      "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+    }
+  }
+}

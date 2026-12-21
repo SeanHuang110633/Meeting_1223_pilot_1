@@ -1,0 +1,66 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "review",
+      "type": "action",
+      "label": "Review Purchase Invoice"
+    },
+    {
+      "id": "decision",
+      "type": "decision",
+      "label": "Is Invoice Amount > $5000?"
+    },
+    {
+      "id": "approve",
+      "type": "action",
+      "label": "Approve Purchase Invoice"
+    },
+    {
+      "id": "trigger",
+      "type": "action",
+      "label": "Trigger Payment"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "review",
+      "guard": ""
+    },
+    {
+      "source": "review",
+      "target": "decision",
+      "guard": ""
+    },
+    {
+      "source": "decision",
+      "target": "approve",
+      "guard": "amount > 5000"
+    },
+    {
+      "source": "decision",
+      "target": "trigger",
+      "guard": "not (amount > 5000)"
+    },
+    {
+      "source": "approve",
+      "target": "trigger",
+      "guard": ""
+    },
+    {
+      "source": "trigger",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

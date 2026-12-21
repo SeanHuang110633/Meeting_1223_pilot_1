@@ -1,0 +1,271 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: add_description_and_upload_image (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true,
+  "format_recheck": {
+    "repairs": [
+      {
+        "before": "add_description_and_upload_image",
+        "merge": "merge_add_description_and_upload_image"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "label": "Start"
+        },
+        {
+          "id": "add_description_and_upload_image",
+          "type": "action",
+          "label": "Add image description and upload image"
+        },
+        {
+          "id": "check_upload_success",
+          "type": "decision",
+          "label": "Check upload success"
+        },
+        {
+          "id": "upload_successful_end",
+          "type": "end",
+          "label": "Upload successful"
+        },
+        {
+          "id": "retry_decision",
+          "type": "decision",
+          "label": "Retry upload"
+        },
+        {
+          "id": "upload_failed_end",
+          "type": "end",
+          "label": "Upload failed"
+        },
+        {
+          "id": "merge_add_description_and_upload_image",
+          "type": "merge",
+          "label": ""
+        }
+      ],
+      "edges": [
+        {
+          "source": "start",
+          "target": "merge_add_description_and_upload_image",
+          "guard": ""
+        },
+        {
+          "source": "add_description_and_upload_image",
+          "target": "check_upload_success",
+          "guard": ""
+        },
+        {
+          "source": "check_upload_success",
+          "target": "upload_successful_end",
+          "guard": "success == True"
+        },
+        {
+          "source": "check_upload_success",
+          "target": "retry_decision",
+          "guard": "success == False"
+        },
+        {
+          "source": "retry_decision",
+          "target": "merge_add_description_and_upload_image",
+          "guard": "retry == True"
+        },
+        {
+          "source": "retry_decision",
+          "target": "upload_failed_end",
+          "guard": "retry == False"
+        },
+        {
+          "source": "merge_add_description_and_upload_image",
+          "target": "add_description_and_upload_image",
+          "guard": ""
+        }
+      ]
+    },
+    "evaluation": {
+      "decision_violations": [],
+      "action_matches": {
+        "add_description_and_upload_image": {
+          "match": null,
+          "reason": "missing",
+          "label": "Add image description and upload image",
+          "model": "deepseek-r1:14b"
+        }
+      },
+      "format_status": "valid",
+      "format_errors": [],
+      "requirements": [
+        {
+          "id": "P06-T01",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T02",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T03",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T04",
+          "status": "pending",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T05",
+          "status": "pending",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T06",
+          "status": "pending",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T07",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T08",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T09",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T10",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T11",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T12",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T13",
+          "status": "pending",
+          "witness": null,
+          "scenario": "twice"
+        },
+        {
+          "id": "P06-T14",
+          "status": "pending",
+          "witness": null,
+          "scenario": "twice"
+        },
+        {
+          "id": "P06-T15",
+          "status": "pending",
+          "witness": null,
+          "scenario": "twice"
+        }
+      ],
+      "simulations": {
+        "first": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "unsupported_or_exhausted_guard: check_upload_success"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Add image description and upload image"
+          ],
+          "enabled_action_sets": [],
+          "states": 4
+        },
+        "abort": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "unsupported_or_exhausted_guard: check_upload_success"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Add image description and upload image"
+          ],
+          "enabled_action_sets": [],
+          "states": 4
+        },
+        "retry_ok": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "unsupported_or_exhausted_guard: check_upload_success"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Add image description and upload image"
+          ],
+          "enabled_action_sets": [],
+          "states": 4
+        },
+        "retry_abort": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "unsupported_or_exhausted_guard: check_upload_success"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Add image description and upload image"
+          ],
+          "enabled_action_sets": [],
+          "states": 4
+        },
+        "twice": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "unsupported_or_exhausted_guard: check_upload_success"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Add image description and upload image"
+          ],
+          "enabled_action_sets": [],
+          "states": 4
+        }
+      },
+      "needs_human_review": true,
+      "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+    }
+  }
+}

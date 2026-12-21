@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "enter_expenses",
+      "type": "action",
+      "label": "Enter Expenses"
+    },
+    {
+      "id": "generate_spreadsheet",
+      "type": "action",
+      "label": "Generate Spreadsheet"
+    },
+    {
+      "id": "review_request",
+      "type": "decision",
+      "label": "Review Request"
+    },
+    {
+      "id": "pay_expenses",
+      "type": "action",
+      "label": "Pay Expenses"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "enter_expenses"
+    },
+    {
+      "source": "enter_expenses",
+      "target": "generate_spreadsheet"
+    },
+    {
+      "source": "generate_spreadsheet",
+      "target": "review_request"
+    },
+    {
+      "source": "review_request",
+      "target": "pay_expenses",
+      "guard": "approved"
+    },
+    {
+      "source": "review_request",
+      "target": "enter_expenses",
+      "guard": "not approved"
+    },
+    {
+      "source": "pay_expenses",
+      "target": "end"
+    }
+  ]
+}

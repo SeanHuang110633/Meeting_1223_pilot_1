@@ -1,0 +1,76 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "add_description",
+      "type": "action",
+      "label": "Add image description"
+    },
+    {
+      "id": "upload_image",
+      "type": "action",
+      "label": "Upload image"
+    },
+    {
+      "id": "check_upload_success",
+      "type": "decision",
+      "label": "Check upload success"
+    },
+    {
+      "id": "upload_successful_end",
+      "type": "end",
+      "label": "Upload successful"
+    },
+    {
+      "id": "retry_upload",
+      "type": "decision",
+      "label": "Retry upload"
+    },
+    {
+      "id": "upload_failed_end",
+      "type": "end",
+      "label": "Upload failed"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "add_description",
+      "guard": ""
+    },
+    {
+      "source": "add_description",
+      "target": "upload_image",
+      "guard": ""
+    },
+    {
+      "source": "upload_image",
+      "target": "check_upload_success",
+      "guard": ""
+    },
+    {
+      "source": "check_upload_success",
+      "target": "upload_successful_end",
+      "guard": "success == True"
+    },
+    {
+      "source": "check_upload_success",
+      "target": "retry_upload",
+      "guard": "success == False"
+    },
+    {
+      "source": "retry_upload",
+      "target": "upload_image",
+      "guard": "retry == True"
+    },
+    {
+      "source": "retry_upload",
+      "target": "upload_failed_end",
+      "guard": "retry == False"
+    }
+  ]
+}

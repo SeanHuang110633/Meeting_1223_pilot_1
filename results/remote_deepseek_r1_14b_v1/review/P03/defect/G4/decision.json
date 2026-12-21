@@ -1,0 +1,15 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The graph incorrectly allows the process to proceed to payout after disapproval. The workflow requires that disapproval sends the process back to entering expenses, but the graph does not enforce this loop correctly.",
+        "node_ids": [
+          "n06",
+          "n09"
+        ]
+      }
+    ]
+  }
+}

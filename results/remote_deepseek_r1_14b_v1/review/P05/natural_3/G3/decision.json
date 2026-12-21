@@ -1,0 +1,50 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P05-T03",
+        "status": "violated",
+        "witness": [
+          "risk",
+          "credit",
+          "reject"
+        ],
+        "scenario": "eligible_false"
+      },
+      {
+        "id": "P05-T08",
+        "status": "violated",
+        "witness": [
+          "risk",
+          "credit",
+          "reject"
+        ],
+        "scenario": "eligible_false"
+      },
+      {
+        "id": "P05-T13",
+        "status": "violated",
+        "witness": [
+          "risk",
+          "credit",
+          "pack",
+          "send"
+        ],
+        "scenario": "eligible_true"
+      },
+      {
+        "id": "P05-T18",
+        "status": "violated",
+        "witness": [
+          "risk",
+          "credit",
+          "pack",
+          "send"
+        ],
+        "scenario": "eligible_true"
+      }
+    ]
+  }
+}

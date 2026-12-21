@@ -1,0 +1,20 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: enter_expenses (action)",
+      "degree: request_disapproved (action)"
+    ],
+    "violations": [],
+    "tested_after_inserting_merges": [
+      {
+        "before": "enter_expenses",
+        "merge": "merge_enter_expenses"
+      },
+      {
+        "before": "request_disapproved",
+        "merge": "merge_request_disapproved"
+      }
+    ]
+  }
+}

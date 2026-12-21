@@ -1,0 +1,14 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires a second approval check after the initial review, but the activity graph does not implement this. The graph proceeds to payout without re-evaluating the approval status, which is a semantic mismatch.",
+        "node_ids": [
+          "n06"
+        ]
+      }
+    ]
+  }
+}

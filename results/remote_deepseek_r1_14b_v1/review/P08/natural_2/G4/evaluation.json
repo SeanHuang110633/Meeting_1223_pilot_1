@@ -1,0 +1,167 @@
+{
+  "action_matches": {
+    "n03": {
+      "match": null,
+      "reason": "missing",
+      "label": "Obtain Letter",
+      "model": "deepseek-r1:14b"
+    },
+    "n07": {
+      "match": null,
+      "reason": "missing",
+      "label": "Get Card",
+      "model": "deepseek-r1:14b"
+    }
+  },
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P08-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T06",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T07",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T08",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T09",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T10",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T11",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T12",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T13",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T14",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T15",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    }
+  ],
+  "simulations": {
+    "member_false": {
+      "complete_paths": [
+        [
+          "write",
+          "UNMAPPED:Obtain Letter"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Obtain Letter",
+        "Get Card"
+      ],
+      "enabled_action_sets": [
+        [
+          "write"
+        ]
+      ],
+      "states": 5
+    },
+    "member_true": {
+      "complete_paths": [
+        [
+          "write",
+          "UNMAPPED:Obtain Letter",
+          "second",
+          "fee",
+          "UNMAPPED:Get Card"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Obtain Letter",
+        "Get Card"
+      ],
+      "enabled_action_sets": [
+        [
+          "write"
+        ],
+        [
+          "second"
+        ],
+        [
+          "fee"
+        ]
+      ],
+      "states": 8
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

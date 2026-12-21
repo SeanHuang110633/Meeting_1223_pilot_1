@@ -18,6 +18,8 @@ def mapping(keys, body, raw):
 
 
 def root(model):
+    if model == 'deepseek-r1:14b':
+        return Path('runs/remote_deepseek_r1_14b_v1')
     return Path('runs') / ('remote_'+model.replace(':','_').replace('-','_')+'_v1')
 
 

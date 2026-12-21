@@ -1,0 +1,8 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: send_negative_email (action)",
+    "no_path_to_final: send_negative_email"
+  ],
+  "requirements": []
+}

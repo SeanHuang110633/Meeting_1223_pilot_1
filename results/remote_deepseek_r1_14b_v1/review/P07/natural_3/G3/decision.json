@@ -1,0 +1,9 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: shipment_check (decision)"
+    ],
+    "violations": []
+  }
+}

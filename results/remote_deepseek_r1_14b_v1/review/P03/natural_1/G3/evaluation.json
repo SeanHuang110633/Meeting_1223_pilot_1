@@ -1,0 +1,10 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: enter_expenses (action)",
+    "degree: approve_no (action)",
+    "degree: is_approved (decision)",
+    "unreachable: is_approved"
+  ],
+  "requirements": []
+}
