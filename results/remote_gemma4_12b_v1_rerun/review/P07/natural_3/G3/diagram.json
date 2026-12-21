@@ -1,0 +1,141 @@
+{
+  "nodes": [
+    {
+      "id": "n01",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "n02",
+      "type": "action",
+      "label": "Low Inventory"
+    },
+    {
+      "id": "n03",
+      "type": "action",
+      "label": "Create P.R."
+    },
+    {
+      "id": "n04",
+      "type": "action",
+      "label": "Submit P.O."
+    },
+    {
+      "id": "n05",
+      "type": "action",
+      "label": "Ship Material"
+    },
+    {
+      "id": "n06",
+      "type": "decision",
+      "label": "Is shipment okay?"
+    },
+    {
+      "id": "n07",
+      "type": "action",
+      "label": "Communicate shipment problems"
+    },
+    {
+      "id": "n08",
+      "type": "merge",
+      "label": "Merge"
+    },
+    {
+      "id": "n09",
+      "type": "decision",
+      "label": "Is shipment okay?"
+    },
+    {
+      "id": "n10",
+      "type": "action",
+      "label": "Communicate shipment problems"
+    },
+    {
+      "id": "n11",
+      "type": "merge",
+      "label": "Merge"
+    },
+    {
+      "id": "n12",
+      "type": "action",
+      "label": "Send Payment"
+    },
+    {
+      "id": "n13",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n01",
+      "target": "n02",
+      "guard": ""
+    },
+    {
+      "source": "n02",
+      "target": "n03",
+      "guard": ""
+    },
+    {
+      "source": "n03",
+      "target": "n04",
+      "guard": ""
+    },
+    {
+      "source": "n04",
+      "target": "n05",
+      "guard": ""
+    },
+    {
+      "source": "n05",
+      "target": "n06",
+      "guard": ""
+    },
+    {
+      "source": "n06",
+      "target": "n08",
+      "guard": "accepted == True"
+    },
+    {
+      "source": "n06",
+      "target": "n07",
+      "guard": "accepted == False"
+    },
+    {
+      "source": "n07",
+      "target": "n08",
+      "guard": ""
+    },
+    {
+      "source": "n08",
+      "target": "n09",
+      "guard": ""
+    },
+    {
+      "source": "n09",
+      "target": "n11",
+      "guard": "accepted == True"
+    },
+    {
+      "source": "n09",
+      "target": "n10",
+      "guard": "accepted == False"
+    },
+    {
+      "source": "n10",
+      "target": "n11",
+      "guard": ""
+    },
+    {
+      "source": "n11",
+      "target": "n12",
+      "guard": ""
+    },
+    {
+      "source": "n12",
+      "target": "n13",
+      "guard": ""
+    }
+  ]
+}

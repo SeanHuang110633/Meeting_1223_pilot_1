@@ -1,0 +1,18 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P04-T04",
+        "status": "violated",
+        "witness": [
+          "cv",
+          "interview",
+          "interview"
+        ],
+        "scenario": "invite_true"
+      }
+    ]
+  }
+}

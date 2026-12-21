@@ -1,0 +1,49 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P07-T01",
+        "status": "violated",
+        "witness": [
+          "UNMAPPED:Low Inventory",
+          "pr",
+          "pr",
+          "po",
+          "ship",
+          "pay"
+        ],
+        "scenario": "reships_0"
+      },
+      {
+        "id": "P07-T09",
+        "status": "violated",
+        "witness": [
+          "UNMAPPED:Low Inventory",
+          "pr",
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "pay"
+        ],
+        "scenario": "reships_1"
+      },
+      {
+        "id": "P07-T18",
+        "status": "violated",
+        "witness": [
+          "UNMAPPED:Low Inventory",
+          "pr",
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "pay"
+        ],
+        "scenario": "reships_2"
+      }
+    ]
+  }
+}
