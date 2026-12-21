@@ -1,0 +1,425 @@
+{
+  "id": "P15",
+  "source_id": 304,
+  "title": "供應商履約",
+  "review_status": "approved_by_user",
+  "variables": "rejected: stock rejected",
+  "aliases": {
+    "a": [
+      "Pick up order"
+    ],
+    "b": [
+      "Request stock check"
+    ],
+    "c": [
+      "Check inventory"
+    ],
+    "d": [
+      "Request shipping details"
+    ],
+    "e": [
+      "Receive shipping details"
+    ],
+    "f": [
+      "Send goods"
+    ],
+    "g": [
+      "Send invoice"
+    ],
+    "h": [
+      "Receive payment"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "rejected",
+      "values": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "accepted",
+      "values": {
+        "rejected": false
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P15-T01",
+      "scenario": "rejected",
+      "kind": "count",
+      "a": "a",
+      "description": "Pick up order x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T02",
+      "scenario": "rejected",
+      "kind": "count",
+      "a": "b",
+      "description": "Request stock check x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T03",
+      "scenario": "rejected",
+      "kind": "count",
+      "a": "c",
+      "description": "Check inventory x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T04",
+      "scenario": "rejected",
+      "kind": "count",
+      "a": "d",
+      "description": "Request shipping details x 0",
+      "n": 0
+    },
+    {
+      "id": "P15-T05",
+      "scenario": "rejected",
+      "kind": "count",
+      "a": "e",
+      "description": "Receive shipping details x 0",
+      "n": 0
+    },
+    {
+      "id": "P15-T06",
+      "scenario": "rejected",
+      "kind": "count",
+      "a": "f",
+      "description": "Send goods x 0",
+      "n": 0
+    },
+    {
+      "id": "P15-T07",
+      "scenario": "rejected",
+      "kind": "count",
+      "a": "g",
+      "description": "Send invoice x 0",
+      "n": 0
+    },
+    {
+      "id": "P15-T08",
+      "scenario": "rejected",
+      "kind": "count",
+      "a": "h",
+      "description": "Receive payment x 0",
+      "n": 0
+    },
+    {
+      "id": "P15-T09",
+      "scenario": "rejected",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Pick up order before Request stock check",
+      "b": "b"
+    },
+    {
+      "id": "P15-T10",
+      "scenario": "rejected",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Pick up order before Check inventory",
+      "b": "c"
+    },
+    {
+      "id": "P15-T11",
+      "scenario": "rejected",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Request stock check before Check inventory",
+      "b": "c"
+    },
+    {
+      "id": "P15-T12",
+      "scenario": "accepted",
+      "kind": "count",
+      "a": "a",
+      "description": "Pick up order x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T13",
+      "scenario": "accepted",
+      "kind": "count",
+      "a": "b",
+      "description": "Request stock check x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T14",
+      "scenario": "accepted",
+      "kind": "count",
+      "a": "c",
+      "description": "Check inventory x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T15",
+      "scenario": "accepted",
+      "kind": "count",
+      "a": "d",
+      "description": "Request shipping details x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T16",
+      "scenario": "accepted",
+      "kind": "count",
+      "a": "e",
+      "description": "Receive shipping details x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T17",
+      "scenario": "accepted",
+      "kind": "count",
+      "a": "f",
+      "description": "Send goods x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T18",
+      "scenario": "accepted",
+      "kind": "count",
+      "a": "g",
+      "description": "Send invoice x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T19",
+      "scenario": "accepted",
+      "kind": "count",
+      "a": "h",
+      "description": "Receive payment x 1",
+      "n": 1
+    },
+    {
+      "id": "P15-T20",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Pick up order before Request stock check",
+      "b": "b"
+    },
+    {
+      "id": "P15-T21",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Pick up order before Check inventory",
+      "b": "c"
+    },
+    {
+      "id": "P15-T22",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Pick up order before Request shipping details",
+      "b": "d"
+    },
+    {
+      "id": "P15-T23",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Pick up order before Receive shipping details",
+      "b": "e"
+    },
+    {
+      "id": "P15-T24",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Pick up order before Send goods",
+      "b": "f"
+    },
+    {
+      "id": "P15-T25",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Pick up order before Send invoice",
+      "b": "g"
+    },
+    {
+      "id": "P15-T26",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Pick up order before Receive payment",
+      "b": "h"
+    },
+    {
+      "id": "P15-T27",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Request stock check before Check inventory",
+      "b": "c"
+    },
+    {
+      "id": "P15-T28",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Request stock check before Request shipping details",
+      "b": "d"
+    },
+    {
+      "id": "P15-T29",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Request stock check before Receive shipping details",
+      "b": "e"
+    },
+    {
+      "id": "P15-T30",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Request stock check before Send goods",
+      "b": "f"
+    },
+    {
+      "id": "P15-T31",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Request stock check before Send invoice",
+      "b": "g"
+    },
+    {
+      "id": "P15-T32",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Request stock check before Receive payment",
+      "b": "h"
+    },
+    {
+      "id": "P15-T33",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "c",
+      "description": "Check inventory before Request shipping details",
+      "b": "d"
+    },
+    {
+      "id": "P15-T34",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "c",
+      "description": "Check inventory before Receive shipping details",
+      "b": "e"
+    },
+    {
+      "id": "P15-T35",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "c",
+      "description": "Check inventory before Send goods",
+      "b": "f"
+    },
+    {
+      "id": "P15-T36",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "c",
+      "description": "Check inventory before Send invoice",
+      "b": "g"
+    },
+    {
+      "id": "P15-T37",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "c",
+      "description": "Check inventory before Receive payment",
+      "b": "h"
+    },
+    {
+      "id": "P15-T38",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "d",
+      "description": "Request shipping details before Receive shipping details",
+      "b": "e"
+    },
+    {
+      "id": "P15-T39",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "d",
+      "description": "Request shipping details before Send goods",
+      "b": "f"
+    },
+    {
+      "id": "P15-T40",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "d",
+      "description": "Request shipping details before Send invoice",
+      "b": "g"
+    },
+    {
+      "id": "P15-T41",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "d",
+      "description": "Request shipping details before Receive payment",
+      "b": "h"
+    },
+    {
+      "id": "P15-T42",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "e",
+      "description": "Receive shipping details before Send goods",
+      "b": "f"
+    },
+    {
+      "id": "P15-T43",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "e",
+      "description": "Receive shipping details before Send invoice",
+      "b": "g"
+    },
+    {
+      "id": "P15-T44",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "e",
+      "description": "Receive shipping details before Receive payment",
+      "b": "h"
+    },
+    {
+      "id": "P15-T45",
+      "scenario": "accepted",
+      "kind": "concurrent_enable",
+      "a": "f",
+      "description": "Enable both branches together",
+      "b": "g"
+    },
+    {
+      "id": "P15-T46",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "f",
+      "description": "Send goods before Receive payment",
+      "b": "h"
+    },
+    {
+      "id": "P15-T47",
+      "scenario": "accepted",
+      "kind": "precedence",
+      "a": "g",
+      "description": "Send invoice before Receive payment",
+      "b": "h"
+    }
+  ]
+}

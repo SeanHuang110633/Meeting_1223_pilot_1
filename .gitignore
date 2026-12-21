@@ -16,3 +16,6 @@ calibration/comparison/runs/
 calibration/data.json
 calibration/labels.json
 calibration/scores.json
+
+# Local review includes upstream workflow text
+validation_v1/review.html

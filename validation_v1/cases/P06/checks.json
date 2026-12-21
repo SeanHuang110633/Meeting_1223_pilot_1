@@ -1,0 +1,127 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "first": [
+        [
+          "desc",
+          "upload"
+        ]
+      ],
+      "abort": [
+        [
+          "desc",
+          "upload"
+        ]
+      ],
+      "retry_ok": [
+        [
+          "desc",
+          "upload",
+          "upload"
+        ]
+      ],
+      "retry_abort": [
+        [
+          "desc",
+          "upload",
+          "upload"
+        ]
+      ],
+      "twice": [
+        [
+          "desc",
+          "upload",
+          "upload",
+          "upload"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "first": [
+        [
+          "desc",
+          "upload"
+        ]
+      ],
+      "abort": [
+        [
+          "desc",
+          "upload"
+        ]
+      ],
+      "retry_ok": [
+        [
+          "desc",
+          "upload",
+          "upload"
+        ]
+      ],
+      "retry_abort": [
+        [
+          "desc",
+          "upload",
+          "upload"
+        ]
+      ],
+      "twice": [
+        [
+          "desc",
+          "upload",
+          "upload",
+          "upload"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P06-T07",
+      "P06-T10",
+      "P06-T13"
+    ],
+    "paths": {
+      "first": [
+        [
+          "desc",
+          "upload"
+        ]
+      ],
+      "abort": [
+        [
+          "desc",
+          "upload"
+        ]
+      ],
+      "retry_ok": [
+        [
+          "desc",
+          "upload",
+          "desc",
+          "upload"
+        ]
+      ],
+      "retry_abort": [
+        [
+          "desc",
+          "upload",
+          "desc",
+          "upload"
+        ]
+      ],
+      "twice": [
+        [
+          "desc",
+          "upload",
+          "desc",
+          "upload",
+          "desc",
+          "upload"
+        ]
+      ]
+    }
+  }
+}

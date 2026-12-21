@@ -1,0 +1,46 @@
+{
+  "status": "approved_by_user",
+  "criteria": [
+    {
+      "id": "P07-R1",
+      "description": "低庫存時建立一次請購單，再送出採購單。",
+      "source_span": {
+        "start": 0,
+        "end": 139,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P07-R2",
+      "description": "送出採購單後出貨。",
+      "source_span": {
+        "start": 139,
+        "end": 192,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P07-R3",
+      "description": "異常時先溝通，再重新出貨並檢查，未確認前不得付款。",
+      "source_span": {
+        "start": 555,
+        "end": 662,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P07-R4",
+      "description": "合格後只付款一次並結束。",
+      "source_span": {
+        "start": 491,
+        "end": 554,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    }
+  ],
+  "boundary": "原文連續兩次寫 Create P.R.，來源圖只有一次。暫採一次，異常時通知後重送，不重開請購單。若兩次都必要，須更新次數。"
+}

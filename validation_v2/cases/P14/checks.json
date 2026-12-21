@@ -1,0 +1,45 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "both": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "a"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "both": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "a"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P14-T03"
+    ],
+    "paths": {
+      "both": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    }
+  }
+}

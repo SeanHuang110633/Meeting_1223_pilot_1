@@ -1,0 +1,56 @@
+{
+  "status": "approved_by_user",
+  "criteria": [
+    {
+      "id": "P15-R1",
+      "description": "接單後要求查庫存再檢查",
+      "source_span": {
+        "start": 0,
+        "end": 57,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P15-R2",
+      "description": "拒絕即結束",
+      "source_span": {
+        "start": 197,
+        "end": 245,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P15-R3",
+      "description": "通過才索取並收到配送資訊",
+      "source_span": {
+        "start": 303,
+        "end": 383,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P15-R4",
+      "description": "出貨及寄發票可並行",
+      "source_span": {
+        "start": 384,
+        "end": 463,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P15-R5",
+      "description": "兩者完成後收款一次",
+      "source_span": {
+        "start": 464,
+        "end": 511,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    }
+  ],
+  "boundary": "依來源圖，收到配送資訊後出貨和寄發票並行，兩者完成再收款。"
+}

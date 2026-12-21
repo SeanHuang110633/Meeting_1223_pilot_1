@@ -1,0 +1,11 @@
+Independently check whether the activity graph implements the workflow and reviewed requirements. Report only concrete semantic mismatches, omissions or unsupported behavior. Accept equivalent representations. Do not propose a replacement diagram. Return only JSON with key "issues", an array of objects containing "claim" (state the expected and actual behavior) and "node_ids" (array of relevant existing node IDs). If no semantic mismatch is found return {{"issues":[]}}.
+VARIABLES
+{variables}
+WORKFLOW
+{description}
+REVIEWED CRITERIA AND TEST SCENARIOS
+{criteria}
+CURRENT GRAPH
+{candidate}
+INTERPRETATION OF GRAPH FORMAT (reference only)
+{format}

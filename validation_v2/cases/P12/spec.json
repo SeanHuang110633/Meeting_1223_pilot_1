@@ -1,0 +1,288 @@
+{
+  "id": "P12",
+  "source_id": 543,
+  "title": "費用核准",
+  "review_status": "approved_by_user",
+  "variables": "amount: EUR, acceptable: report accepted",
+  "aliases": {
+    "a": [
+      "Check amount"
+    ],
+    "b": [
+      "Evaluate expense report"
+    ],
+    "c": [
+      "Approve expense report"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "eur_199_True",
+      "values": {
+        "amount": 199,
+        "acceptable": true
+      }
+    },
+    {
+      "id": "eur_199_False",
+      "values": {
+        "amount": 199,
+        "acceptable": false
+      }
+    },
+    {
+      "id": "eur_200_True",
+      "values": {
+        "amount": 200,
+        "acceptable": true
+      }
+    },
+    {
+      "id": "eur_200_False",
+      "values": {
+        "amount": 200,
+        "acceptable": false
+      }
+    },
+    {
+      "id": "eur_201_True",
+      "values": {
+        "amount": 201,
+        "acceptable": true
+      }
+    },
+    {
+      "id": "eur_201_False",
+      "values": {
+        "amount": 201,
+        "acceptable": false
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P12-T01",
+      "scenario": "eur_199_True",
+      "kind": "count",
+      "a": "a",
+      "description": "Check amount x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T02",
+      "scenario": "eur_199_True",
+      "kind": "count",
+      "a": "b",
+      "description": "Evaluate expense report x 0",
+      "n": 0
+    },
+    {
+      "id": "P12-T03",
+      "scenario": "eur_199_True",
+      "kind": "count",
+      "a": "c",
+      "description": "Approve expense report x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T04",
+      "scenario": "eur_199_True",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check amount before Approve expense report",
+      "b": "c"
+    },
+    {
+      "id": "P12-T05",
+      "scenario": "eur_199_False",
+      "kind": "count",
+      "a": "a",
+      "description": "Check amount x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T06",
+      "scenario": "eur_199_False",
+      "kind": "count",
+      "a": "b",
+      "description": "Evaluate expense report x 0",
+      "n": 0
+    },
+    {
+      "id": "P12-T07",
+      "scenario": "eur_199_False",
+      "kind": "count",
+      "a": "c",
+      "description": "Approve expense report x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T08",
+      "scenario": "eur_199_False",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check amount before Approve expense report",
+      "b": "c"
+    },
+    {
+      "id": "P12-T09",
+      "scenario": "eur_200_True",
+      "kind": "count",
+      "a": "a",
+      "description": "Check amount x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T10",
+      "scenario": "eur_200_True",
+      "kind": "count",
+      "a": "b",
+      "description": "Evaluate expense report x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T11",
+      "scenario": "eur_200_True",
+      "kind": "count",
+      "a": "c",
+      "description": "Approve expense report x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T12",
+      "scenario": "eur_200_True",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check amount before Evaluate expense report",
+      "b": "b"
+    },
+    {
+      "id": "P12-T13",
+      "scenario": "eur_200_True",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check amount before Approve expense report",
+      "b": "c"
+    },
+    {
+      "id": "P12-T14",
+      "scenario": "eur_200_True",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Evaluate expense report before Approve expense report",
+      "b": "c"
+    },
+    {
+      "id": "P12-T15",
+      "scenario": "eur_200_False",
+      "kind": "count",
+      "a": "a",
+      "description": "Check amount x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T16",
+      "scenario": "eur_200_False",
+      "kind": "count",
+      "a": "b",
+      "description": "Evaluate expense report x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T17",
+      "scenario": "eur_200_False",
+      "kind": "count",
+      "a": "c",
+      "description": "Approve expense report x 0",
+      "n": 0
+    },
+    {
+      "id": "P12-T18",
+      "scenario": "eur_200_False",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check amount before Evaluate expense report",
+      "b": "b"
+    },
+    {
+      "id": "P12-T19",
+      "scenario": "eur_201_True",
+      "kind": "count",
+      "a": "a",
+      "description": "Check amount x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T20",
+      "scenario": "eur_201_True",
+      "kind": "count",
+      "a": "b",
+      "description": "Evaluate expense report x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T21",
+      "scenario": "eur_201_True",
+      "kind": "count",
+      "a": "c",
+      "description": "Approve expense report x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T22",
+      "scenario": "eur_201_True",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check amount before Evaluate expense report",
+      "b": "b"
+    },
+    {
+      "id": "P12-T23",
+      "scenario": "eur_201_True",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check amount before Approve expense report",
+      "b": "c"
+    },
+    {
+      "id": "P12-T24",
+      "scenario": "eur_201_True",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Evaluate expense report before Approve expense report",
+      "b": "c"
+    },
+    {
+      "id": "P12-T25",
+      "scenario": "eur_201_False",
+      "kind": "count",
+      "a": "a",
+      "description": "Check amount x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T26",
+      "scenario": "eur_201_False",
+      "kind": "count",
+      "a": "b",
+      "description": "Evaluate expense report x 1",
+      "n": 1
+    },
+    {
+      "id": "P12-T27",
+      "scenario": "eur_201_False",
+      "kind": "count",
+      "a": "c",
+      "description": "Approve expense report x 0",
+      "n": 0
+    },
+    {
+      "id": "P12-T28",
+      "scenario": "eur_201_False",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check amount before Evaluate expense report",
+      "b": "b"
+    }
+  ]
+}

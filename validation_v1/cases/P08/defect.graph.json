@@ -1,0 +1,96 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "write",
+      "type": "action",
+      "label": "Write letter"
+    },
+    {
+      "id": "get",
+      "type": "action",
+      "label": "Obtain first letter"
+    },
+    {
+      "id": "d",
+      "type": "decision",
+      "label": "member?"
+    },
+    {
+      "id": "m",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "second",
+      "type": "action",
+      "label": "Obtain second letter"
+    },
+    {
+      "id": "fee",
+      "type": "action",
+      "label": "Pay fee"
+    },
+    {
+      "id": "card",
+      "type": "action",
+      "label": "Receive card"
+    },
+    {
+      "id": "e",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "write",
+      "guard": ""
+    },
+    {
+      "source": "write",
+      "target": "get",
+      "guard": ""
+    },
+    {
+      "source": "get",
+      "target": "d",
+      "guard": ""
+    },
+    {
+      "source": "d",
+      "target": "m",
+      "guard": "member"
+    },
+    {
+      "source": "d",
+      "target": "m",
+      "guard": "not member"
+    },
+    {
+      "source": "m",
+      "target": "second",
+      "guard": ""
+    },
+    {
+      "source": "second",
+      "target": "fee",
+      "guard": ""
+    },
+    {
+      "source": "fee",
+      "target": "card",
+      "guard": ""
+    },
+    {
+      "source": "card",
+      "target": "e",
+      "guard": ""
+    }
+  ]
+}

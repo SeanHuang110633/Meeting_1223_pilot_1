@@ -1,5 +1,9 @@
 # Meeting_1223_pilot_1
 
+**Windows GPU** · [P01–P08 操作手冊](remote/README.md) · [遠端 Codex 指令](remote/HANDOFF.md) · [歷次結果](results/README.md)
+
+以下為早期三案例流程。遠端預試使用上方新入口。
+
 Small pilot preparation for UML activity-diagram evaluation and evidence-guided repair.
 
 - [Case candidates and review boundaries](CASE_SELECTION.md)

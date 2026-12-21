@@ -1,0 +1,107 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "reships_0": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "pay"
+        ]
+      ],
+      "reships_1": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "ship",
+          "pay"
+        ]
+      ],
+      "reships_2": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "ship",
+          "notify",
+          "ship",
+          "pay"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "reships_0": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "pay"
+        ]
+      ],
+      "reships_1": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "ship",
+          "pay"
+        ]
+      ],
+      "reships_2": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "ship",
+          "notify",
+          "ship",
+          "pay"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P07-T11",
+      "P07-T20",
+      "P07-T21"
+    ],
+    "paths": {
+      "reships_0": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "pay"
+        ]
+      ],
+      "reships_1": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "pay"
+        ]
+      ],
+      "reships_2": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "pay"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "f",
+      "type": "fork",
+      "label": ""
+    },
+    {
+      "id": "risk",
+      "type": "action",
+      "label": "Assess loan risk"
+    },
+    {
+      "id": "credit",
+      "type": "action",
+      "label": "Check credit history"
+    },
+    {
+      "id": "j",
+      "type": "join",
+      "label": ""
+    },
+    {
+      "id": "assess",
+      "type": "action",
+      "label": "Assess eligibility"
+    },
+    {
+      "id": "d",
+      "type": "decision",
+      "label": "eligible?"
+    },
+    {
+      "id": "reject",
+      "type": "action",
+      "label": "Reject application"
+    },
+    {
+      "id": "m",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "pack",
+      "type": "action",
+      "label": "Prepare acceptance pack"
+    },
+    {
+      "id": "send",
+      "type": "action",
+      "label": "Send acceptance pack"
+    },
+    {
+      "id": "e",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "f",
+      "guard": ""
+    },
+    {
+      "source": "f",
+      "target": "risk",
+      "guard": ""
+    },
+    {
+      "source": "risk",
+      "target": "j",
+      "guard": ""
+    },
+    {
+      "source": "f",
+      "target": "credit",
+      "guard": ""
+    },
+    {
+      "source": "credit",
+      "target": "j",
+      "guard": ""
+    },
+    {
+      "source": "j",
+      "target": "assess",
+      "guard": ""
+    },
+    {
+      "source": "assess",
+      "target": "d",
+      "guard": ""
+    },
+    {
+      "source": "d",
+      "target": "m",
+      "guard": "eligible"
+    },
+    {
+      "source": "d",
+      "target": "reject",
+      "guard": "not eligible"
+    },
+    {
+      "source": "reject",
+      "target": "m",
+      "guard": ""
+    },
+    {
+      "source": "m",
+      "target": "pack",
+      "guard": ""
+    },
+    {
+      "source": "pack",
+      "target": "send",
+      "guard": ""
+    },
+    {
+      "source": "send",
+      "target": "e",
+      "guard": ""
+    }
+  ]
+}

@@ -10,3 +10,10 @@
 本機 runs/ 保留原件。此快照包含圖、原始回覆、請求、判定、匹配結果、匿名審核材料與環境紀錄。排除盲審金鑰和可重建的 DOT 檔。公開圖與匿名材料可交叉比對，正式盲審前應重新編號並另行分發。
 
 用 python3 tools/fetch_sources.py 取得固定來源。還原時將 {{SOURCE_P01}} 等代號替換成 private_sources/P01/description.txt 等對應檔案的完整位元組，{{LOCAL_HOME}} 代表執行時的使用者家目錄。若換機，含家目錄的檔案雜湊會不同。tools/archive_runs.py 建立快照時已逐份反向替換並比對原始位元組。original_sha256.json 保存原件 SHA-256。舊批次記錄的程式雜湊對應當時版本，與更新後的工具不同。
+
+## Luna 擴大預試
+
+- repair_compare_v1 是 P01–P03 的歷史比較，後續 P03 修訂見 docs/P03_REDUNDANCY.md。
+- validation_v1_luna 涵蓋 P04–P08。detail.csv 是 AI 複核，P08 歧義案例單列。
+- validation_v2_luna 涵蓋 P09–P15。human_detail.csv 與 human_summary.csv 為 AI 複核加研究者對兩幅代表圖的裁決。見 decision.md 與 comparison.md。
+- calls.json 只記工作索引、雜湊與長度等中繼資料。原始請求及工作階段日誌留在本機。

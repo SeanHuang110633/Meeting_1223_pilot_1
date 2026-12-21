@@ -1,0 +1,274 @@
+{
+  "id": "P07",
+  "source_id": 618,
+  "title": "補貨與付款",
+  "review_status": "approved_by_user",
+  "variables": "accepted: shipment acceptable per shipment",
+  "aliases": {
+    "pr": [
+      "Create purchase requisition"
+    ],
+    "po": [
+      "Submit purchase order"
+    ],
+    "ship": [
+      "Ship material"
+    ],
+    "notify": [
+      "Communicate shipment problems"
+    ],
+    "pay": [
+      "Send payment"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "reships_0",
+      "values": {},
+      "sequences": {
+        "accepted": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "reships_1",
+      "values": {},
+      "sequences": {
+        "accepted": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "reships_2",
+      "values": {},
+      "sequences": {
+        "accepted": [
+          false,
+          false,
+          true
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P07-T01",
+      "scenario": "reships_0",
+      "kind": "count",
+      "a": "pr",
+      "n": 1,
+      "description": "Expected executions of pr: 1"
+    },
+    {
+      "id": "P07-T02",
+      "scenario": "reships_0",
+      "kind": "count",
+      "a": "po",
+      "n": 1,
+      "description": "Expected executions of po: 1"
+    },
+    {
+      "id": "P07-T03",
+      "scenario": "reships_0",
+      "kind": "count",
+      "a": "ship",
+      "n": 1,
+      "description": "Expected executions of ship: 1"
+    },
+    {
+      "id": "P07-T04",
+      "scenario": "reships_0",
+      "kind": "count",
+      "a": "notify",
+      "n": 0,
+      "description": "Expected executions of notify: 0"
+    },
+    {
+      "id": "P07-T05",
+      "scenario": "reships_0",
+      "kind": "count",
+      "a": "pay",
+      "n": 1,
+      "description": "Expected executions of pay: 1"
+    },
+    {
+      "id": "P07-T06",
+      "scenario": "reships_0",
+      "kind": "precedence",
+      "a": "pr",
+      "b": "po",
+      "description": "pr before po"
+    },
+    {
+      "id": "P07-T07",
+      "scenario": "reships_0",
+      "kind": "precedence",
+      "a": "po",
+      "b": "ship",
+      "description": "po before ship"
+    },
+    {
+      "id": "P07-T08",
+      "scenario": "reships_0",
+      "kind": "precedence",
+      "a": "ship",
+      "b": "pay",
+      "description": "ship before pay"
+    },
+    {
+      "id": "P07-T09",
+      "scenario": "reships_1",
+      "kind": "count",
+      "a": "pr",
+      "n": 1,
+      "description": "Expected executions of pr: 1"
+    },
+    {
+      "id": "P07-T10",
+      "scenario": "reships_1",
+      "kind": "count",
+      "a": "po",
+      "n": 1,
+      "description": "Expected executions of po: 1"
+    },
+    {
+      "id": "P07-T11",
+      "scenario": "reships_1",
+      "kind": "count",
+      "a": "ship",
+      "n": 2,
+      "description": "Expected executions of ship: 2"
+    },
+    {
+      "id": "P07-T12",
+      "scenario": "reships_1",
+      "kind": "count",
+      "a": "notify",
+      "n": 1,
+      "description": "Expected executions of notify: 1"
+    },
+    {
+      "id": "P07-T13",
+      "scenario": "reships_1",
+      "kind": "count",
+      "a": "pay",
+      "n": 1,
+      "description": "Expected executions of pay: 1"
+    },
+    {
+      "id": "P07-T14",
+      "scenario": "reships_1",
+      "kind": "precedence",
+      "a": "pr",
+      "b": "po",
+      "description": "pr before po"
+    },
+    {
+      "id": "P07-T15",
+      "scenario": "reships_1",
+      "kind": "precedence",
+      "a": "po",
+      "b": "ship",
+      "description": "po before ship"
+    },
+    {
+      "id": "P07-T16",
+      "scenario": "reships_1",
+      "kind": "precedence",
+      "a": "ship",
+      "b": "notify",
+      "description": "ship before notify"
+    },
+    {
+      "id": "P07-T17",
+      "scenario": "reships_1",
+      "kind": "precedence",
+      "a": "ship",
+      "b": "pay",
+      "description": "ship before pay"
+    },
+    {
+      "id": "P07-T18",
+      "scenario": "reships_2",
+      "kind": "count",
+      "a": "pr",
+      "n": 1,
+      "description": "Expected executions of pr: 1"
+    },
+    {
+      "id": "P07-T19",
+      "scenario": "reships_2",
+      "kind": "count",
+      "a": "po",
+      "n": 1,
+      "description": "Expected executions of po: 1"
+    },
+    {
+      "id": "P07-T20",
+      "scenario": "reships_2",
+      "kind": "count",
+      "a": "ship",
+      "n": 3,
+      "description": "Expected executions of ship: 3"
+    },
+    {
+      "id": "P07-T21",
+      "scenario": "reships_2",
+      "kind": "count",
+      "a": "notify",
+      "n": 2,
+      "description": "Expected executions of notify: 2"
+    },
+    {
+      "id": "P07-T22",
+      "scenario": "reships_2",
+      "kind": "count",
+      "a": "pay",
+      "n": 1,
+      "description": "Expected executions of pay: 1"
+    },
+    {
+      "id": "P07-T23",
+      "scenario": "reships_2",
+      "kind": "precedence",
+      "a": "pr",
+      "b": "po",
+      "description": "pr before po"
+    },
+    {
+      "id": "P07-T24",
+      "scenario": "reships_2",
+      "kind": "precedence",
+      "a": "po",
+      "b": "ship",
+      "description": "po before ship"
+    },
+    {
+      "id": "P07-T25",
+      "scenario": "reships_2",
+      "kind": "precedence",
+      "a": "ship",
+      "b": "notify",
+      "description": "ship before notify"
+    },
+    {
+      "id": "P07-T26",
+      "scenario": "reships_2",
+      "kind": "precedence",
+      "a": "ship",
+      "b": "notify",
+      "description": "ship before notify"
+    },
+    {
+      "id": "P07-T27",
+      "scenario": "reships_2",
+      "kind": "precedence",
+      "a": "ship",
+      "b": "pay",
+      "description": "ship before pay"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "approved_by_user",
+  "criteria": [
+    {
+      "id": "P12-R1",
+      "description": "先確認金額",
+      "source_span": {
+        "start": 0,
+        "end": 55,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P12-R2",
+      "description": "低於 200 直接核准",
+      "source_span": {
+        "start": 56,
+        "end": 131,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P12-R3",
+      "description": "達 200 必須先評估",
+      "source_span": {
+        "start": 132,
+        "end": 204,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P12-R4",
+      "description": "評估通過才核准，不通過結束",
+      "source_span": {
+        "start": 297,
+        "end": 381,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    }
+  ],
+  "boundary": "200 歐元整須評估。來源圖的核准終點用核准活動表示。"
+}

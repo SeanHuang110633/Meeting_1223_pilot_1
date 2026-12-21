@@ -1,0 +1,46 @@
+{
+  "status": "approved_by_user",
+  "criteria": [
+    {
+      "id": "P08-R1",
+      "description": "先寫信、取得第一封信，再查會員。",
+      "source_span": {
+        "start": 0,
+        "end": 55,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P08-R2",
+      "description": "非會員結束，不得繳費領卡。",
+      "source_span": {
+        "start": 237,
+        "end": 284,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P08-R3",
+      "description": "會員只取得一次第二封信，重複查驗視為重述。",
+      "source_span": {
+        "start": 285,
+        "end": 344,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P08-R4",
+      "description": "先取得第二封信，後繳費，再領卡。",
+      "source_span": {
+        "start": 420,
+        "end": 488,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    }
+  ],
+  "boundary": "原文明寫再次確認會員，圖只判斷一次。暫依圖視為重述，若確有兩次獨立查驗就須另設狀態。此案單列，不併主分數。"
+}

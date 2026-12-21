@@ -107,14 +107,35 @@ def normalize(text):
     return re.sub(r"[^a-z0-9]+", "", text.lower())
 
 
-def explore(graph, scenario, aliases, max_states=20000, max_steps=100):
+def explore(graph, scenario, aliases, max_states=20000, max_steps=100, *, policy=None):
     nodes, edges = graph["nodes"], graph["edges"]
     by_id = {n["id"]: n for n in nodes}
     inc = {n["id"]: [i for i,e in enumerate(edges) if e["target"] == n["id"]] for n in nodes}
     out = {n["id"]: [i for i,e in enumerate(edges) if e["source"] == n["id"]] for n in nodes}
     names = {normalize(v): k for k, vs in aliases.items() for v in vs}
     mapping = {n["id"]: names.get(normalize(n["label"])) for n in nodes if n["type"] == "action"}
-    unresolved = [by_id[k]["label"] for k,v in mapping.items() if v is None]
+    config = policy or {}
+    notes = {}
+    implicit = config.get("decision_action")
+    for nid, node in by_id.items():
+        label = node["label"]
+        if node["type"] == "action":
+            if label in config.get("ordered_actions", {}):
+                ordered = config["ordered_actions"][label]
+                if not ordered or not set(ordered) <= aliases.keys():
+                    raise ValueError("Invalid ordered action mapping")
+                notes[nid] = dict(kind="ordered_actions", actions=ordered)
+            elif label in config.get("context_only", []):
+                notes[nid] = dict(kind="context_only", actions=[])
+        elif implicit and node["type"] == "decision" and label == implicit["label"]:
+            source = edges[inc[nid][0]]["source"]
+            guards = [edges[i]["guard"] for i in out[nid]]
+            var = implicit["variable"]
+            if mapping.get(source) == implicit["after"] and all(
+                    re.search(r"\b" + re.escape(var) + r"\b", g) for g in guards):
+                notes[nid] = dict(kind="decision_action", actions=[implicit["action"]])
+    unresolved = [by_id[k]["label"] for k,v in mapping.items() if v is None and k not in notes]
+    repeated = set()
     # An artificial input token enables the initial node exactly once.
     start = next(n["id"] for n in nodes if n["type"] == "start")
     queue = collections.deque([(tuple([0]*len(edges)), (), (), 0, False)])
@@ -127,8 +148,8 @@ def explore(graph, scenario, aliases, max_states=20000, max_steps=100):
         signature = (marking, trace, counts_tuple, started)
         if signature in seen: continue
         seen.add(signature)
-        enabled = sorted({mapping[n['id']] for n in nodes if n['type']=='action'
-                          and mapping.get(n['id']) and any(marking[i]>0 for i in inc[n['id']])})
+        enabled = sorted({a for k in by_id if any(marking[i] for i in inc[k])
+                          for a in notes.get(k, {}).get("actions", [mapping.get(k)])[:1] if a})
         if enabled and enabled not in enabled_sets:
             enabled_sets.append(enabled)
         if steps >= max_steps:
@@ -148,10 +169,17 @@ def explore(graph, scenario, aliases, max_states=20000, max_steps=100):
                 if typ == "decision":
                     local_values = dict(scenario.get("values", {}))
                     for key, sequence in scenario.get("sequences", {}).items():
-                        if not sequence or counts.get(nid, 0) >= len(sequence):
+                        anchor = config.get("cycle_start", {}).get(key)
+                        index = trace.count(anchor) - 1 if anchor else counts.get(nid, 0)
+                        if anchor and any(re.search(r"\b" + re.escape(key) + r"\b", edges[i]["guard"]) for i in out[nid]):
+                            marker = ("cycle", key, index)
+                            if marker in counts:
+                                repeated.add(nid)
+                            next_counts[marker] = 1
+                        if not 0 <= index < len(sequence):
                             local_values.pop(key, None)
                         else:
-                            local_values[key] = sequence[counts.get(nid, 0)]
+                            local_values[key] = sequence[index]
                     try:
                         branches = [[i] for i in out[nid] if guard_value(edges[i]["guard"], local_values)]
                     except (ValueError, SyntaxError, TypeError):
@@ -167,7 +195,9 @@ def explore(graph, scenario, aliases, max_states=20000, max_steps=100):
                 for produced in branches:
                     advanced = True
                     new_trace = trace
-                    if typ == "action": new_trace += (mapping.get(nid) or "UNMAPPED:" + node["label"],)
+                    if nid in notes:
+                        new_trace += tuple(notes[nid]["actions"])
+                    elif typ == "action": new_trace += (mapping.get(nid) or "UNMAPPED:" + node["label"],)
                     if typ == "end":
                         complete.append(list(new_trace))
                         continue  # UML activity final stops all remaining tokens.
@@ -176,10 +206,11 @@ def explore(graph, scenario, aliases, max_states=20000, max_steps=100):
                     for i in produced: tokens[i] += 1
                     if max(tokens, default=0) > 2:
                         unknown.append("token_limit"); continue
-                    queue.append((tuple(tokens), new_trace, tuple(sorted(next_counts.items())), steps+1, True))
+                    queue.append((tuple(tokens), new_trace, tuple(sorted(next_counts.items(), key=repr)), steps+1, True))
         if not advanced:
             deadlocks.append(list(trace))
     return {"complete_paths": complete, "deadlocks": deadlocks, "unknown": sorted(set(unknown)),
+            "interpretations": notes, "repeated_decisions": sorted(repeated),
             "unmapped_actions": unresolved, "enabled_action_sets":enabled_sets, "states": len(seen)}
 
 
@@ -206,7 +237,7 @@ def check_rule(rule, trace, scenario):
     raise ValueError("unsupported rule: " + kind)
 
 
-def evaluate(graph, specification, *, embedding=False):
+def evaluate(graph, specification, *, embedding=False, luna=None):
     """Preserve raw format failures, additionally diagnose safe single-token merges."""
     errors = validate(graph)
     if errors:
@@ -234,18 +265,25 @@ def evaluate(graph, specification, *, embedding=False):
             repairs.append({"before":nid,"merge":mid})
         if repairs and not validate(fixed):
             result["format_recheck"] = dict(repairs=repairs, graph=fixed,
-                evaluation=evaluate(fixed, specification, embedding=embedding))
+                evaluation=evaluate(fixed, specification, embedding=embedding, luna=luna))
         return result
     aliases = copy.deepcopy(specification["aliases"])
     matches = {}
-    if embedding:
+    if embedding and luna is not None:
+        raise ValueError("Select one semantic matcher")
+    if embedding or luna is not None:
         from semantic import suggest
         known = {normalize(v) for vs in aliases.values() for v in vs}
         for node in graph["nodes"]:
             label = node["label"]
             if node["type"] != "action" or normalize(label) in known:
                 continue
-            suggestion = suggest(label, specification["aliases"])
+            if luna is None:
+                suggestion = suggest(label, specification["aliases"])
+            else:
+                suggestion = dict(luna.get(label, {"match":None,"reason":"missing"}), label=label, model="gpt-5.6-luna")
+                if suggestion["match"] is not None and suggestion["match"] not in aliases:
+                    raise ValueError("Unknown matched action")
             matches[node["id"]] = suggestion
             if suggestion["match"]:
                 aliases[suggestion["match"]].append(label)
@@ -257,15 +295,41 @@ def repair_evidence(evaluation):
     scored = recheck["evaluation"] if recheck else evaluation
     evidence = {"format_errors":evaluation.get("format_errors", []),
                 "violations":[r for r in scored.get("requirements", []) if r["status"]=="violated"]}
+    evidence["violations"].extend(scored.get("decision_violations", []))
     if recheck:
         evidence["tested_after_inserting_merges"] = recheck["repairs"]
     return evidence
 
 
+def local_status(rule, scenario, sim, bad):
+    """Only settle rules whose outcome cannot change with an unknown action."""
+    yes = "supported_on_tested_paths"
+    if rule["kind"] == "concurrent_enable":
+        return ("pending", None) if bad or sim["unknown"] or sim["deadlocks"] or not sim["complete_paths"] else (yes, None)
+    pending = bool(sim["unknown"] or sim["deadlocks"] or not sim["complete_paths"])
+    for path in sim["complete_paths"]:
+        ok = check_rule(rule, path, scenario)
+        if any(x.startswith("UNMAPPED:") for x in path):
+            kind, a = rule["kind"], rule["a"]
+            if kind in ("occurs", "absent", "conditional_occurs") and a in path:
+                pass
+            elif kind == "count" and path.count(a) > rule["n"]:
+                pass
+            elif kind == "precedence" and a in path and not any(
+                    x.startswith("UNMAPPED:") for x in path[:path.index(a)]):
+                pass
+            else:
+                pending = True
+                continue
+        if not ok:
+            return "violated", path
+    return ("pending" if pending else yes), None
+
+
 def score_valid(graph, specification, aliases, matches):
     simulations, results = {}, []
     for scenario in specification["scenarios"]:
-        simulations[scenario["id"]] = explore(graph, scenario, aliases)
+        simulations[scenario["id"]] = explore(graph, scenario, aliases, policy=specification.get("policy"))
     for rule in specification["rules"]:
         scenario = next(s for s in specification["scenarios"] if s["id"] == rule["scenario"])
         sim = simulations[scenario["id"]]
@@ -280,8 +344,15 @@ def score_valid(graph, specification, aliases, matches):
         if bad is None and (not paths or sim["unknown"] or sim["unmapped_actions"] or sim["deadlocks"]): status = "pending"
         if sim["unmapped_actions"]: status = "pending"  # A name mismatch is not proof of omission.
         if rule['kind']=='concurrent_enable' and bad is not None and sim['unknown']: status='pending'
+        if "policy" in specification and sim["unmapped_actions"]:
+            status, bad = local_status(rule, scenario, sim, bad)
         results.append({"id":rule["id"], "status":status, "witness":bad, "scenario":scenario["id"]})
-    return {"action_matches":matches,"format_status":"valid", "format_errors":[], "requirements":results, "simulations":simulations,
+    extra = {}
+    policy = specification.get("policy", {})
+    if policy.get("stable_across"):
+        from redundancy import detect
+        extra["decision_violations"] = list(detect(graph, aliases, policy, simulations, guard_value, normalize))
+    return {**extra,"action_matches":matches,"format_status":"valid", "format_errors":[], "requirements":results, "simulations":simulations,
             "needs_human_review":True, "scope":"Finite test scenarios; not full semantic correctness or soundness proof"}
 
 

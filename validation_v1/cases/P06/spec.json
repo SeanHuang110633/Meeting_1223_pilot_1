@@ -1,0 +1,203 @@
+{
+  "id": "P06",
+  "source_id": 551,
+  "title": "圖片上傳",
+  "review_status": "approved_by_user",
+  "variables": "success: outcome per upload; retry: choice per failed upload",
+  "aliases": {
+    "desc": [
+      "Add image description"
+    ],
+    "upload": [
+      "Upload image"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "first",
+      "values": {},
+      "sequences": {
+        "success": [
+          true
+        ],
+        "retry": []
+      }
+    },
+    {
+      "id": "abort",
+      "values": {},
+      "sequences": {
+        "success": [
+          false
+        ],
+        "retry": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "retry_ok",
+      "values": {},
+      "sequences": {
+        "success": [
+          false,
+          true
+        ],
+        "retry": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "retry_abort",
+      "values": {},
+      "sequences": {
+        "success": [
+          false,
+          false
+        ],
+        "retry": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "twice",
+      "values": {},
+      "sequences": {
+        "success": [
+          false,
+          false,
+          true
+        ],
+        "retry": [
+          true,
+          true
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P06-T01",
+      "scenario": "first",
+      "kind": "count",
+      "a": "desc",
+      "n": 1,
+      "description": "Expected executions of desc: 1"
+    },
+    {
+      "id": "P06-T02",
+      "scenario": "first",
+      "kind": "count",
+      "a": "upload",
+      "n": 1,
+      "description": "Expected executions of upload: 1"
+    },
+    {
+      "id": "P06-T03",
+      "scenario": "first",
+      "kind": "precedence",
+      "a": "desc",
+      "b": "upload",
+      "description": "desc before upload"
+    },
+    {
+      "id": "P06-T04",
+      "scenario": "abort",
+      "kind": "count",
+      "a": "desc",
+      "n": 1,
+      "description": "Expected executions of desc: 1"
+    },
+    {
+      "id": "P06-T05",
+      "scenario": "abort",
+      "kind": "count",
+      "a": "upload",
+      "n": 1,
+      "description": "Expected executions of upload: 1"
+    },
+    {
+      "id": "P06-T06",
+      "scenario": "abort",
+      "kind": "precedence",
+      "a": "desc",
+      "b": "upload",
+      "description": "desc before upload"
+    },
+    {
+      "id": "P06-T07",
+      "scenario": "retry_ok",
+      "kind": "count",
+      "a": "desc",
+      "n": 1,
+      "description": "Expected executions of desc: 1"
+    },
+    {
+      "id": "P06-T08",
+      "scenario": "retry_ok",
+      "kind": "count",
+      "a": "upload",
+      "n": 2,
+      "description": "Expected executions of upload: 2"
+    },
+    {
+      "id": "P06-T09",
+      "scenario": "retry_ok",
+      "kind": "precedence",
+      "a": "desc",
+      "b": "upload",
+      "description": "desc before upload"
+    },
+    {
+      "id": "P06-T10",
+      "scenario": "retry_abort",
+      "kind": "count",
+      "a": "desc",
+      "n": 1,
+      "description": "Expected executions of desc: 1"
+    },
+    {
+      "id": "P06-T11",
+      "scenario": "retry_abort",
+      "kind": "count",
+      "a": "upload",
+      "n": 2,
+      "description": "Expected executions of upload: 2"
+    },
+    {
+      "id": "P06-T12",
+      "scenario": "retry_abort",
+      "kind": "precedence",
+      "a": "desc",
+      "b": "upload",
+      "description": "desc before upload"
+    },
+    {
+      "id": "P06-T13",
+      "scenario": "twice",
+      "kind": "count",
+      "a": "desc",
+      "n": 1,
+      "description": "Expected executions of desc: 1"
+    },
+    {
+      "id": "P06-T14",
+      "scenario": "twice",
+      "kind": "count",
+      "a": "upload",
+      "n": 3,
+      "description": "Expected executions of upload: 3"
+    },
+    {
+      "id": "P06-T15",
+      "scenario": "twice",
+      "kind": "precedence",
+      "a": "desc",
+      "b": "upload",
+      "description": "desc before upload"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Receive applications"
+    },
+    {
+      "id": "b",
+      "type": "action",
+      "label": "Verify applications"
+    },
+    {
+      "id": "c",
+      "type": "action",
+      "label": "Produce application packs"
+    },
+    {
+      "id": "e",
+      "type": "action",
+      "label": "Dispose applications"
+    },
+    {
+      "id": "d",
+      "type": "action",
+      "label": "Archive applications"
+    },
+    {
+      "id": "z",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "b",
+      "guard": ""
+    },
+    {
+      "source": "b",
+      "target": "c",
+      "guard": ""
+    },
+    {
+      "source": "c",
+      "target": "e",
+      "guard": ""
+    },
+    {
+      "source": "e",
+      "target": "d",
+      "guard": ""
+    },
+    {
+      "source": "d",
+      "target": "z",
+      "guard": ""
+    }
+  ]
+}

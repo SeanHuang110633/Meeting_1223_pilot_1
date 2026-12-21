@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Prepare shipment"
+    },
+    {
+      "id": "b",
+      "type": "action",
+      "label": "Bill customer"
+    },
+    {
+      "id": "z",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "b",
+      "guard": ""
+    },
+    {
+      "source": "b",
+      "target": "z",
+      "guard": ""
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1510" viewBox="0 0 780 1510">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8Z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M390.0,72 C390.0,117.0 390.0,117.0 390.0,162" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,218 C390.0,255.0 390.0,255.0 390.0,292" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,348 C390.0,385.0 390.0,385.0 390.0,422" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,478 C390.0,515.0 390.0,515.0 390.0,552" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,608 C390.0,653.0 260.0,653.0 260.0,698" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="333.0" y="645.0" font-family="sans-serif" font-size="16" stroke="white" stroke-width="4" paint-order="stroke">rejected</text>
+<path d="M390.0,608 C390.0,645.0 520.0,645.0 520.0,682" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="463.0" y="637.0" font-family="sans-serif" font-size="16" stroke="white" stroke-width="4" paint-order="stroke">not rejected</text>
+<path d="M520.0,738 C520.0,775.0 390.0,775.0 390.0,812" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,868 C390.0,905.0 390.0,905.0 390.0,942" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,998 C390.0,1035.0 390.0,1035.0 390.0,1072" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,1128 C390.0,1165.0 390.0,1165.0 390.0,1202" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M390.0,1258 C390.0,1303.0 390.0,1303.0 390.0,1348" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="390.0" cy="60" r="9" fill="#222"/>
+<rect x="280.0" y="162" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="195.0" text-anchor="middle" font-family="sans-serif" font-size="15">Pick up order</text>
+<rect x="280.0" y="292" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="325.0" text-anchor="middle" font-family="sans-serif" font-size="15">Request stock check</text>
+<rect x="280.0" y="422" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="455.0" text-anchor="middle" font-family="sans-serif" font-size="15">Check inventory</text>
+<polygon points="390.0,552 435.0,580 390.0,608 345.0,580" fill="white" stroke="#222" stroke-width="2"/>
+<text x="445.0" y="570" font-family="sans-serif" font-size="16" stroke="white" stroke-width="4" paint-order="stroke">rejected?</text>
+<circle cx="260.0" cy="710" r="12" fill="white" stroke="#222" stroke-width="2"/><circle cx="260.0" cy="710" r="8" fill="#222"/>
+<rect x="410.0" y="682" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="520.0" y="715.0" text-anchor="middle" font-family="sans-serif" font-size="15">Request shipping details</text>
+<rect x="280.0" y="812" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="845.0" text-anchor="middle" font-family="sans-serif" font-size="15">Receive shipping details</text>
+<rect x="280.0" y="942" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="975.0" text-anchor="middle" font-family="sans-serif" font-size="15">Send goods</text>
+<rect x="280.0" y="1072" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="1105.0" text-anchor="middle" font-family="sans-serif" font-size="15">Receive payment</text>
+<rect x="280.0" y="1202" width="220" height="56" rx="12" fill="white" stroke="#222" stroke-width="2"/>
+<text x="390.0" y="1235.0" text-anchor="middle" font-family="sans-serif" font-size="15">Send invoice</text>
+<circle cx="390.0" cy="1360" r="12" fill="white" stroke="#222" stroke-width="2"/><circle cx="390.0" cy="1360" r="8" fill="#222"/>
+</svg>

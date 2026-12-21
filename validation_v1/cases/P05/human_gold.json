@@ -1,0 +1,46 @@
+{
+  "status": "approved_by_user",
+  "criteria": [
+    {
+      "id": "P05-R1",
+      "description": "收到申請後同時啟用風險與信用檢查。",
+      "source_span": {
+        "start": 73,
+        "end": 186,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P05-R2",
+      "description": "兩項都完成後才評估資格。",
+      "source_span": {
+        "start": 187,
+        "end": 244,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P05-R3",
+      "description": "合格者先準備再寄出一份文件。",
+      "source_span": {
+        "start": 520,
+        "end": 562,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P05-R4",
+      "description": "不合格者拒絕後結束，不得寄件。",
+      "source_span": {
+        "start": 308,
+        "end": 370,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    }
+  ],
+  "boundary": "收到申請視為起點。原文兩次提到準備文件，依來源圖只做一次。"
+}

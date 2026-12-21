@@ -1,0 +1,26 @@
+{
+  "status": "approved_by_user",
+  "criteria": [
+    {
+      "id": "P14-R1",
+      "description": "備貨和請款可同時啟動",
+      "source_span": {
+        "start": 0,
+        "end": 106,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P14-R2",
+      "description": "兩件工作各完成一次才結束",
+      "source_span": {
+        "start": 107,
+        "end": 124,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    }
+  ],
+  "boundary": "兩項可同時開始，皆完成才結束。"
+}

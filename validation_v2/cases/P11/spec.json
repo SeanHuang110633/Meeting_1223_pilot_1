@@ -1,0 +1,114 @@
+{
+  "id": "P11",
+  "source_id": 326,
+  "title": "SLA查詢",
+  "review_status": "approved_by_user",
+  "variables": "known: SLA details known",
+  "aliases": {
+    "a": [
+      "Check SLA"
+    ],
+    "b": [
+      "Look up SLA details"
+    ],
+    "c": [
+      "Enter required processing date"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "memory",
+      "values": {
+        "known": true
+      }
+    },
+    {
+      "id": "lookup",
+      "values": {
+        "known": false
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P11-T01",
+      "scenario": "memory",
+      "kind": "count",
+      "a": "a",
+      "description": "Check SLA x 1",
+      "n": 1
+    },
+    {
+      "id": "P11-T02",
+      "scenario": "memory",
+      "kind": "count",
+      "a": "b",
+      "description": "Look up SLA details x 0",
+      "n": 0
+    },
+    {
+      "id": "P11-T03",
+      "scenario": "memory",
+      "kind": "count",
+      "a": "c",
+      "description": "Enter required processing date x 1",
+      "n": 1
+    },
+    {
+      "id": "P11-T04",
+      "scenario": "memory",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check SLA before Enter required processing date",
+      "b": "c"
+    },
+    {
+      "id": "P11-T05",
+      "scenario": "lookup",
+      "kind": "count",
+      "a": "a",
+      "description": "Check SLA x 1",
+      "n": 1
+    },
+    {
+      "id": "P11-T06",
+      "scenario": "lookup",
+      "kind": "count",
+      "a": "b",
+      "description": "Look up SLA details x 1",
+      "n": 1
+    },
+    {
+      "id": "P11-T07",
+      "scenario": "lookup",
+      "kind": "count",
+      "a": "c",
+      "description": "Enter required processing date x 1",
+      "n": 1
+    },
+    {
+      "id": "P11-T08",
+      "scenario": "lookup",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check SLA before Look up SLA details",
+      "b": "b"
+    },
+    {
+      "id": "P11-T09",
+      "scenario": "lookup",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Check SLA before Enter required processing date",
+      "b": "c"
+    },
+    {
+      "id": "P11-T10",
+      "scenario": "lookup",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Look up SLA details before Enter required processing date",
+      "b": "c"
+    }
+  ]
+}

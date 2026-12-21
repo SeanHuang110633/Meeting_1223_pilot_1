@@ -1,0 +1,121 @@
+﻿diagram,representative,case,start,arm,state,trigger,format_errors,review,violated
+D104,D104,P04,defect,G1,failed,False,[],failed,P04-R2 P04-R3
+D047,D047,P04,defect,G2,pending,True,[],pass,
+D046,D046,P04,defect,G3,pending,True,[],pass,
+D010,D010,P04,defect,G4,pending,True,[],pass,
+D115,D043,P04,equivalent,G1,pass,False,[],pass,
+D043,D043,P04,equivalent,G2,pass,True,[],pass,
+D108,D043,P04,equivalent,G3,pass,False,[],pass,
+D052,D043,P04,equivalent,G4,pass,False,[],pass,
+D048,D048,P04,gold,G1,pass,False,[],pass,
+D065,D048,P04,gold,G2,pass,True,[],pass,
+D060,D048,P04,gold,G3,pass,False,[],pass,
+D090,D048,P04,gold,G4,pass,False,[],pass,
+D063,D063,P04,natural_1,G1,pending,False,[],pass,
+D032,D032,P04,natural_1,G2,pending,True,[],pass,
+D068,D063,P04,natural_1,G3,pending,False,[],pass,
+D078,D063,P04,natural_1,G4,pending,False,[],pass,
+D012,D012,P04,natural_2,G1,pending,False,[],pass,
+D057,D057,P04,natural_2,G2,pending,True,[],pass,
+D083,D012,P04,natural_2,G3,pending,False,[],pass,
+D118,D012,P04,natural_2,G4,pending,False,[],pass,
+D008,D008,P04,natural_3,G1,pending,False,[],pass,
+D070,D008,P04,natural_3,G2,pending,True,[],pass,
+D071,D008,P04,natural_3,G3,pending,False,[],pass,
+D018,D008,P04,natural_3,G4,pending,False,[],pass,
+D022,D022,P05,defect,G1,failed,False,[],failed,P05-R4
+D025,D025,P05,defect,G2,pass,True,[],pass,
+D088,D062,P05,defect,G3,pass,True,[],pass,
+D062,D062,P05,defect,G4,pass,True,[],pass,
+D036,D029,P05,equivalent,G1,pass,False,[],pass,
+D101,D029,P05,equivalent,G2,pass,True,[],pass,
+D037,D029,P05,equivalent,G3,pass,False,[],pass,
+D105,D029,P05,equivalent,G4,pass,False,[],pass,
+D049,D029,P05,gold,G1,pass,False,[],pass,
+D029,D029,P05,gold,G2,pass,True,[],pass,
+D067,D029,P05,gold,G3,pass,False,[],pass,
+D051,D051,P05,gold,G4,pending,True,[],pass,
+D111,D045,P05,natural_1,G1,pending,False,[],pass,
+D095,D045,P05,natural_1,G2,pending,True,[],pass,
+D045,D045,P05,natural_1,G3,pending,False,[],pass,
+D050,D045,P05,natural_1,G4,pending,False,[],pass,
+D041,D041,P05,natural_2,G1,pending,False,[],pass,
+D114,D041,P05,natural_2,G2,pending,True,[],pass,
+D112,D041,P05,natural_2,G3,pending,False,[],pass,
+D058,D041,P05,natural_2,G4,pending,False,[],pass,
+D054,D013,P05,natural_3,G1,pending,False,[],pass,
+D013,D013,P05,natural_3,G2,pending,True,[],pass,
+D082,D013,P05,natural_3,G3,pending,False,[],pass,
+D085,D013,P05,natural_3,G4,pending,False,[],pass,
+D002,D002,P06,defect,G1,failed,False,[],failed,P06-R1 P06-R3
+D016,D005,P06,defect,G2,pass,True,[],pass,
+D075,D005,P06,defect,G3,pass,True,[],pass,
+D069,D005,P06,defect,G4,pass,True,[],pass,
+D087,D007,P06,equivalent,G1,pass,False,[],pass,
+D031,D007,P06,equivalent,G2,pass,True,[],pass,
+D007,D007,P06,equivalent,G3,pass,False,[],pass,
+D097,D007,P06,equivalent,G4,pass,False,[],pass,
+D005,D005,P06,gold,G1,pass,False,[],pass,
+D084,D005,P06,gold,G2,pass,True,[],pass,
+D011,D005,P06,gold,G3,pass,False,[],pass,
+D079,D005,P06,gold,G4,pass,False,[],pass,
+D113,D027,P06,natural_1,G1,pending,False,[],pass,
+D027,D027,P06,natural_1,G2,pending,True,[],pass,
+D038,D027,P06,natural_1,G3,pending,False,[],pass,
+D089,D027,P06,natural_1,G4,pending,False,[],pass,
+D015,D015,P06,natural_2,G1,pending,False,[],failed,P06-R1 P06-R3
+D106,D106,P06,natural_2,G2,pass,True,[],pass,
+D099,D015,P06,natural_2,G3,pending,False,[],failed,P06-R1 P06-R3
+D056,D056,P06,natural_2,G4,invalid,True,['degree: n03 (action)'],invalid,
+D021,D020,P06,natural_3,G1,pending,False,[],pass,
+D081,D081,P06,natural_3,G2,pending,True,[],pass,
+D020,D020,P06,natural_3,G3,pending,False,[],pass,
+D086,D020,P06,natural_3,G4,pending,False,[],pass,
+D033,D033,P07,defect,G1,failed,False,[],failed,P07-R3
+D028,D028,P07,defect,G2,pass,True,[],pass,
+D096,D096,P07,defect,G3,invalid,True,['degree: n05 (action)'],invalid,
+D080,D080,P07,defect,G4,invalid,True,['degree: n05 (action)'],invalid,
+D072,D028,P07,equivalent,G1,pass,False,[],pass,
+D073,D028,P07,equivalent,G2,pass,True,[],pass,
+D040,D028,P07,equivalent,G3,pass,False,[],pass,
+D077,D077,P07,equivalent,G4,pending,True,[],pass,
+D103,D064,P07,gold,G1,pass,False,[],pass,
+D110,D064,P07,gold,G2,pass,True,[],pass,
+D064,D064,P07,gold,G3,pass,False,[],pass,
+D091,D091,P07,gold,G4,pending,True,[],pass,
+D117,D117,P07,natural_1,G1,invalid,False,"['degree: send_payment (action)', 'degree: ship_material_2 (action)']",invalid,
+D061,D061,P07,natural_1,G2,pending,True,[],pass,
+D034,D034,P07,natural_1,G3,pending,True,[],pass,
+D042,D042,P07,natural_1,G4,pending,True,[],pass,
+D024,D024,P07,natural_2,G1,invalid,False,"['degree: ship_material (action)', 'degree: send_payment (action)']",invalid,
+D003,D003,P07,natural_2,G2,failed,True,[],failed,P07-R1
+D094,D094,P07,natural_2,G3,pending,True,[],pass,
+D092,D092,P07,natural_2,G4,invalid,True,['degree: ship_material (action)'],invalid,
+D035,D035,P07,natural_3,G1,invalid,False,['degree: ship_material_2 (action)'],invalid,
+D055,D055,P07,natural_3,G2,invalid,True,['degree: ship_material_2 (action)'],invalid,
+D076,D009,P07,natural_3,G3,pending,True,[],pass,
+D009,D009,P07,natural_3,G4,pending,True,[],pass,
+D119,D119,P08,defect,G1,failed,False,[],failed,P08-R2
+D066,D066,P08,defect,G2,pass,True,[],failed,P08-R3
+D093,D093,P08,defect,G3,pass,True,[],pass,
+D120,D093,P08,defect,G4,pass,True,[],pass,
+D053,D044,P08,equivalent,G1,pass,False,[],pass,
+D116,D044,P08,equivalent,G2,pass,True,[],pass,
+D044,D044,P08,equivalent,G3,pass,False,[],pass,
+D107,D044,P08,equivalent,G4,pass,False,[],pass,
+D102,D004,P08,gold,G1,pass,False,[],pass,
+D059,D059,P08,gold,G2,pass,True,[],failed,P08-R3
+D004,D004,P08,gold,G3,pass,False,[],pass,
+D074,D074,P08,gold,G4,pass,True,[],failed,P08-R3
+D098,D017,P08,natural_1,G1,pending,False,[],failed,P08-R3
+D039,D039,P08,natural_1,G2,pass,True,[],pass,
+D019,D017,P08,natural_1,G3,pending,False,[],failed,P08-R3
+D017,D017,P08,natural_1,G4,pending,False,[],failed,P08-R3
+D026,D026,P08,natural_2,G1,failed,False,[],failed,P08-R3
+D023,D001,P08,natural_2,G2,pending,True,[],failed,P08-R3
+D001,D001,P08,natural_2,G3,pending,True,[],failed,P08-R3
+D014,D001,P08,natural_2,G4,pending,True,[],failed,P08-R3
+D006,D006,P08,natural_3,G1,pending,False,[],failed,P08-R3
+D030,D006,P08,natural_3,G2,pending,True,[],failed,P08-R3
+D109,D006,P08,natural_3,G3,pending,False,[],failed,P08-R3
+D100,D006,P08,natural_3,G4,pending,False,[],failed,P08-R3

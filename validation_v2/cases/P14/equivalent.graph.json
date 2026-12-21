@@ -1,0 +1,66 @@
+{
+  "nodes": [
+    {
+      "id": "b",
+      "type": "action",
+      "label": "Bill customer"
+    },
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "F",
+      "type": "fork",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Prepare shipment"
+    },
+    {
+      "id": "J",
+      "type": "join",
+      "label": ""
+    },
+    {
+      "id": "z",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "J",
+      "target": "z",
+      "guard": ""
+    },
+    {
+      "source": "b",
+      "target": "J",
+      "guard": ""
+    },
+    {
+      "source": "F",
+      "target": "b",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "J",
+      "guard": ""
+    },
+    {
+      "source": "F",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "s",
+      "target": "F",
+      "guard": ""
+    }
+  ]
+}

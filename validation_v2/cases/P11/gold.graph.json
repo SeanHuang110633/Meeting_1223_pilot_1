@@ -1,0 +1,76 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Check SLA"
+    },
+    {
+      "id": "X",
+      "type": "decision",
+      "label": "known?"
+    },
+    {
+      "id": "M",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "b",
+      "type": "action",
+      "label": "Look up SLA details"
+    },
+    {
+      "id": "c",
+      "type": "action",
+      "label": "Enter required processing date"
+    },
+    {
+      "id": "z",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "X",
+      "guard": ""
+    },
+    {
+      "source": "X",
+      "target": "M",
+      "guard": "known"
+    },
+    {
+      "source": "X",
+      "target": "b",
+      "guard": "not known"
+    },
+    {
+      "source": "b",
+      "target": "M",
+      "guard": ""
+    },
+    {
+      "source": "M",
+      "target": "c",
+      "guard": ""
+    },
+    {
+      "source": "c",
+      "target": "z",
+      "guard": ""
+    }
+  ]
+}

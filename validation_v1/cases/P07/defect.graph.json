@@ -1,0 +1,106 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "pr",
+      "type": "action",
+      "label": "Create purchase requisition"
+    },
+    {
+      "id": "po",
+      "type": "action",
+      "label": "Submit purchase order"
+    },
+    {
+      "id": "m",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "ship",
+      "type": "action",
+      "label": "Ship material"
+    },
+    {
+      "id": "d",
+      "type": "decision",
+      "label": "accepted?"
+    },
+    {
+      "id": "notify",
+      "type": "action",
+      "label": "Communicate shipment problems"
+    },
+    {
+      "id": "u",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "pay",
+      "type": "action",
+      "label": "Send payment"
+    },
+    {
+      "id": "e",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "pr",
+      "guard": ""
+    },
+    {
+      "source": "pr",
+      "target": "po",
+      "guard": ""
+    },
+    {
+      "source": "po",
+      "target": "m",
+      "guard": ""
+    },
+    {
+      "source": "m",
+      "target": "ship",
+      "guard": ""
+    },
+    {
+      "source": "ship",
+      "target": "d",
+      "guard": ""
+    },
+    {
+      "source": "d",
+      "target": "u",
+      "guard": "accepted"
+    },
+    {
+      "source": "d",
+      "target": "notify",
+      "guard": "not accepted"
+    },
+    {
+      "source": "notify",
+      "target": "u",
+      "guard": ""
+    },
+    {
+      "source": "u",
+      "target": "pay",
+      "guard": ""
+    },
+    {
+      "source": "pay",
+      "target": "e",
+      "guard": ""
+    }
+  ]
+}

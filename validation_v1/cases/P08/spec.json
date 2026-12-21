@@ -1,0 +1,160 @@
+{
+  "id": "P08",
+  "source_id": 139,
+  "title": "會員申請",
+  "review_status": "approved_by_user",
+  "variables": "member: membership status",
+  "aliases": {
+    "write": [
+      "Write letter"
+    ],
+    "get": [
+      "Obtain first letter"
+    ],
+    "second": [
+      "Obtain second letter"
+    ],
+    "fee": [
+      "Pay fee"
+    ],
+    "card": [
+      "Receive card"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "member_false",
+      "values": {
+        "member": false
+      }
+    },
+    {
+      "id": "member_true",
+      "values": {
+        "member": true
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P08-T01",
+      "scenario": "member_false",
+      "kind": "count",
+      "a": "write",
+      "n": 1,
+      "description": "Expected executions of write: 1"
+    },
+    {
+      "id": "P08-T02",
+      "scenario": "member_false",
+      "kind": "count",
+      "a": "get",
+      "n": 1,
+      "description": "Expected executions of get: 1"
+    },
+    {
+      "id": "P08-T03",
+      "scenario": "member_false",
+      "kind": "count",
+      "a": "second",
+      "n": 0,
+      "description": "Expected executions of second: 0"
+    },
+    {
+      "id": "P08-T04",
+      "scenario": "member_false",
+      "kind": "count",
+      "a": "fee",
+      "n": 0,
+      "description": "Expected executions of fee: 0"
+    },
+    {
+      "id": "P08-T05",
+      "scenario": "member_false",
+      "kind": "count",
+      "a": "card",
+      "n": 0,
+      "description": "Expected executions of card: 0"
+    },
+    {
+      "id": "P08-T06",
+      "scenario": "member_false",
+      "kind": "precedence",
+      "a": "write",
+      "b": "get",
+      "description": "write before get"
+    },
+    {
+      "id": "P08-T07",
+      "scenario": "member_true",
+      "kind": "count",
+      "a": "write",
+      "n": 1,
+      "description": "Expected executions of write: 1"
+    },
+    {
+      "id": "P08-T08",
+      "scenario": "member_true",
+      "kind": "count",
+      "a": "get",
+      "n": 1,
+      "description": "Expected executions of get: 1"
+    },
+    {
+      "id": "P08-T09",
+      "scenario": "member_true",
+      "kind": "count",
+      "a": "second",
+      "n": 1,
+      "description": "Expected executions of second: 1"
+    },
+    {
+      "id": "P08-T10",
+      "scenario": "member_true",
+      "kind": "count",
+      "a": "fee",
+      "n": 1,
+      "description": "Expected executions of fee: 1"
+    },
+    {
+      "id": "P08-T11",
+      "scenario": "member_true",
+      "kind": "count",
+      "a": "card",
+      "n": 1,
+      "description": "Expected executions of card: 1"
+    },
+    {
+      "id": "P08-T12",
+      "scenario": "member_true",
+      "kind": "precedence",
+      "a": "write",
+      "b": "get",
+      "description": "write before get"
+    },
+    {
+      "id": "P08-T13",
+      "scenario": "member_true",
+      "kind": "precedence",
+      "a": "get",
+      "b": "second",
+      "description": "get before second"
+    },
+    {
+      "id": "P08-T14",
+      "scenario": "member_true",
+      "kind": "precedence",
+      "a": "second",
+      "b": "fee",
+      "description": "second before fee"
+    },
+    {
+      "id": "P08-T15",
+      "scenario": "member_true",
+      "kind": "precedence",
+      "a": "fee",
+      "b": "card",
+      "description": "fee before card"
+    }
+  ]
+}

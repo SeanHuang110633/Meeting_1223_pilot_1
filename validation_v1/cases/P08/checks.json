@@ -1,0 +1,69 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "member_false": [
+        [
+          "write",
+          "get"
+        ]
+      ],
+      "member_true": [
+        [
+          "write",
+          "get",
+          "second",
+          "fee",
+          "card"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "member_false": [
+        [
+          "write",
+          "get"
+        ]
+      ],
+      "member_true": [
+        [
+          "write",
+          "get",
+          "second",
+          "fee",
+          "card"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P08-T03",
+      "P08-T04",
+      "P08-T05"
+    ],
+    "paths": {
+      "member_false": [
+        [
+          "write",
+          "get",
+          "second",
+          "fee",
+          "card"
+        ]
+      ],
+      "member_true": [
+        [
+          "write",
+          "get",
+          "second",
+          "fee",
+          "card"
+        ]
+      ]
+    }
+  }
+}

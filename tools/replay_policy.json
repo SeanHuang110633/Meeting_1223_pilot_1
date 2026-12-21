@@ -1,0 +1,11 @@
+{
+  "P01": {
+    "ordered_actions": {"Review purchase invoice and ensure accuracy": ["formal", "accuracy"]},
+    "context_only": ["Complete Purchase Order-to-Delivery phase", "Perform Purchase Order-to-Delivery phase", "Continue with the process"]
+  },
+  "P02": {},
+  "P03": {
+    "cycle_start": {"approved": "enter"},
+    "decision_action": {"label": "Request approved?", "variable": "approved", "after": "sheet", "action": "review"}
+  }
+}

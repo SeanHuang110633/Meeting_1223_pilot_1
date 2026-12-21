@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "cv",
+      "type": "action",
+      "label": "Review CV"
+    },
+    {
+      "id": "d",
+      "type": "decision",
+      "label": "invite?"
+    },
+    {
+      "id": "stop",
+      "type": "end",
+      "label": ""
+    },
+    {
+      "id": "interview",
+      "type": "action",
+      "label": "Arrange and conduct interview"
+    },
+    {
+      "id": "e",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "cv",
+      "guard": ""
+    },
+    {
+      "source": "cv",
+      "target": "d",
+      "guard": ""
+    },
+    {
+      "source": "d",
+      "target": "interview",
+      "guard": "invite"
+    },
+    {
+      "source": "d",
+      "target": "stop",
+      "guard": "not invite"
+    },
+    {
+      "source": "interview",
+      "target": "e",
+      "guard": ""
+    }
+  ]
+}

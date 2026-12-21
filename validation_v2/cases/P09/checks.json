@@ -1,0 +1,46 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "normal": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "normal": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P09-T15"
+    ],
+    "paths": {
+      "normal": [
+        [
+          "a",
+          "b",
+          "c",
+          "e",
+          "d"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "try_0_True": [
+        [
+          "a"
+        ]
+      ],
+      "try_0_False": [
+        [
+          "a"
+        ]
+      ],
+      "try_1_True": [
+        [
+          "a",
+          "a"
+        ]
+      ],
+      "try_1_False": [
+        [
+          "a",
+          "a"
+        ]
+      ],
+      "try_2_True": [
+        [
+          "a",
+          "a",
+          "a"
+        ]
+      ],
+      "try_2_False": [
+        [
+          "a",
+          "a",
+          "a"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "try_0_True": [
+        [
+          "a"
+        ]
+      ],
+      "try_0_False": [
+        [
+          "a"
+        ]
+      ],
+      "try_1_True": [
+        [
+          "a",
+          "a"
+        ]
+      ],
+      "try_1_False": [
+        [
+          "a",
+          "a"
+        ]
+      ],
+      "try_2_True": [
+        [
+          "a",
+          "a",
+          "a"
+        ]
+      ],
+      "try_2_False": [
+        [
+          "a",
+          "a",
+          "a"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P13-T03",
+      "P13-T04",
+      "P13-T05",
+      "P13-T06"
+    ],
+    "paths": {
+      "try_0_True": [
+        [
+          "a"
+        ]
+      ],
+      "try_0_False": [
+        [
+          "a"
+        ]
+      ],
+      "try_1_True": [
+        [
+          "a"
+        ]
+      ],
+      "try_1_False": [
+        [
+          "a"
+        ]
+      ],
+      "try_2_True": [
+        [
+          "a"
+        ]
+      ],
+      "try_2_False": [
+        [
+          "a"
+        ]
+      ]
+    }
+  }
+}

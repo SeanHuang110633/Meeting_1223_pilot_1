@@ -1,0 +1,121 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Pick up order"
+    },
+    {
+      "id": "b",
+      "type": "action",
+      "label": "Request stock check"
+    },
+    {
+      "id": "c",
+      "type": "action",
+      "label": "Check inventory"
+    },
+    {
+      "id": "X",
+      "type": "decision",
+      "label": "rejected?"
+    },
+    {
+      "id": "y",
+      "type": "end",
+      "label": ""
+    },
+    {
+      "id": "d",
+      "type": "action",
+      "label": "Request shipping details"
+    },
+    {
+      "id": "e",
+      "type": "action",
+      "label": "Receive shipping details"
+    },
+    {
+      "id": "f",
+      "type": "action",
+      "label": "Send goods"
+    },
+    {
+      "id": "h",
+      "type": "action",
+      "label": "Receive payment"
+    },
+    {
+      "id": "g",
+      "type": "action",
+      "label": "Send invoice"
+    },
+    {
+      "id": "z",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "b",
+      "guard": ""
+    },
+    {
+      "source": "b",
+      "target": "c",
+      "guard": ""
+    },
+    {
+      "source": "c",
+      "target": "X",
+      "guard": ""
+    },
+    {
+      "source": "X",
+      "target": "y",
+      "guard": "rejected"
+    },
+    {
+      "source": "X",
+      "target": "d",
+      "guard": "not rejected"
+    },
+    {
+      "source": "d",
+      "target": "e",
+      "guard": ""
+    },
+    {
+      "source": "e",
+      "target": "f",
+      "guard": ""
+    },
+    {
+      "source": "f",
+      "target": "h",
+      "guard": ""
+    },
+    {
+      "source": "h",
+      "target": "g",
+      "guard": ""
+    },
+    {
+      "source": "g",
+      "target": "z",
+      "guard": ""
+    }
+  ]
+}

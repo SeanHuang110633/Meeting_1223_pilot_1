@@ -1,0 +1,144 @@
+{
+  "id": "P13",
+  "source_id": 416,
+  "title": "登入重試",
+  "review_status": "approved_by_user",
+  "variables": "success: per login, retry: per failure",
+  "aliases": {
+    "a": [
+      "Provide Flickr credentials"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "try_0_True",
+      "values": {},
+      "sequences": {
+        "success": [
+          true
+        ],
+        "retry": []
+      }
+    },
+    {
+      "id": "try_0_False",
+      "values": {},
+      "sequences": {
+        "success": [
+          false
+        ],
+        "retry": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "try_1_True",
+      "values": {},
+      "sequences": {
+        "success": [
+          false,
+          true
+        ],
+        "retry": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "try_1_False",
+      "values": {},
+      "sequences": {
+        "success": [
+          false,
+          false
+        ],
+        "retry": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "try_2_True",
+      "values": {},
+      "sequences": {
+        "success": [
+          false,
+          false,
+          true
+        ],
+        "retry": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "try_2_False",
+      "values": {},
+      "sequences": {
+        "success": [
+          false,
+          false,
+          false
+        ],
+        "retry": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P13-T01",
+      "scenario": "try_0_True",
+      "kind": "count",
+      "a": "a",
+      "description": "Provide Flickr credentials x 1",
+      "n": 1
+    },
+    {
+      "id": "P13-T02",
+      "scenario": "try_0_False",
+      "kind": "count",
+      "a": "a",
+      "description": "Provide Flickr credentials x 1",
+      "n": 1
+    },
+    {
+      "id": "P13-T03",
+      "scenario": "try_1_True",
+      "kind": "count",
+      "a": "a",
+      "description": "Provide Flickr credentials x 2",
+      "n": 2
+    },
+    {
+      "id": "P13-T04",
+      "scenario": "try_1_False",
+      "kind": "count",
+      "a": "a",
+      "description": "Provide Flickr credentials x 2",
+      "n": 2
+    },
+    {
+      "id": "P13-T05",
+      "scenario": "try_2_True",
+      "kind": "count",
+      "a": "a",
+      "description": "Provide Flickr credentials x 3",
+      "n": 3
+    },
+    {
+      "id": "P13-T06",
+      "scenario": "try_2_False",
+      "kind": "count",
+      "a": "a",
+      "description": "Provide Flickr credentials x 3",
+      "n": 3
+    }
+  ]
+}

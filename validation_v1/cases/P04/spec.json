@@ -1,0 +1,71 @@
+{
+  "id": "P04",
+  "source_id": 343,
+  "title": "履歷初審",
+  "review_status": "approved_by_user",
+  "variables": "invite: candidate invited",
+  "aliases": {
+    "cv": [
+      "Review CV"
+    ],
+    "interview": [
+      "Arrange and conduct interview"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "invite_false",
+      "values": {
+        "invite": false
+      }
+    },
+    {
+      "id": "invite_true",
+      "values": {
+        "invite": true
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P04-T01",
+      "scenario": "invite_false",
+      "kind": "count",
+      "a": "cv",
+      "n": 1,
+      "description": "Expected executions of cv: 1"
+    },
+    {
+      "id": "P04-T02",
+      "scenario": "invite_false",
+      "kind": "count",
+      "a": "interview",
+      "n": 0,
+      "description": "Expected executions of interview: 0"
+    },
+    {
+      "id": "P04-T03",
+      "scenario": "invite_true",
+      "kind": "count",
+      "a": "cv",
+      "n": 1,
+      "description": "Expected executions of cv: 1"
+    },
+    {
+      "id": "P04-T04",
+      "scenario": "invite_true",
+      "kind": "count",
+      "a": "interview",
+      "n": 1,
+      "description": "Expected executions of interview: 1"
+    },
+    {
+      "id": "P04-T05",
+      "scenario": "invite_true",
+      "kind": "precedence",
+      "a": "cv",
+      "b": "interview",
+      "description": "cv before interview"
+    }
+  ]
+}

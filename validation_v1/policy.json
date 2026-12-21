@@ -1,0 +1,7 @@
+{
+  "P04": {},
+  "P05": {},
+  "P06": {"cycle_start":{"success":"upload","retry":"upload"},"stable_across":{"success":[],"retry":[]}},
+  "P07": {"cycle_start":{"accepted":"ship"},"stable_across":{"accepted":["notify"]}},
+  "P08": {}
+}

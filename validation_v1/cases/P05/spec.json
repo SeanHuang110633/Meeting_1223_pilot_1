@@ -1,0 +1,211 @@
+{
+  "id": "P05",
+  "source_id": 849,
+  "title": "貸款申請",
+  "review_status": "approved_by_user",
+  "variables": "eligible: applicant eligible",
+  "aliases": {
+    "risk": [
+      "Assess loan risk"
+    ],
+    "credit": [
+      "Check credit history"
+    ],
+    "assess": [
+      "Assess eligibility"
+    ],
+    "reject": [
+      "Reject application"
+    ],
+    "pack": [
+      "Prepare acceptance pack"
+    ],
+    "send": [
+      "Send acceptance pack"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "eligible_false",
+      "values": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "eligible_true",
+      "values": {
+        "eligible": true
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P05-T01",
+      "scenario": "eligible_false",
+      "kind": "count",
+      "a": "risk",
+      "n": 1,
+      "description": "Expected executions of risk: 1"
+    },
+    {
+      "id": "P05-T02",
+      "scenario": "eligible_false",
+      "kind": "count",
+      "a": "credit",
+      "n": 1,
+      "description": "Expected executions of credit: 1"
+    },
+    {
+      "id": "P05-T03",
+      "scenario": "eligible_false",
+      "kind": "count",
+      "a": "assess",
+      "n": 1,
+      "description": "Expected executions of assess: 1"
+    },
+    {
+      "id": "P05-T04",
+      "scenario": "eligible_false",
+      "kind": "count",
+      "a": "reject",
+      "n": 1,
+      "description": "Expected executions of reject: 1"
+    },
+    {
+      "id": "P05-T05",
+      "scenario": "eligible_false",
+      "kind": "count",
+      "a": "pack",
+      "n": 0,
+      "description": "Expected executions of pack: 0"
+    },
+    {
+      "id": "P05-T06",
+      "scenario": "eligible_false",
+      "kind": "count",
+      "a": "send",
+      "n": 0,
+      "description": "Expected executions of send: 0"
+    },
+    {
+      "id": "P05-T07",
+      "scenario": "eligible_false",
+      "kind": "precedence",
+      "a": "credit",
+      "b": "assess",
+      "description": "credit before assess"
+    },
+    {
+      "id": "P05-T08",
+      "scenario": "eligible_false",
+      "kind": "precedence",
+      "a": "assess",
+      "b": "reject",
+      "description": "assess before reject"
+    },
+    {
+      "id": "P05-T09",
+      "scenario": "eligible_false",
+      "kind": "precedence",
+      "a": "risk",
+      "b": "assess",
+      "description": "Complete risk assessment before eligibility"
+    },
+    {
+      "id": "P05-T10",
+      "scenario": "eligible_false",
+      "kind": "concurrent_enable",
+      "a": "risk",
+      "b": "credit",
+      "description": "Risk and credit checks can start together"
+    },
+    {
+      "id": "P05-T11",
+      "scenario": "eligible_true",
+      "kind": "count",
+      "a": "risk",
+      "n": 1,
+      "description": "Expected executions of risk: 1"
+    },
+    {
+      "id": "P05-T12",
+      "scenario": "eligible_true",
+      "kind": "count",
+      "a": "credit",
+      "n": 1,
+      "description": "Expected executions of credit: 1"
+    },
+    {
+      "id": "P05-T13",
+      "scenario": "eligible_true",
+      "kind": "count",
+      "a": "assess",
+      "n": 1,
+      "description": "Expected executions of assess: 1"
+    },
+    {
+      "id": "P05-T14",
+      "scenario": "eligible_true",
+      "kind": "count",
+      "a": "reject",
+      "n": 0,
+      "description": "Expected executions of reject: 0"
+    },
+    {
+      "id": "P05-T15",
+      "scenario": "eligible_true",
+      "kind": "count",
+      "a": "pack",
+      "n": 1,
+      "description": "Expected executions of pack: 1"
+    },
+    {
+      "id": "P05-T16",
+      "scenario": "eligible_true",
+      "kind": "count",
+      "a": "send",
+      "n": 1,
+      "description": "Expected executions of send: 1"
+    },
+    {
+      "id": "P05-T17",
+      "scenario": "eligible_true",
+      "kind": "precedence",
+      "a": "credit",
+      "b": "assess",
+      "description": "credit before assess"
+    },
+    {
+      "id": "P05-T18",
+      "scenario": "eligible_true",
+      "kind": "precedence",
+      "a": "assess",
+      "b": "pack",
+      "description": "assess before pack"
+    },
+    {
+      "id": "P05-T19",
+      "scenario": "eligible_true",
+      "kind": "precedence",
+      "a": "pack",
+      "b": "send",
+      "description": "pack before send"
+    },
+    {
+      "id": "P05-T20",
+      "scenario": "eligible_true",
+      "kind": "precedence",
+      "a": "risk",
+      "b": "assess",
+      "description": "Complete risk assessment before eligibility"
+    },
+    {
+      "id": "P05-T21",
+      "scenario": "eligible_true",
+      "kind": "concurrent_enable",
+      "a": "risk",
+      "b": "credit",
+      "description": "Risk and credit checks can start together"
+    }
+  ]
+}

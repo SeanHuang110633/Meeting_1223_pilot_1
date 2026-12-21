@@ -1,0 +1,26 @@
+﻿case,id,description,start,end,status
+P09,P09-R1,收到後核驗,0,76,approved_by_user
+P09,P09-R2,核驗後製作文件包,144,234,approved_by_user
+P09,P09-R3,製作後歸檔,235,315,approved_by_user
+P09,P09-R4,歸檔後處置並結束,316,415,approved_by_user
+P10,P10-R1,蒐集零件資訊後查庫存,0,144,approved_by_user
+P10,P10-R2,有貨只領料,260,341,approved_by_user
+P10,P10-R3,缺貨登記一次後向 Disuki 訂貨,511,656,approved_by_user
+P11,P11-R1,先確認 SLA,0,57,approved_by_user
+P11,P11-R2,不熟悉才查閱細節,58,141,approved_by_user
+P11,P11-R3,兩路最後都填處理日期,240,352,approved_by_user
+P12,P12-R1,先確認金額,0,55,approved_by_user
+P12,P12-R2,低於 200 直接核准,56,131,approved_by_user
+P12,P12-R3,達 200 必須先評估,132,204,approved_by_user
+P12,P12-R4,評估通過才核准，不通過結束,297,381,approved_by_user
+P13,P13-R1,先輸入登入資料,0,49,approved_by_user
+P13,P13-R2,成功即結束,50,99,approved_by_user
+P13,P13-R3,失敗重試須重填並重新判定,164,229,approved_by_user
+P13,P13-R4,放棄即結束,230,294,approved_by_user
+P14,P14-R1,備貨和請款可同時啟動,0,106,approved_by_user
+P14,P14-R2,兩件工作各完成一次才結束,107,124,approved_by_user
+P15,P15-R1,接單後要求查庫存再檢查,0,57,approved_by_user
+P15,P15-R2,拒絕即結束,197,245,approved_by_user
+P15,P15-R3,通過才索取並收到配送資訊,303,383,approved_by_user
+P15,P15-R4,出貨及寄發票可並行,384,463,approved_by_user
+P15,P15-R5,兩者完成後收款一次,464,511,approved_by_user

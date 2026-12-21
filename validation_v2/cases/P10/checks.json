@@ -1,0 +1,64 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "available": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "missing": [
+        [
+          "a",
+          "b",
+          "d",
+          "e"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "available": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "missing": [
+        [
+          "a",
+          "b",
+          "d",
+          "e"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P10-T12",
+      "P10-T19"
+    ],
+    "paths": {
+      "available": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "missing": [
+        [
+          "a",
+          "b",
+          "e"
+        ]
+      ]
+    }
+  }
+}

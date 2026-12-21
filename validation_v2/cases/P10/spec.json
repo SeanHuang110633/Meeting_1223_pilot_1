@@ -1,0 +1,192 @@
+{
+  "id": "P10",
+  "source_id": 29,
+  "title": "零件供應",
+  "review_status": "approved_by_user",
+  "variables": "local: locally available",
+  "aliases": {
+    "a": [
+      "Gather part information"
+    ],
+    "b": [
+      "Check local inventory"
+    ],
+    "c": [
+      "Retrieve local part"
+    ],
+    "d": [
+      "Record customer details"
+    ],
+    "e": [
+      "Order part from Disuki"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "available",
+      "values": {
+        "local": true
+      }
+    },
+    {
+      "id": "missing",
+      "values": {
+        "local": false
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "P10-T01",
+      "scenario": "available",
+      "kind": "count",
+      "a": "a",
+      "description": "Gather part information x 1",
+      "n": 1
+    },
+    {
+      "id": "P10-T02",
+      "scenario": "available",
+      "kind": "count",
+      "a": "b",
+      "description": "Check local inventory x 1",
+      "n": 1
+    },
+    {
+      "id": "P10-T03",
+      "scenario": "available",
+      "kind": "count",
+      "a": "c",
+      "description": "Retrieve local part x 1",
+      "n": 1
+    },
+    {
+      "id": "P10-T04",
+      "scenario": "available",
+      "kind": "count",
+      "a": "d",
+      "description": "Record customer details x 0",
+      "n": 0
+    },
+    {
+      "id": "P10-T05",
+      "scenario": "available",
+      "kind": "count",
+      "a": "e",
+      "description": "Order part from Disuki x 0",
+      "n": 0
+    },
+    {
+      "id": "P10-T06",
+      "scenario": "available",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Gather part information before Check local inventory",
+      "b": "b"
+    },
+    {
+      "id": "P10-T07",
+      "scenario": "available",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Gather part information before Retrieve local part",
+      "b": "c"
+    },
+    {
+      "id": "P10-T08",
+      "scenario": "available",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Check local inventory before Retrieve local part",
+      "b": "c"
+    },
+    {
+      "id": "P10-T09",
+      "scenario": "missing",
+      "kind": "count",
+      "a": "a",
+      "description": "Gather part information x 1",
+      "n": 1
+    },
+    {
+      "id": "P10-T10",
+      "scenario": "missing",
+      "kind": "count",
+      "a": "b",
+      "description": "Check local inventory x 1",
+      "n": 1
+    },
+    {
+      "id": "P10-T11",
+      "scenario": "missing",
+      "kind": "count",
+      "a": "c",
+      "description": "Retrieve local part x 0",
+      "n": 0
+    },
+    {
+      "id": "P10-T12",
+      "scenario": "missing",
+      "kind": "count",
+      "a": "d",
+      "description": "Record customer details x 1",
+      "n": 1
+    },
+    {
+      "id": "P10-T13",
+      "scenario": "missing",
+      "kind": "count",
+      "a": "e",
+      "description": "Order part from Disuki x 1",
+      "n": 1
+    },
+    {
+      "id": "P10-T14",
+      "scenario": "missing",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Gather part information before Check local inventory",
+      "b": "b"
+    },
+    {
+      "id": "P10-T15",
+      "scenario": "missing",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Gather part information before Record customer details",
+      "b": "d"
+    },
+    {
+      "id": "P10-T16",
+      "scenario": "missing",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Gather part information before Order part from Disuki",
+      "b": "e"
+    },
+    {
+      "id": "P10-T17",
+      "scenario": "missing",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Check local inventory before Record customer details",
+      "b": "d"
+    },
+    {
+      "id": "P10-T18",
+      "scenario": "missing",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Check local inventory before Order part from Disuki",
+      "b": "e"
+    },
+    {
+      "id": "P10-T19",
+      "scenario": "missing",
+      "kind": "precedence",
+      "a": "d",
+      "description": "Record customer details before Order part from Disuki",
+      "b": "e"
+    }
+  ]
+}

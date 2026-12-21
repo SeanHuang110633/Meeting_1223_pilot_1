@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "desc",
+      "type": "action",
+      "label": "Add image description"
+    },
+    {
+      "id": "m",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "upload",
+      "type": "action",
+      "label": "Upload image"
+    },
+    {
+      "id": "d",
+      "type": "decision",
+      "label": "success?"
+    },
+    {
+      "id": "retry",
+      "type": "decision",
+      "label": "retry?"
+    },
+    {
+      "id": "ok",
+      "type": "end",
+      "label": "Success"
+    },
+    {
+      "id": "err",
+      "type": "end",
+      "label": "Error"
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "m",
+      "guard": ""
+    },
+    {
+      "source": "m",
+      "target": "desc",
+      "guard": ""
+    },
+    {
+      "source": "desc",
+      "target": "upload",
+      "guard": ""
+    },
+    {
+      "source": "upload",
+      "target": "d",
+      "guard": ""
+    },
+    {
+      "source": "d",
+      "target": "ok",
+      "guard": "success"
+    },
+    {
+      "source": "d",
+      "target": "retry",
+      "guard": "not success"
+    },
+    {
+      "source": "retry",
+      "target": "m",
+      "guard": "retry"
+    },
+    {
+      "source": "retry",
+      "target": "err",
+      "guard": "not retry"
+    }
+  ]
+}

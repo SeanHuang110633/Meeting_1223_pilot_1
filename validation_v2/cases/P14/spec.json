@@ -1,0 +1,47 @@
+{
+  "id": "P14",
+  "source_id": 1218,
+  "title": "備貨與請款",
+  "review_status": "approved_by_user",
+  "variables": "none",
+  "aliases": {
+    "a": [
+      "Prepare shipment"
+    ],
+    "b": [
+      "Bill customer"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "both",
+      "values": {}
+    }
+  ],
+  "rules": [
+    {
+      "id": "P14-T01",
+      "scenario": "both",
+      "kind": "count",
+      "a": "a",
+      "description": "Prepare shipment x 1",
+      "n": 1
+    },
+    {
+      "id": "P14-T02",
+      "scenario": "both",
+      "kind": "count",
+      "a": "b",
+      "description": "Bill customer x 1",
+      "n": 1
+    },
+    {
+      "id": "P14-T03",
+      "scenario": "both",
+      "kind": "concurrent_enable",
+      "a": "a",
+      "description": "Enable both branches together",
+      "b": "b"
+    }
+  ]
+}

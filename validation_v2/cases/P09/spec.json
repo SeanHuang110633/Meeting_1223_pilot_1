@@ -1,0 +1,153 @@
+{
+  "id": "P09",
+  "source_id": 163,
+  "title": "申請文件處理",
+  "review_status": "approved_by_user",
+  "variables": "none",
+  "aliases": {
+    "a": [
+      "Receive applications"
+    ],
+    "b": [
+      "Verify applications",
+      "Validate applications"
+    ],
+    "c": [
+      "Produce application packs"
+    ],
+    "d": [
+      "Archive applications"
+    ],
+    "e": [
+      "Dispose applications"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "values": {}
+    }
+  ],
+  "rules": [
+    {
+      "id": "P09-T01",
+      "scenario": "normal",
+      "kind": "count",
+      "a": "a",
+      "description": "Receive applications x 1",
+      "n": 1
+    },
+    {
+      "id": "P09-T02",
+      "scenario": "normal",
+      "kind": "count",
+      "a": "b",
+      "description": "Verify applications x 1",
+      "n": 1
+    },
+    {
+      "id": "P09-T03",
+      "scenario": "normal",
+      "kind": "count",
+      "a": "c",
+      "description": "Produce application packs x 1",
+      "n": 1
+    },
+    {
+      "id": "P09-T04",
+      "scenario": "normal",
+      "kind": "count",
+      "a": "d",
+      "description": "Archive applications x 1",
+      "n": 1
+    },
+    {
+      "id": "P09-T05",
+      "scenario": "normal",
+      "kind": "count",
+      "a": "e",
+      "description": "Dispose applications x 1",
+      "n": 1
+    },
+    {
+      "id": "P09-T06",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Receive applications before Verify applications",
+      "b": "b"
+    },
+    {
+      "id": "P09-T07",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Receive applications before Produce application packs",
+      "b": "c"
+    },
+    {
+      "id": "P09-T08",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Receive applications before Archive applications",
+      "b": "d"
+    },
+    {
+      "id": "P09-T09",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "a",
+      "description": "Receive applications before Dispose applications",
+      "b": "e"
+    },
+    {
+      "id": "P09-T10",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Verify applications before Produce application packs",
+      "b": "c"
+    },
+    {
+      "id": "P09-T11",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Verify applications before Archive applications",
+      "b": "d"
+    },
+    {
+      "id": "P09-T12",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "b",
+      "description": "Verify applications before Dispose applications",
+      "b": "e"
+    },
+    {
+      "id": "P09-T13",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "c",
+      "description": "Produce application packs before Archive applications",
+      "b": "d"
+    },
+    {
+      "id": "P09-T14",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "c",
+      "description": "Produce application packs before Dispose applications",
+      "b": "e"
+    },
+    {
+      "id": "P09-T15",
+      "scenario": "normal",
+      "kind": "precedence",
+      "a": "d",
+      "description": "Archive applications before Dispose applications",
+      "b": "e"
+    }
+  ]
+}

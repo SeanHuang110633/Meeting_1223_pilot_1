@@ -1,0 +1,114 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "eligible_false": [
+        [
+          "credit",
+          "risk",
+          "assess",
+          "reject"
+        ],
+        [
+          "risk",
+          "credit",
+          "assess",
+          "reject"
+        ]
+      ],
+      "eligible_true": [
+        [
+          "credit",
+          "risk",
+          "assess",
+          "pack",
+          "send"
+        ],
+        [
+          "risk",
+          "credit",
+          "assess",
+          "pack",
+          "send"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "eligible_false": [
+        [
+          "credit",
+          "risk",
+          "assess",
+          "reject"
+        ],
+        [
+          "risk",
+          "credit",
+          "assess",
+          "reject"
+        ]
+      ],
+      "eligible_true": [
+        [
+          "credit",
+          "risk",
+          "assess",
+          "pack",
+          "send"
+        ],
+        [
+          "risk",
+          "credit",
+          "assess",
+          "pack",
+          "send"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P05-T05",
+      "P05-T06"
+    ],
+    "paths": {
+      "eligible_false": [
+        [
+          "credit",
+          "risk",
+          "assess",
+          "reject",
+          "pack",
+          "send"
+        ],
+        [
+          "risk",
+          "credit",
+          "assess",
+          "reject",
+          "pack",
+          "send"
+        ]
+      ],
+      "eligible_true": [
+        [
+          "credit",
+          "risk",
+          "assess",
+          "pack",
+          "send"
+        ],
+        [
+          "risk",
+          "credit",
+          "assess",
+          "pack",
+          "send"
+        ]
+      ]
+    }
+  }
+}

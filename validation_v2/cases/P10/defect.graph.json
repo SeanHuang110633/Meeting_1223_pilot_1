@@ -1,0 +1,81 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Gather part information"
+    },
+    {
+      "id": "b",
+      "type": "action",
+      "label": "Check local inventory"
+    },
+    {
+      "id": "X",
+      "type": "decision",
+      "label": "local?"
+    },
+    {
+      "id": "c",
+      "type": "action",
+      "label": "Retrieve local part"
+    },
+    {
+      "id": "z",
+      "type": "end",
+      "label": ""
+    },
+    {
+      "id": "e",
+      "type": "action",
+      "label": "Order part from Disuki"
+    },
+    {
+      "id": "y",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "b",
+      "guard": ""
+    },
+    {
+      "source": "b",
+      "target": "X",
+      "guard": ""
+    },
+    {
+      "source": "X",
+      "target": "c",
+      "guard": "local"
+    },
+    {
+      "source": "c",
+      "target": "z",
+      "guard": ""
+    },
+    {
+      "source": "X",
+      "target": "e",
+      "guard": "not local"
+    },
+    {
+      "source": "e",
+      "target": "y",
+      "guard": ""
+    }
+  ]
+}

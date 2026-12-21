@@ -1,0 +1,53 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "invite_false": [
+        [
+          "cv"
+        ]
+      ],
+      "invite_true": [
+        [
+          "cv",
+          "interview"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "invite_false": [
+        [
+          "cv"
+        ]
+      ],
+      "invite_true": [
+        [
+          "cv",
+          "interview"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P04-T02"
+    ],
+    "paths": {
+      "invite_false": [
+        [
+          "cv",
+          "interview"
+        ]
+      ],
+      "invite_true": [
+        [
+          "cv",
+          "interview"
+        ]
+      ]
+    }
+  }
+}

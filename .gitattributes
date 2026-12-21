@@ -1,0 +1,8 @@
+*.py text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+validation_v*/**/*.csv -text
+validation_v*/gold_review.csv -text
+*.sha256 text eol=lf
+validation_v*/gold_review.csv whitespace=cr-at-eol

@@ -1,0 +1,36 @@
+{
+  "status": "approved_by_user",
+  "criteria": [
+    {
+      "id": "P04-R1",
+      "description": "先審查履歷，再決定結果。",
+      "source_span": {
+        "start": 0,
+        "end": 57,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P04-R2",
+      "description": "拒絕時結束，不進入面試。",
+      "source_span": {
+        "start": 58,
+        "end": 125,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P04-R3",
+      "description": "受邀才安排並完成面試，之後結束。",
+      "source_span": {
+        "start": 126,
+        "end": 216,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    }
+  ],
+  "boundary": "拒信以分支標籤表達即可，安排及進行面試合併為一個活動。"
+}

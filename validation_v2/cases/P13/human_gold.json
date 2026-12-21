@@ -1,0 +1,46 @@
+{
+  "status": "approved_by_user",
+  "criteria": [
+    {
+      "id": "P13-R1",
+      "description": "先輸入登入資料",
+      "source_span": {
+        "start": 0,
+        "end": 49,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P13-R2",
+      "description": "成功即結束",
+      "source_span": {
+        "start": 50,
+        "end": 99,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P13-R3",
+      "description": "失敗重試須重填並重新判定",
+      "source_span": {
+        "start": 164,
+        "end": 229,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    },
+    {
+      "id": "P13-R4",
+      "description": "放棄即結束",
+      "source_span": {
+        "start": 230,
+        "end": 294,
+        "unit": "Unicode code points, end excluded"
+      },
+      "review_status": "approved_by_user"
+    }
+  ],
+  "boundary": "每次重試重新輸入，原文重述依來源圖解讀為可循環。"
+}

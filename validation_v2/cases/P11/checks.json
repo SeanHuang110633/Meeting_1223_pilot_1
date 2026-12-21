@@ -1,0 +1,59 @@
+{
+  "gold": {
+    "failed": [],
+    "paths": {
+      "memory": [
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "lookup": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    }
+  },
+  "equivalent": {
+    "failed": [],
+    "paths": {
+      "memory": [
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "lookup": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    }
+  },
+  "defect": {
+    "failed": [
+      "P11-T02"
+    ],
+    "paths": {
+      "memory": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "lookup": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "nodes": [
+    {
+      "id": "b",
+      "type": "action",
+      "label": "Request stock check"
+    },
+    {
+      "id": "g",
+      "type": "action",
+      "label": "Send invoice"
+    },
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Pick up order"
+    },
+    {
+      "id": "c",
+      "type": "action",
+      "label": "Check inventory"
+    },
+    {
+      "id": "X",
+      "type": "decision",
+      "label": "rejected?"
+    },
+    {
+      "id": "y",
+      "type": "end",
+      "label": ""
+    },
+    {
+      "id": "d",
+      "type": "action",
+      "label": "Request shipping details"
+    },
+    {
+      "id": "e",
+      "type": "action",
+      "label": "Receive shipping details"
+    },
+    {
+      "id": "F",
+      "type": "fork",
+      "label": ""
+    },
+    {
+      "id": "f",
+      "type": "action",
+      "label": "Send goods"
+    },
+    {
+      "id": "J",
+      "type": "join",
+      "label": ""
+    },
+    {
+      "id": "h",
+      "type": "action",
+      "label": "Receive payment"
+    },
+    {
+      "id": "z",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "h",
+      "target": "z",
+      "guard": ""
+    },
+    {
+      "source": "J",
+      "target": "h",
+      "guard": ""
+    },
+    {
+      "source": "g",
+      "target": "J",
+      "guard": ""
+    },
+    {
+      "source": "F",
+      "target": "g",
+      "guard": ""
+    },
+    {
+      "source": "f",
+      "target": "J",
+      "guard": ""
+    },
+    {
+      "source": "F",
+      "target": "f",
+      "guard": ""
+    },
+    {
+      "source": "e",
+      "target": "F",
+      "guard": ""
+    },
+    {
+      "source": "d",
+      "target": "e",
+      "guard": ""
+    },
+    {
+      "source": "X",
+      "target": "d",
+      "guard": "not rejected"
+    },
+    {
+      "source": "X",
+      "target": "y",
+      "guard": "rejected"
+    },
+    {
+      "source": "c",
+      "target": "X",
+      "guard": ""
+    },
+    {
+      "source": "b",
+      "target": "c",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "b",
+      "guard": ""
+    },
+    {
+      "source": "s",
+      "target": "a",
+      "guard": ""
+    }
+  ]
+}

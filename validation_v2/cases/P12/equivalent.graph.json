@@ -1,0 +1,91 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Check amount"
+    },
+    {
+      "id": "X",
+      "type": "decision",
+      "label": "amount >= 200?"
+    },
+    {
+      "id": "b",
+      "type": "action",
+      "label": "Evaluate expense report"
+    },
+    {
+      "id": "Y",
+      "type": "decision",
+      "label": "acceptable?"
+    },
+    {
+      "id": "M",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "z",
+      "type": "end",
+      "label": ""
+    },
+    {
+      "id": "c",
+      "type": "action",
+      "label": "Approve expense report"
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "X",
+      "guard": ""
+    },
+    {
+      "source": "X",
+      "target": "b",
+      "guard": "amount >= 200"
+    },
+    {
+      "source": "b",
+      "target": "Y",
+      "guard": ""
+    },
+    {
+      "source": "X",
+      "target": "M",
+      "guard": "amount < 200"
+    },
+    {
+      "source": "Y",
+      "target": "M",
+      "guard": "acceptable"
+    },
+    {
+      "source": "Y",
+      "target": "z",
+      "guard": "not acceptable"
+    },
+    {
+      "source": "M",
+      "target": "c",
+      "guard": ""
+    },
+    {
+      "source": "c",
+      "target": "z",
+      "guard": ""
+    }
+  ]
+}

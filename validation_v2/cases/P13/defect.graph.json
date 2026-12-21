@@ -1,0 +1,76 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "M",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "a",
+      "type": "action",
+      "label": "Provide Flickr credentials"
+    },
+    {
+      "id": "X",
+      "type": "decision",
+      "label": "success?"
+    },
+    {
+      "id": "z",
+      "type": "end",
+      "label": ""
+    },
+    {
+      "id": "Y",
+      "type": "decision",
+      "label": "retry?"
+    },
+    {
+      "id": "y",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "s",
+      "target": "M",
+      "guard": ""
+    },
+    {
+      "source": "M",
+      "target": "a",
+      "guard": ""
+    },
+    {
+      "source": "a",
+      "target": "X",
+      "guard": ""
+    },
+    {
+      "source": "X",
+      "target": "z",
+      "guard": "success"
+    },
+    {
+      "source": "X",
+      "target": "Y",
+      "guard": "not success"
+    },
+    {
+      "source": "Y",
+      "target": "z",
+      "guard": "retry"
+    },
+    {
+      "source": "Y",
+      "target": "y",
+      "guard": "not retry"
+    }
+  ]
+}
