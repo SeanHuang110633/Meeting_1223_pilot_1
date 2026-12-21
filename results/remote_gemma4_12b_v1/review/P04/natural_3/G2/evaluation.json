@@ -1,0 +1,107 @@
+{
+  "action_matches": {
+    "n02": {
+      "match": null,
+      "reason": "missing",
+      "label": "Review incoming CV",
+      "model": "gemma4:12b"
+    },
+    "n04": {
+      "match": null,
+      "reason": "missing",
+      "label": "Send negative email",
+      "model": "gemma4:12b"
+    },
+    "n05": {
+      "match": null,
+      "reason": "missing",
+      "label": "Schedule interview",
+      "model": "gemma4:12b"
+    },
+    "n06": {
+      "match": null,
+      "reason": "missing",
+      "label": "Conduct interview",
+      "model": "gemma4:12b"
+    }
+  },
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P04-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "invite_false"
+    },
+    {
+      "id": "P04-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "invite_false"
+    },
+    {
+      "id": "P04-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "invite_true"
+    },
+    {
+      "id": "P04-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "invite_true"
+    },
+    {
+      "id": "P04-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "invite_true"
+    }
+  ],
+  "simulations": {
+    "invite_false": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Review incoming CV",
+          "UNMAPPED:Send negative email"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Review incoming CV",
+        "Send negative email",
+        "Schedule interview",
+        "Conduct interview"
+      ],
+      "enabled_action_sets": [],
+      "states": 6
+    },
+    "invite_true": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Review incoming CV",
+          "UNMAPPED:Schedule interview",
+          "UNMAPPED:Conduct interview"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Review incoming CV",
+        "Send negative email",
+        "Schedule interview",
+        "Conduct interview"
+      ],
+      "enabled_action_sets": [],
+      "states": 7
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

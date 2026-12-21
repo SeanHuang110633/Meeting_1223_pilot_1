@@ -1,0 +1,8 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: obtain_letter_2_a (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

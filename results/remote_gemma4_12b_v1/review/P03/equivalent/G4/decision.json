@@ -1,0 +1,16 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires that after the payout, the process checks again if the request is approved. If not approved, it goes back to entering expenses; if approved, it is paid out again. The current graph terminates immediately after the first payout.",
+        "node_ids": [
+          "n07",
+          "n08",
+          "n09"
+        ]
+      }
+    ]
+  }
+}

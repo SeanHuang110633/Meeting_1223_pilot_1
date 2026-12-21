@@ -1,0 +1,131 @@
+{
+  "nodes": [
+    {
+      "id": "start_node",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "write_letter",
+      "type": "action",
+      "label": "Write a letter"
+    },
+    {
+      "id": "obtain_letter_1",
+      "type": "action",
+      "label": "Obtain the letter"
+    },
+    {
+      "id": "decision_1",
+      "type": "decision",
+      "label": "Is member?"
+    },
+    {
+      "id": "obtain_letter_2_a",
+      "type": "action",
+      "label": "Obtain a second letter"
+    },
+    {
+      "id": "end_1",
+      "type": "end",
+      "label": "Process ends (Not a member)"
+    },
+    {
+      "id": "decision_2",
+      "type": "decision",
+      "label": "Is member again?"
+    },
+    {
+      "id": "obtain_letter_2_b",
+      "type": "action",
+      "label": "Obtain a second letter"
+    },
+    {
+      "id": "end_2",
+      "type": "end",
+      "label": "Process ends (Not a member)"
+    },
+    {
+      "id": "merge_1",
+      "type": "merge",
+      "label": "Merge"
+    },
+    {
+      "id": "pay_fee",
+      "type": "action",
+      "label": "Pay the fee"
+    },
+    {
+      "id": "receive_card",
+      "type": "action",
+      "label": "Receive a card"
+    },
+    {
+      "id": "final_end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start_node",
+      "target": "write_letter",
+      "guard": ""
+    },
+    {
+      "source": "write_letter",
+      "target": "obtain_letter_1",
+      "guard": ""
+    },
+    {
+      "source": "obtain_letter_1",
+      "target": "decision_1",
+      "guard": ""
+    },
+    {
+      "source": "decision_1",
+      "target": "obtain_letter_2_a",
+      "guard": "member == True"
+    },
+    {
+      "source": "decision_1",
+      "target": "end_1",
+      "guard": "member == False"
+    },
+    {
+      "source": "obtain_letter_2_a",
+      "target": "decision_2",
+      "guard": ""
+    },
+    {
+      "source": "decision_2",
+      "target": "obtain_letter_2_b",
+      "guard": "member == True"
+    },
+    {
+      "source": "decision_2",
+      "target": "end_2",
+      "guard": "member == False"
+    },
+    {
+      "source": "obtain_letter_2_b",
+      "target": "merge_1",
+      "guard": ""
+    },
+    {
+      "source": "merge_1",
+      "target": "pay_fee",
+      "guard": ""
+    },
+    {
+      "source": "pay_fee",
+      "target": "receive_card",
+      "guard": ""
+    },
+    {
+      "source": "receive_card",
+      "target": "final_end",
+      "guard": ""
+    }
+  ]
+}

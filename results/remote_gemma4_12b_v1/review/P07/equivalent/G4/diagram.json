@@ -1,0 +1,111 @@
+{
+  "nodes": [
+    {
+      "id": "n01",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "n02",
+      "type": "action",
+      "label": "Low Inventory"
+    },
+    {
+      "id": "n03",
+      "type": "action",
+      "label": "Create purchase requisition"
+    },
+    {
+      "id": "n04",
+      "type": "action",
+      "label": "Submit purchase order"
+    },
+    {
+      "id": "n05",
+      "type": "decision",
+      "label": "Shipment problems?"
+    },
+    {
+      "id": "n06",
+      "type": "action",
+      "label": "Communicate shipment problems"
+    },
+    {
+      "id": "n07",
+      "type": "action",
+      "label": "Ship material"
+    },
+    {
+      "id": "n08",
+      "type": "decision",
+      "label": "accepted?"
+    },
+    {
+      "id": "n09",
+      "type": "action",
+      "label": "Send payment"
+    },
+    {
+      "id": "n10",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "n01",
+      "target": "n02",
+      "guard": ""
+    },
+    {
+      "source": "n02",
+      "target": "n03",
+      "guard": ""
+    },
+    {
+      "source": "n03",
+      "target": "n04",
+      "guard": ""
+    },
+    {
+      "source": "n04",
+      "target": "n05",
+      "guard": ""
+    },
+    {
+      "source": "n05",
+      "target": "n06",
+      "guard": "accepted == False"
+    },
+    {
+      "source": "n05",
+      "target": "n07",
+      "guard": "accepted == True"
+    },
+    {
+      "source": "n06",
+      "target": "n07",
+      "guard": ""
+    },
+    {
+      "source": "n07",
+      "target": "n08",
+      "guard": ""
+    },
+    {
+      "source": "n08",
+      "target": "n09",
+      "guard": "accepted == True"
+    },
+    {
+      "source": "n08",
+      "target": "n06",
+      "guard": "accepted == False"
+    },
+    {
+      "source": "n09",
+      "target": "n10",
+      "guard": ""
+    }
+  ]
+}

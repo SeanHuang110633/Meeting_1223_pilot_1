@@ -1,0 +1,111 @@
+{
+  "nodes": [
+    {
+      "id": "start_node",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "add_description",
+      "type": "action",
+      "label": "Add image description"
+    },
+    {
+      "id": "upload_image",
+      "type": "action",
+      "label": "Upload image"
+    },
+    {
+      "id": "check_upload_status",
+      "type": "decision",
+      "label": "Check upload status"
+    },
+    {
+      "id": "success_end",
+      "type": "end",
+      "label": "Process Ended (Success)"
+    },
+    {
+      "id": "retry_decision",
+      "type": "decision",
+      "label": "Retry option selected?"
+    },
+    {
+      "id": "error_end",
+      "type": "end",
+      "label": "Process Ended (Error)"
+    },
+    {
+      "id": "retry_loop",
+      "type": "action",
+      "label": "Retry upload"
+    },
+    {
+      "id": "merge_retry",
+      "type": "merge",
+      "label": "Merge retry flow"
+    },
+    {
+      "id": "merge_upload",
+      "type": "merge",
+      "label": "Merge upload flow"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start_node",
+      "target": "add_description",
+      "guard": ""
+    },
+    {
+      "source": "add_description",
+      "target": "upload_image",
+      "guard": ""
+    },
+    {
+      "source": "upload_image",
+      "target": "check_upload_status",
+      "guard": ""
+    },
+    {
+      "source": "check_upload_status",
+      "target": "success_end",
+      "guard": "success == True"
+    },
+    {
+      "source": "check_upload_status",
+      "target": "retry_decision",
+      "guard": "success == False"
+    },
+    {
+      "source": "retry_decision",
+      "target": "retry_loop",
+      "guard": "retry == True"
+    },
+    {
+      "source": "retry_decision",
+      "target": "error_end",
+      "guard": "retry == False"
+    },
+    {
+      "source": "retry_loop",
+      "target": "merge_retry",
+      "guard": ""
+    },
+    {
+      "source": "merge_retry",
+      "target": "merge_upload",
+      "guard": ""
+    },
+    {
+      "source": "add_description",
+      "target": "merge_upload",
+      "guard": ""
+    },
+    {
+      "source": "merge_upload",
+      "target": "upload_image",
+      "guard": ""
+    }
+  ]
+}

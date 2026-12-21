@@ -1,0 +1,18 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: obtain_letter_2_a (action)"
+    ],
+    "critique": [
+      {
+        "claim": "The workflow requires that after obtaining the second letter (from either path), the next step is to pay the fee. However, the graph allows a path from 'obtain_letter_2_a' directly to 'merge_1' (and then 'pay_fee') without passing through 'decision_2' or 'obtain_letter_2_b'. This violates the requirement that the applicant must check membership again after the first 'obtain second letter' action.",
+        "node_ids": [
+          "obtain_letter_2_a",
+          "merge_1",
+          "decision_2"
+        ]
+      }
+    ]
+  }
+}

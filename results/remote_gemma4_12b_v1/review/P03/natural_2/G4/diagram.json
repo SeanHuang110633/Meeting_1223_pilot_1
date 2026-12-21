@@ -1,0 +1,91 @@
+{
+  "nodes": [
+    {
+      "id": "start_node",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "enter_expenses",
+      "type": "action",
+      "label": "Enter Expenses"
+    },
+    {
+      "id": "generate_spreadsheet",
+      "type": "action",
+      "label": "Generate Spreadsheet"
+    },
+    {
+      "id": "decision_1",
+      "type": "decision",
+      "label": "Is Request Approved?"
+    },
+    {
+      "id": "merge_1",
+      "type": "merge",
+      "label": "Merge"
+    },
+    {
+      "id": "pay_out_1",
+      "type": "action",
+      "label": "Pay Out Expenses"
+    },
+    {
+      "id": "decision_2",
+      "type": "decision",
+      "label": "Is Request Approved?"
+    },
+    {
+      "id": "end_node",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start_node",
+      "target": "enter_expenses",
+      "guard": ""
+    },
+    {
+      "source": "enter_expenses",
+      "target": "generate_spreadsheet",
+      "guard": ""
+    },
+    {
+      "source": "generate_spreadsheet",
+      "target": "decision_1",
+      "guard": ""
+    },
+    {
+      "source": "decision_1",
+      "target": "merge_1",
+      "guard": "not approved"
+    },
+    {
+      "source": "decision_1",
+      "target": "pay_out_1",
+      "guard": "approved"
+    },
+    {
+      "source": "merge_1",
+      "target": "enter_expenses",
+      "guard": ""
+    },
+    {
+      "source": "pay_out_1",
+      "target": "decision_2",
+      "guard": ""
+    },
+    {
+      "source": "decision_2",
+      "target": "merge_1",
+      "guard": "not approved"
+    },
+    {
+      "source": "decision_2",
+      "target": "end_node",
+      "guard": "approved"
+    }
+  ]
+}

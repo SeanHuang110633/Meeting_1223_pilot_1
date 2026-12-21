@@ -1,0 +1,15 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires a formal review of the purchase invoice before checking its accuracy. The current graph performs 'Review purchase invoice for accuracy' (n03) without a preceding 'formal' review action.",
+        "node_ids": [
+          "n02",
+          "n03"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: n05 (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true,
+  "format_recheck": {
+    "repairs": [
+      {
+        "before": "n05",
+        "merge": "merge_n05"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "n01",
+          "type": "start",
+          "label": ""
+        },
+        {
+          "id": "n02",
+          "type": "action",
+          "label": "Low Inventory"
+        },
+        {
+          "id": "n03",
+          "type": "action",
+          "label": "Create purchase requisition"
+        },
+        {
+          "id": "n04",
+          "type": "action",
+          "label": "Submit purchase order"
+        },
+        {
+          "id": "n05",
+          "type": "action",
+          "label": "Ship material"
+        },
+        {
+          "id": "n06",
+          "type": "decision",
+          "label": "accepted?"
+        },
+        {
+          "id": "n07",
+          "type": "action",
+          "label": "Communicate shipment problems"
+        },
+        {
+          "id": "n08",
+          "type": "merge",
+          "label": ""
+        },
+        {
+          "id": "n09",
+          "type": "action",
+          "label": "Send payment"
+        },
+        {
+          "id": "n10",
+          "type": "end",
+          "label": ""
+        },
+        {
+          "id": "merge_n05",
+          "type": "merge",
+          "label": ""
+        }
+      ],
+      "edges": [
+        {
+          "source": "n01",
+          "target": "n02",
+          "guard": ""
+        },
+        {
+          "source": "n02",
+          "target": "n03",
+          "guard": ""
+        },
+        {
+          "source": "n03",
+          "target": "n04",
+          "guard": ""
+        },
+        {
+          "source": "n04",
+          "target": "merge_n05",
+          "guard": ""
+        },
+        {
+          "source": "n05",
+          "target": "n06",
+          "guard": ""
+        },
+        {
+          "source": "n06",
+          "target": "n08",
+          "guard": "accepted"
+        },
+        {
+          "source": "n06",
+          "target": "n07",
+          "guard": "not accepted"
+        },
+        {
+          "source": "n07",
+          "target": "merge_n05",
+          "guard": ""
+        },
+        {
+          "source": "n08",
+          "target": "n09",
+          "guard": ""
+        },
+        {
+          "source": "n09",
+          "target": "n10",
+          "guard": ""
+        },
+        {
+          "source": "merge_n05",
+          "target": "n05",
+          "guard": ""
+        }
+      ]
+    },
+    "evaluation": {
+      "decision_violations": [],
+      "action_matches": {
+        "n02": {
+          "match": null,
+          "reason": "missing",
+          "label": "Low Inventory",
+          "model": "gemma4:12b"
+        }
+      },
+      "format_status": "valid",
+      "format_errors": [],
+      "requirements": [
+        {
+          "id": "P07-T01",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_0"
+        },
+        {
+          "id": "P07-T02",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_0"
+        },
+        {
+          "id": "P07-T03",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_0"
+        },
+        {
+          "id": "P07-T04",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_0"
+        },
+        {
+          "id": "P07-T05",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_0"
+        },
+        {
+          "id": "P07-T06",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_0"
+        },
+        {
+          "id": "P07-T07",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_0"
+        },
+        {
+          "id": "P07-T08",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_0"
+        },
+        {
+          "id": "P07-T09",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_1"
+        },
+        {
+          "id": "P07-T10",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_1"
+        },
+        {
+          "id": "P07-T11",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_1"
+        },
+        {
+          "id": "P07-T12",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_1"
+        },
+        {
+          "id": "P07-T13",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_1"
+        },
+        {
+          "id": "P07-T14",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_1"
+        },
+        {
+          "id": "P07-T15",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_1"
+        },
+        {
+          "id": "P07-T16",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_1"
+        },
+        {
+          "id": "P07-T17",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_1"
+        },
+        {
+          "id": "P07-T18",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        },
+        {
+          "id": "P07-T19",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        },
+        {
+          "id": "P07-T20",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        },
+        {
+          "id": "P07-T21",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        },
+        {
+          "id": "P07-T22",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        },
+        {
+          "id": "P07-T23",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        },
+        {
+          "id": "P07-T24",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        },
+        {
+          "id": "P07-T25",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        },
+        {
+          "id": "P07-T26",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        },
+        {
+          "id": "P07-T27",
+          "status": "pending",
+          "witness": null,
+          "scenario": "reships_2"
+        }
+      ],
+      "simulations": {
+        "reships_0": {
+          "complete_paths": [
+            [
+              "UNMAPPED:Low Inventory",
+              "pr",
+              "po",
+              "ship",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Low Inventory"
+          ],
+          "enabled_action_sets": [
+            [
+              "pr"
+            ],
+            [
+              "po"
+            ],
+            [
+              "ship"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 10
+        },
+        "reships_1": {
+          "complete_paths": [
+            [
+              "UNMAPPED:Low Inventory",
+              "pr",
+              "po",
+              "ship",
+              "notify",
+              "ship",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Low Inventory"
+          ],
+          "enabled_action_sets": [
+            [
+              "pr"
+            ],
+            [
+              "po"
+            ],
+            [
+              "ship"
+            ],
+            [
+              "notify"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 14
+        },
+        "reships_2": {
+          "complete_paths": [
+            [
+              "UNMAPPED:Low Inventory",
+              "pr",
+              "po",
+              "ship",
+              "notify",
+              "ship",
+              "notify",
+              "ship",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Low Inventory"
+          ],
+          "enabled_action_sets": [
+            [
+              "pr"
+            ],
+            [
+              "po"
+            ],
+            [
+              "ship"
+            ],
+            [
+              "notify"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 18
+        }
+      },
+      "needs_human_review": true,
+      "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+    }
+  }
+}

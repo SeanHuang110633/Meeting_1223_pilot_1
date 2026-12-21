@@ -1,0 +1,27 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires that if a shipment is not okay, the problem must be communicated before proceeding to Ship Material (re-shipping). The current graph merges the 'Communicate shipment problems' path back into the main flow before 'Ship Material' is re-executed, failing to support the 'reships' scenarios where 'Ship Material' must occur multiple times.",
+        "node_ids": [
+          "n06",
+          "n07",
+          "n08",
+          "n09"
+        ]
+      },
+      {
+        "claim": "The graph does not support the requirement to repeat 'Ship Material' until the shipment is accepted. The current structure allows only one execution of 'Ship Material' because the merge node (n09) leads directly to 'Send Payment' (n10) without looping back to 'Ship Material' (n06).",
+        "node_ids": [
+          "n06",
+          "n07",
+          "n08",
+          "n09",
+          "n10"
+        ]
+      }
+    ]
+  }
+}

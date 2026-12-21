@@ -1,0 +1,96 @@
+{
+  "nodes": [
+    {
+      "id": "n01",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "n02",
+      "type": "action",
+      "label": "Purchase Order-to-Delivery"
+    },
+    {
+      "id": "n03",
+      "type": "action",
+      "label": "Check invoice formally"
+    },
+    {
+      "id": "n04",
+      "type": "action",
+      "label": "Check invoice accuracy"
+    },
+    {
+      "id": "n05",
+      "type": "decision",
+      "label": "Invoice amount?"
+    },
+    {
+      "id": "n06",
+      "type": "action",
+      "label": "Approve invoice"
+    },
+    {
+      "id": "n07",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "n08",
+      "type": "action",
+      "label": "Trigger payment"
+    },
+    {
+      "id": "n09",
+      "type": "end",
+      "label": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "n01",
+      "target": "n02",
+      "guard": ""
+    },
+    {
+      "source": "n02",
+      "target": "n03",
+      "guard": ""
+    },
+    {
+      "source": "n03",
+      "target": "n04",
+      "guard": ""
+    },
+    {
+      "source": "n04",
+      "target": "n05",
+      "guard": ""
+    },
+    {
+      "source": "n05",
+      "target": "n06",
+      "guard": "amount > 5000"
+    },
+    {
+      "source": "n05",
+      "target": "n07",
+      "guard": "amount <= 5000"
+    },
+    {
+      "source": "n06",
+      "target": "n07",
+      "guard": ""
+    },
+    {
+      "source": "n07",
+      "target": "n08",
+      "guard": ""
+    },
+    {
+      "source": "n08",
+      "target": "n09",
+      "guard": ""
+    }
+  ]
+}

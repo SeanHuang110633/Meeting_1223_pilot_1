@@ -1,0 +1,126 @@
+{
+  "nodes": [
+    {
+      "id": "n01",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "n02",
+      "type": "action",
+      "label": "Write a letter"
+    },
+    {
+      "id": "n03",
+      "type": "action",
+      "label": "Obtain the letter"
+    },
+    {
+      "id": "n04",
+      "type": "decision",
+      "label": "Is the applicant a member?"
+    },
+    {
+      "id": "n05",
+      "type": "action",
+      "label": "Obtain a second letter"
+    },
+    {
+      "id": "n06",
+      "type": "end",
+      "label": "Process Ends"
+    },
+    {
+      "id": "n07",
+      "type": "decision",
+      "label": "Is the applicant a member again?"
+    },
+    {
+      "id": "n08",
+      "type": "action",
+      "label": "Obtain a second letter"
+    },
+    {
+      "id": "n09",
+      "type": "merge",
+      "label": "Merge"
+    },
+    {
+      "id": "n10",
+      "type": "action",
+      "label": "Pay the fee"
+    },
+    {
+      "id": "n11",
+      "type": "action",
+      "label": "Receive a card"
+    },
+    {
+      "id": "n12",
+      "type": "end",
+      "label": "Process Ends"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n01",
+      "target": "n02",
+      "guard": ""
+    },
+    {
+      "source": "n02",
+      "target": "n03",
+      "guard": ""
+    },
+    {
+      "source": "n03",
+      "target": "n04",
+      "guard": ""
+    },
+    {
+      "source": "n04",
+      "target": "n05",
+      "guard": "member == True"
+    },
+    {
+      "source": "n04",
+      "target": "n07",
+      "guard": "member == False"
+    },
+    {
+      "source": "n05",
+      "target": "n07",
+      "guard": ""
+    },
+    {
+      "source": "n07",
+      "target": "n08",
+      "guard": "member == True"
+    },
+    {
+      "source": "n07",
+      "target": "n06",
+      "guard": "member == False"
+    },
+    {
+      "source": "n08",
+      "target": "n09",
+      "guard": ""
+    },
+    {
+      "source": "n09",
+      "target": "n10",
+      "guard": ""
+    },
+    {
+      "source": "n10",
+      "target": "n11",
+      "guard": ""
+    },
+    {
+      "source": "n11",
+      "target": "n12",
+      "guard": ""
+    }
+  ]
+}

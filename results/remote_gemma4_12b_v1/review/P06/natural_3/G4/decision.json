@@ -1,0 +1,16 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: action_upload (action)"
+    ],
+    "critique": [
+      {
+        "claim": "The workflow requires 'Add image description' and 'Upload image' to be distinct steps (desc before upload), but the graph combines them into a single action node.",
+        "node_ids": [
+          "action_upload"
+        ]
+      }
+    ]
+  }
+}

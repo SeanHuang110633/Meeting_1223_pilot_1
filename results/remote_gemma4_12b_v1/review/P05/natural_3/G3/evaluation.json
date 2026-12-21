@@ -1,0 +1,227 @@
+{
+  "action_matches": {
+    "n06": {
+      "match": null,
+      "reason": "missing",
+      "label": "Assess applicant eligibility",
+      "model": "gemma4:12b"
+    }
+  },
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P05-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T06",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T07",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T08",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T09",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T10",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T11",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T12",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T13",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T14",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T15",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T16",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T17",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T18",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T19",
+      "status": "pending",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T20",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T21",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    }
+  ],
+  "simulations": {
+    "eligible_false": {
+      "complete_paths": [
+        [
+          "risk",
+          "credit",
+          "UNMAPPED:Assess applicant eligibility",
+          "reject"
+        ],
+        [
+          "credit",
+          "risk",
+          "UNMAPPED:Assess applicant eligibility",
+          "reject"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Assess applicant eligibility"
+      ],
+      "enabled_action_sets": [
+        [
+          "credit",
+          "risk"
+        ],
+        [
+          "credit"
+        ],
+        [
+          "risk"
+        ],
+        [
+          "reject"
+        ]
+      ],
+      "states": 15
+    },
+    "eligible_true": {
+      "complete_paths": [
+        [
+          "risk",
+          "credit",
+          "UNMAPPED:Assess applicant eligibility",
+          "pack",
+          "send"
+        ],
+        [
+          "credit",
+          "risk",
+          "UNMAPPED:Assess applicant eligibility",
+          "pack",
+          "send"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Assess applicant eligibility"
+      ],
+      "enabled_action_sets": [
+        [
+          "credit",
+          "risk"
+        ],
+        [
+          "credit"
+        ],
+        [
+          "risk"
+        ],
+        [
+          "pack"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "states": 17
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

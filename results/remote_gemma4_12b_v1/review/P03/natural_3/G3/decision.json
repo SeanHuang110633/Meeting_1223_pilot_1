@@ -1,0 +1,211 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: enter_expenses (action)"
+    ],
+    "violations": [
+      {
+        "id": "P03-T03",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T07",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T10",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T11",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T12",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T15",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T19",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T22",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T23",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T24",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T27",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T31",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T34",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T35",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T36",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      }
+    ],
+    "tested_after_inserting_merges": [
+      {
+        "before": "enter_expenses",
+        "merge": "merge_enter_expenses"
+      }
+    ]
+  }
+}

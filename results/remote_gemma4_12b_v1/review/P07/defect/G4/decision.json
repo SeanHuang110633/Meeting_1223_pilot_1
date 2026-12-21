@@ -1,0 +1,25 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires that if a shipment is not accepted, the process must loop back to 'Ship material' after communicating the problems. The current graph proceeds directly to 'Send payment' after 'Communicate shipment problems' via a merge node.",
+        "node_ids": [
+          "n05",
+          "n06",
+          "n07",
+          "n08",
+          "n09"
+        ]
+      },
+      {
+        "claim": "The workflow specifies that 'Ship material' should be repeated until the shipment is accepted. The current graph does not implement a loop back to 'Ship material' from the 'Communicate shipment problems' action.",
+        "node_ids": [
+          "n05",
+          "n07"
+        ]
+      }
+    ]
+  }
+}

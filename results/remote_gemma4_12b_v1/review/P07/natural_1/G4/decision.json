@@ -1,0 +1,25 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires that if a shipment is not okay, the process must loop back to 'Ship Material' after communicating the problems. The current graph proceeds to 'Send Payment' after communicating problems.",
+        "node_ids": [
+          "n06",
+          "n07",
+          "n08",
+          "n09",
+          "n10"
+        ]
+      },
+      {
+        "claim": "The workflow requires that 'Communicate shipment problems' must occur before 'Ship Material' in the case of shipment problems (looping logic). The current graph does not support a path where 'Communicate shipment problems' precedes 'Ship Material'.",
+        "node_ids": [
+          "n06",
+          "n08"
+        ]
+      }
+    ]
+  }
+}

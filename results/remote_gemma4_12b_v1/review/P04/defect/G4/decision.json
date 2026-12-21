@@ -1,0 +1,16 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "Expected executions of interview: 0 when invite is false. The current graph routes both 'invite' and 'not invite' paths from the decision node n03 to a merge node n04, which then leads to the interview action n05.",
+        "node_ids": [
+          "n03",
+          "n04",
+          "n05"
+        ]
+      }
+    ]
+  }
+}

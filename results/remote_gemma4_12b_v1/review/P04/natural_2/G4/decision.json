@@ -1,0 +1,15 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow states that if the decision is to invite the candidate, the process proceeds with scheduling an interview. The current graph shows 'Schedule interview' (n05) followed by 'Conduct interview' (n06), but the requirements specify that once the interview is conducted, the process ends. The current graph merges these paths at n07, which is acceptable, but the 'Schedule interview' action is technically part of the 'Arrange and conduct interview' alias.",
+        "node_ids": [
+          "n05",
+          "n06"
+        ]
+      }
+    ]
+  }
+}

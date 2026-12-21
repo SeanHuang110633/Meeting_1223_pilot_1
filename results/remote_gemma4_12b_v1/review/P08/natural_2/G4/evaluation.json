@@ -1,0 +1,186 @@
+{
+  "action_matches": {
+    "write_letter": {
+      "match": null,
+      "reason": "missing",
+      "label": "Write a letter",
+      "model": "gemma4:12b"
+    },
+    "obtain_letter_1": {
+      "match": null,
+      "reason": "missing",
+      "label": "Obtain the letter",
+      "model": "gemma4:12b"
+    },
+    "obtain_letter_2_a": {
+      "match": null,
+      "reason": "missing",
+      "label": "Obtain a second letter",
+      "model": "gemma4:12b"
+    },
+    "obtain_letter_2_b": {
+      "match": null,
+      "reason": "missing",
+      "label": "Obtain a second letter",
+      "model": "gemma4:12b"
+    },
+    "pay_fee": {
+      "match": null,
+      "reason": "missing",
+      "label": "Pay the fee",
+      "model": "gemma4:12b"
+    },
+    "receive_card": {
+      "match": null,
+      "reason": "missing",
+      "label": "Receive a card",
+      "model": "gemma4:12b"
+    }
+  },
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P08-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T06",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T07",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T08",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T09",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T10",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T11",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T12",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T13",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T14",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T15",
+      "status": "pending",
+      "witness": null,
+      "scenario": "member_true"
+    }
+  ],
+  "simulations": {
+    "member_false": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Write a letter",
+          "UNMAPPED:Obtain the letter"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Write a letter",
+        "Obtain the letter",
+        "Obtain a second letter",
+        "Obtain a second letter",
+        "Pay the fee",
+        "Receive a card"
+      ],
+      "enabled_action_sets": [],
+      "states": 5
+    },
+    "member_true": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Write a letter",
+          "UNMAPPED:Obtain the letter",
+          "UNMAPPED:Obtain a second letter",
+          "UNMAPPED:Obtain a second letter",
+          "UNMAPPED:Pay the fee",
+          "UNMAPPED:Receive a card"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Write a letter",
+        "Obtain the letter",
+        "Obtain a second letter",
+        "Obtain a second letter",
+        "Pay the fee",
+        "Receive a card"
+      ],
+      "enabled_action_sets": [],
+      "states": 11
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

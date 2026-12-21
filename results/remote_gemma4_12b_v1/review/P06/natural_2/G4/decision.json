@@ -1,0 +1,18 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: upload_image (action)"
+    ],
+    "critique": [
+      {
+        "claim": "The workflow requires that if the option to try again is selected, the process will continue (implying a re-upload). The current graph correctly loops back to 'upload_image' via 'merge_retry', but the 'retry_loop' action is semantically redundant or potentially confusing as it doesn't perform a distinct action from the 'upload_image' node it feeds back into.",
+        "node_ids": [
+          "retry_loop",
+          "merge_retry",
+          "upload_image"
+        ]
+      }
+    ]
+  }
+}

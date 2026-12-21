@@ -1,0 +1,26 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires that if a request is not approved, the process goes back to 'Enter expenses'. The current graph routes 'not approved' to a merge node (n09) which then leads to 'Payout expenses' (n07), bypassing the 'Enter expenses' step.",
+        "node_ids": [
+          "n06",
+          "n09",
+          "n07",
+          "n03"
+        ]
+      },
+      {
+        "claim": "The workflow requires that if a request is approved, the expenses can be paid out. The current graph routes 'approved' to a merge node (n09) which then leads to 'Payout expenses' (n07), but it fails to provide a path for the 'not approved' state to loop back to 'Enter expenses' as specified.",
+        "node_ids": [
+          "n06",
+          "n09",
+          "n07",
+          "n03"
+        ]
+      }
+    ]
+  }
+}

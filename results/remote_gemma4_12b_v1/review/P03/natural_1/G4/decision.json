@@ -1,0 +1,12 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: enter_expenses (action)",
+      "degree: merge_1 (merge)",
+      "unreachable: merge_1",
+      "no_path_to_final: merge_1"
+    ],
+    "critique": []
+  }
+}

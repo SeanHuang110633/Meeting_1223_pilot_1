@@ -1,0 +1,9 @@
+{
+  "model": "gemma4:12b",
+  "approved": "edcd8edd2dba9ce845776af554d79d6f7e1ef3db630be88f623a962d57056071",
+  "runner": "8e3d023c8c63054d06505885881a354f2535f093b178ce5ba6c527d76e63f9e3",
+  "expected": 192,
+  "exploratory": [
+    "P08"
+  ]
+}

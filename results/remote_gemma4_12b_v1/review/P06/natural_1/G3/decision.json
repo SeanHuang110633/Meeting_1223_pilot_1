@@ -1,0 +1,9 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: decision_upload_status (decision)"
+    ],
+    "violations": []
+  }
+}

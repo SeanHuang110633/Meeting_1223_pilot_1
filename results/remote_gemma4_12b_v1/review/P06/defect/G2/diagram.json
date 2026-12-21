@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "id": "n01",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "n02",
+      "type": "action",
+      "label": "Add image description"
+    },
+    {
+      "id": "n03",
+      "type": "merge",
+      "label": ""
+    },
+    {
+      "id": "n04",
+      "type": "action",
+      "label": "Upload image"
+    },
+    {
+      "id": "n05",
+      "type": "decision",
+      "label": "success?"
+    },
+    {
+      "id": "n06",
+      "type": "decision",
+      "label": "retry?"
+    },
+    {
+      "id": "n07",
+      "type": "end",
+      "label": "Success"
+    },
+    {
+      "id": "n08",
+      "type": "end",
+      "label": "Error"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n01",
+      "target": "n03",
+      "guard": ""
+    },
+    {
+      "source": "n03",
+      "target": "n02",
+      "guard": ""
+    },
+    {
+      "source": "n02",
+      "target": "n04",
+      "guard": ""
+    },
+    {
+      "source": "n04",
+      "target": "n05",
+      "guard": ""
+    },
+    {
+      "source": "n05",
+      "target": "n07",
+      "guard": "success"
+    },
+    {
+      "source": "n05",
+      "target": "n06",
+      "guard": "not success"
+    },
+    {
+      "source": "n06",
+      "target": "n03",
+      "guard": "retry"
+    },
+    {
+      "source": "n06",
+      "target": "n08",
+      "guard": "not retry"
+    }
+  ]
+}

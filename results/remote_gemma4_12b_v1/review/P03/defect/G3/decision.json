@@ -1,0 +1,74 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P03-T20",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T21",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T22",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T32",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T33",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T34",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "review",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      }
+    ]
+  }
+}

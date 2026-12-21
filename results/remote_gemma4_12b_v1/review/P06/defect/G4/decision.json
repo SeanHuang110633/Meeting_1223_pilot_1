@@ -1,0 +1,16 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires 'Add image description' to be executed only once at the start of the process. The current graph allows 'Add image description' to be re-executed every time a retry occurs because the 'retry' path loops back to the merge node before 'Add image description'.",
+        "node_ids": [
+          "n02",
+          "n03",
+          "n06"
+        ]
+      }
+    ]
+  }
+}

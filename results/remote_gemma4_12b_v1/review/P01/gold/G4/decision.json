@@ -1,0 +1,15 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow must begin with the 'Purchase Order-to-Delivery' phase, but the graph starts directly with 'Check invoice formally'.",
+        "node_ids": [
+          "n01",
+          "n02"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires a formal review and accuracy check. The graph has a single 'Review Purchase Invoice' action (n03), which does not explicitly distinguish between the 'formal' and 'accuracy' requirements specified in the rules.",
+        "node_ids": [
+          "n03"
+        ]
+      }
+    ]
+  }
+}

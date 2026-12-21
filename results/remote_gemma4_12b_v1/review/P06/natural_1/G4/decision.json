@@ -1,0 +1,16 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: decision_upload_status (decision)"
+    ],
+    "critique": [
+      {
+        "claim": "The workflow requires 'Add image description' and 'Upload image' to be distinct steps where 'Add image description' occurs before 'Upload image'. The current graph combines them into a single action 'Add image description and upload image'.",
+        "node_ids": [
+          "action_upload"
+        ]
+      }
+    ]
+  }
+}

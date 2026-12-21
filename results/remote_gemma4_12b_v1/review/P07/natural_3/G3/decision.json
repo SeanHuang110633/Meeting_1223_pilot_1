@@ -1,0 +1,23 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P07-T12",
+        "status": "violated",
+        "witness": [
+          "UNMAPPED:Low Inventory",
+          "UNMAPPED:Create P.R.",
+          "UNMAPPED:Create P.R.",
+          "UNMAPPED:Submit P.O.",
+          "ship",
+          "notify",
+          "notify",
+          "pay"
+        ],
+        "scenario": "reships_1"
+      }
+    ]
+  }
+}

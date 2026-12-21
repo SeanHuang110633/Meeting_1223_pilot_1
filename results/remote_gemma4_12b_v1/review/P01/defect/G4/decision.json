@@ -1,0 +1,16 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow specifies that if the invoice amount is greater than $5000, the invoice should be approved. The graph incorrectly routes to 'Approve invoice' (n05) when amount <= 5000 and skips it when amount > 5000.",
+        "node_ids": [
+          "n04",
+          "n05",
+          "n06"
+        ]
+      }
+    ]
+  }
+}

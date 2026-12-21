@@ -1,0 +1,76 @@
+{
+  "nodes": [
+    {
+      "id": "start_node",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "action_upload",
+      "type": "action",
+      "label": "Add image description and upload image"
+    },
+    {
+      "id": "decision_upload_status",
+      "type": "decision",
+      "label": "Check upload message"
+    },
+    {
+      "id": "end_success",
+      "type": "end",
+      "label": "Process End (Success)"
+    },
+    {
+      "id": "decision_retry",
+      "type": "decision",
+      "label": "Retry option selected?"
+    },
+    {
+      "id": "end_error",
+      "type": "end",
+      "label": "Process End (Error)"
+    },
+    {
+      "id": "merge_retry",
+      "type": "merge",
+      "label": "Merge"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start_node",
+      "target": "action_upload",
+      "guard": ""
+    },
+    {
+      "source": "action_upload",
+      "target": "decision_upload_status",
+      "guard": ""
+    },
+    {
+      "source": "decision_upload_status",
+      "target": "end_success",
+      "guard": "success == True"
+    },
+    {
+      "source": "decision_upload_status",
+      "target": "decision_retry",
+      "guard": "success == False"
+    },
+    {
+      "source": "decision_retry",
+      "target": "merge_retry",
+      "guard": "retry == True"
+    },
+    {
+      "source": "decision_retry",
+      "target": "end_error",
+      "guard": "retry == False"
+    },
+    {
+      "source": "merge_retry",
+      "target": "action_upload",
+      "guard": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow states that if the applicant is not eligible, the application is rejected and the process ends. However, the graph merges the 'Reject application' path back into the 'Prepare acceptance pack' flow, meaning a rejected application would still proceed to have an acceptance pack prepared and sent.",
+        "node_ids": [
+          "n07",
+          "n08",
+          "n09",
+          "n10",
+          "n11"
+        ]
+      }
+    ]
+  }
+}

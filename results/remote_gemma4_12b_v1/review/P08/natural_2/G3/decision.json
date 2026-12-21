@@ -1,0 +1,9 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: obtain_letter_2_a (action)"
+    ],
+    "violations": []
+  }
+}
