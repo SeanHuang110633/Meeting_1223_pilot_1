@@ -1,0 +1,17 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The graph does not support multiple retries. The 'retry?' decision node loops back to the 'Add image description' node, which is incorrect. It should loop back to the 'Upload image' node.",
+        "node_ids": [
+          "n06",
+          "n02",
+          "n03",
+          "n04"
+        ]
+      }
+    ]
+  }
+}

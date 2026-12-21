@@ -1,0 +1,11 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: upload_image (action)",
+      "degree: check_upload_status (action)",
+      "guard_on_unsupported_node: check_upload_status"
+    ],
+    "critique": []
+  }
+}

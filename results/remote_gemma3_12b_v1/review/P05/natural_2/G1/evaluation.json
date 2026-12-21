@@ -1,0 +1,9 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: receive_application (action)",
+    "degree: fork (fork)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

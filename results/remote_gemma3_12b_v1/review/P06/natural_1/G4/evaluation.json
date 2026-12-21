@@ -1,0 +1,353 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: upload_image (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true,
+  "format_recheck": {
+    "repairs": [
+      {
+        "before": "upload_image",
+        "merge": "merge_upload_image"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "label": "Start"
+        },
+        {
+          "id": "add_description",
+          "type": "action",
+          "label": "Add image description"
+        },
+        {
+          "id": "upload_image",
+          "type": "action",
+          "label": "Upload image"
+        },
+        {
+          "id": "check_upload",
+          "type": "action",
+          "label": "Check upload status"
+        },
+        {
+          "id": "decision_retry",
+          "type": "decision",
+          "label": "Retry upload?"
+        },
+        {
+          "id": "retry_upload",
+          "type": "action",
+          "label": "Retry upload"
+        },
+        {
+          "id": "error_occurred",
+          "type": "action",
+          "label": "Error occurred"
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "label": "End"
+        },
+        {
+          "id": "merge_upload_image",
+          "type": "merge",
+          "label": ""
+        }
+      ],
+      "edges": [
+        {
+          "source": "start",
+          "target": "add_description",
+          "guard": ""
+        },
+        {
+          "source": "add_description",
+          "target": "merge_upload_image",
+          "guard": ""
+        },
+        {
+          "source": "upload_image",
+          "target": "check_upload",
+          "guard": ""
+        },
+        {
+          "source": "check_upload",
+          "target": "decision_retry",
+          "guard": ""
+        },
+        {
+          "source": "decision_retry",
+          "target": "end",
+          "guard": "not retry"
+        },
+        {
+          "source": "decision_retry",
+          "target": "retry_upload",
+          "guard": "retry"
+        },
+        {
+          "source": "retry_upload",
+          "target": "merge_upload_image",
+          "guard": ""
+        },
+        {
+          "source": "decision_retry",
+          "target": "error_occurred",
+          "guard": "not retry"
+        },
+        {
+          "source": "error_occurred",
+          "target": "end",
+          "guard": ""
+        },
+        {
+          "source": "merge_upload_image",
+          "target": "upload_image",
+          "guard": ""
+        }
+      ]
+    },
+    "evaluation": {
+      "decision_violations": [],
+      "action_matches": {
+        "check_upload": {
+          "match": null,
+          "reason": "none",
+          "label": "Check upload status",
+          "model": "gemma3:12b"
+        },
+        "retry_upload": {
+          "match": null,
+          "reason": "none",
+          "label": "Retry upload",
+          "model": "gemma3:12b"
+        },
+        "error_occurred": {
+          "match": null,
+          "reason": "none",
+          "label": "Error occurred",
+          "model": "gemma3:12b"
+        }
+      },
+      "format_status": "valid",
+      "format_errors": [],
+      "requirements": [
+        {
+          "id": "P06-T01",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T02",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T03",
+          "status": "pending",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T04",
+          "status": "pending",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T05",
+          "status": "pending",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T06",
+          "status": "pending",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T07",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T08",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T09",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T10",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T11",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T12",
+          "status": "pending",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T13",
+          "status": "pending",
+          "witness": null,
+          "scenario": "twice"
+        },
+        {
+          "id": "P06-T14",
+          "status": "pending",
+          "witness": null,
+          "scenario": "twice"
+        },
+        {
+          "id": "P06-T15",
+          "status": "pending",
+          "witness": null,
+          "scenario": "twice"
+        }
+      ],
+      "simulations": {
+        "first": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "unsupported_or_exhausted_guard: decision_retry"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Check upload status",
+            "Retry upload",
+            "Error occurred"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 6
+        },
+        "abort": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "nonexclusive_or_uncovered_guard: decision_retry"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Check upload status",
+            "Retry upload",
+            "Error occurred"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 6
+        },
+        "retry_ok": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "unsupported_or_exhausted_guard: decision_retry"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Check upload status",
+            "Retry upload",
+            "Error occurred"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 11
+        },
+        "retry_abort": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "nonexclusive_or_uncovered_guard: decision_retry"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Check upload status",
+            "Retry upload",
+            "Error occurred"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 11
+        },
+        "twice": {
+          "complete_paths": [],
+          "deadlocks": [],
+          "unknown": [
+            "unsupported_or_exhausted_guard: decision_retry"
+          ],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Check upload status",
+            "Retry upload",
+            "Error occurred"
+          ],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 16
+        }
+      },
+      "needs_human_review": true,
+      "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+    }
+  }
+}

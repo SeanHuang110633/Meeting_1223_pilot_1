@@ -1,0 +1,9 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: ship_material (action)"
+    ],
+    "critique": []
+  }
+}

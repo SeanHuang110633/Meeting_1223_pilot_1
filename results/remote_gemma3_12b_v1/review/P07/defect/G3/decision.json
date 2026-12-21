@@ -1,0 +1,44 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P07-T11",
+        "status": "violated",
+        "witness": [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "pay"
+        ],
+        "scenario": "reships_1"
+      },
+      {
+        "id": "P07-T20",
+        "status": "violated",
+        "witness": [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "pay"
+        ],
+        "scenario": "reships_2"
+      },
+      {
+        "id": "P07-T21",
+        "status": "violated",
+        "witness": [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "pay"
+        ],
+        "scenario": "reships_2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: trigger_payment (action)"
+    ],
+    "violations": [],
+    "tested_after_inserting_merges": [
+      {
+        "before": "trigger_payment",
+        "merge": "merge_trigger_payment"
+      }
+    ]
+  }
+}

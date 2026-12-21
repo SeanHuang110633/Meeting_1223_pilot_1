@@ -1,0 +1,328 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: n04 (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true,
+  "format_recheck": {
+    "repairs": [
+      {
+        "before": "n04",
+        "merge": "merge_n04"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "n01",
+          "type": "start",
+          "label": ""
+        },
+        {
+          "id": "n02",
+          "type": "action",
+          "label": "Add image description"
+        },
+        {
+          "id": "n03",
+          "type": "merge",
+          "label": ""
+        },
+        {
+          "id": "n04",
+          "type": "action",
+          "label": "Upload image"
+        },
+        {
+          "id": "n05",
+          "type": "decision",
+          "label": "success?"
+        },
+        {
+          "id": "n06",
+          "type": "decision",
+          "label": "retry?"
+        },
+        {
+          "id": "n07",
+          "type": "end",
+          "label": "Success"
+        },
+        {
+          "id": "n08",
+          "type": "end",
+          "label": "Error"
+        },
+        {
+          "id": "merge_n04",
+          "type": "merge",
+          "label": ""
+        }
+      ],
+      "edges": [
+        {
+          "source": "n01",
+          "target": "n02",
+          "guard": ""
+        },
+        {
+          "source": "n02",
+          "target": "n03",
+          "guard": ""
+        },
+        {
+          "source": "n03",
+          "target": "merge_n04",
+          "guard": ""
+        },
+        {
+          "source": "n04",
+          "target": "n05",
+          "guard": ""
+        },
+        {
+          "source": "n05",
+          "target": "n07",
+          "guard": "success"
+        },
+        {
+          "source": "n05",
+          "target": "n06",
+          "guard": "not success"
+        },
+        {
+          "source": "n06",
+          "target": "merge_n04",
+          "guard": "retry"
+        },
+        {
+          "source": "n06",
+          "target": "n08",
+          "guard": "not retry"
+        },
+        {
+          "source": "merge_n04",
+          "target": "n04",
+          "guard": ""
+        }
+      ]
+    },
+    "evaluation": {
+      "decision_violations": [],
+      "action_matches": {},
+      "format_status": "valid",
+      "format_errors": [],
+      "requirements": [
+        {
+          "id": "P06-T01",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T02",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T03",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "first"
+        },
+        {
+          "id": "P06-T04",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T05",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T06",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "abort"
+        },
+        {
+          "id": "P06-T07",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T08",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T09",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "retry_ok"
+        },
+        {
+          "id": "P06-T10",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T11",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T12",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "retry_abort"
+        },
+        {
+          "id": "P06-T13",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "twice"
+        },
+        {
+          "id": "P06-T14",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "twice"
+        },
+        {
+          "id": "P06-T15",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "twice"
+        }
+      ],
+      "simulations": {
+        "first": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 7
+        },
+        "abort": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 8
+        },
+        "retry_ok": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload",
+              "upload"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 11
+        },
+        "retry_abort": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload",
+              "upload"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 12
+        },
+        "twice": {
+          "complete_paths": [
+            [
+              "desc",
+              "upload",
+              "upload",
+              "upload"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [],
+          "enabled_action_sets": [
+            [
+              "desc"
+            ],
+            [
+              "upload"
+            ]
+          ],
+          "states": 15
+        }
+      },
+      "needs_human_review": true,
+      "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+    }
+  }
+}

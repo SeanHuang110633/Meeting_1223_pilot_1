@@ -1,0 +1,319 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: trigger_payment (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true,
+  "format_recheck": {
+    "repairs": [
+      {
+        "before": "trigger_payment",
+        "merge": "merge_trigger_payment"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "start",
+          "type": "start",
+          "label": "Start"
+        },
+        {
+          "id": "purchase_order_delivery",
+          "type": "action",
+          "label": "Purchase Order-to-Delivery"
+        },
+        {
+          "id": "review_invoice",
+          "type": "action",
+          "label": "Review Purchase Invoice"
+        },
+        {
+          "id": "decision_amount",
+          "type": "decision",
+          "label": "Invoice Amount > $5000?"
+        },
+        {
+          "id": "approve_invoice",
+          "type": "action",
+          "label": "Approve Purchase Invoice"
+        },
+        {
+          "id": "trigger_payment",
+          "type": "action",
+          "label": "Trigger Payment"
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "label": "End"
+        },
+        {
+          "id": "merge_trigger_payment",
+          "type": "merge",
+          "label": ""
+        }
+      ],
+      "edges": [
+        {
+          "source": "start",
+          "target": "purchase_order_delivery",
+          "guard": ""
+        },
+        {
+          "source": "purchase_order_delivery",
+          "target": "review_invoice",
+          "guard": ""
+        },
+        {
+          "source": "review_invoice",
+          "target": "decision_amount",
+          "guard": ""
+        },
+        {
+          "source": "decision_amount",
+          "target": "approve_invoice",
+          "guard": "amount > 5000"
+        },
+        {
+          "source": "decision_amount",
+          "target": "merge_trigger_payment",
+          "guard": "not (amount > 5000)"
+        },
+        {
+          "source": "approve_invoice",
+          "target": "merge_trigger_payment",
+          "guard": ""
+        },
+        {
+          "source": "trigger_payment",
+          "target": "end",
+          "guard": ""
+        },
+        {
+          "source": "merge_trigger_payment",
+          "target": "trigger_payment",
+          "guard": ""
+        }
+      ]
+    },
+    "evaluation": {
+      "action_matches": {
+        "purchase_order_delivery": {
+          "match": null,
+          "reason": "none",
+          "label": "Purchase Order-to-Delivery",
+          "model": "gemma3:12b"
+        },
+        "review_invoice": {
+          "match": "formal",
+          "reason": "A0",
+          "label": "Review Purchase Invoice",
+          "model": "gemma3:12b"
+        }
+      },
+      "format_status": "valid",
+      "format_errors": [],
+      "requirements": [
+        {
+          "id": "P01-T01",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T02",
+          "status": "pending",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T03",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T04",
+          "status": "pending",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T05",
+          "status": "pending",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T06",
+          "status": "pending",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T07",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T08",
+          "status": "pending",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T09",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T10",
+          "status": "pending",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T11",
+          "status": "pending",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T12",
+          "status": "pending",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T13",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T14",
+          "status": "pending",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T15",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T16",
+          "status": "pending",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T17",
+          "status": "pending",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T18",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T19",
+          "status": "pending",
+          "witness": null,
+          "scenario": "high"
+        }
+      ],
+      "simulations": {
+        "low": {
+          "complete_paths": [
+            [
+              "UNMAPPED:Purchase Order-to-Delivery",
+              "formal",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Purchase Order-to-Delivery"
+          ],
+          "enabled_action_sets": [
+            [
+              "formal"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 7
+        },
+        "boundary": {
+          "complete_paths": [
+            [
+              "UNMAPPED:Purchase Order-to-Delivery",
+              "formal",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Purchase Order-to-Delivery"
+          ],
+          "enabled_action_sets": [
+            [
+              "formal"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 7
+        },
+        "high": {
+          "complete_paths": [
+            [
+              "UNMAPPED:Purchase Order-to-Delivery",
+              "formal",
+              "approve",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [
+            "Purchase Order-to-Delivery"
+          ],
+          "enabled_action_sets": [
+            [
+              "formal"
+            ],
+            [
+              "approve"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 8
+        }
+      },
+      "needs_human_review": true,
+      "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+    }
+  }
+}

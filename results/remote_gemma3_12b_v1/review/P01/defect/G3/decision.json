@@ -1,0 +1,50 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P01-T06",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "approve",
+          "pay"
+        ],
+        "scenario": "low"
+      },
+      {
+        "id": "P01-T12",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "approve",
+          "pay"
+        ],
+        "scenario": "boundary"
+      },
+      {
+        "id": "P01-T18",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "pay"
+        ],
+        "scenario": "high"
+      },
+      {
+        "id": "P01-T19",
+        "status": "violated",
+        "witness": [
+          "formal",
+          "accuracy",
+          "pay"
+        ],
+        "scenario": "high"
+      }
+    ]
+  }
+}

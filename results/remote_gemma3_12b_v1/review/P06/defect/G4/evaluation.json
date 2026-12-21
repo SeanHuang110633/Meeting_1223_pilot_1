@@ -1,0 +1,9 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: n09 (action)",
+    "unreachable: n09",
+    "no_path_to_final: n09"
+  ],
+  "requirements": []
+}

@@ -1,0 +1,8 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: upload_image (action)",
+    "guard_on_unsupported_node: check_upload"
+  ],
+  "requirements": []
+}

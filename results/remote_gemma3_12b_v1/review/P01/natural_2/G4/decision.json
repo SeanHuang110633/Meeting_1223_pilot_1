@@ -1,0 +1,9 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: trigger_payment (action)"
+    ],
+    "critique": []
+  }
+}

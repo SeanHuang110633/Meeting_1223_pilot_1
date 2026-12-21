@@ -1,0 +1,185 @@
+{
+  "action_matches": {
+    "n03": {
+      "match": "get",
+      "reason": "A1",
+      "label": "Obtain letter",
+      "model": "gemma3:12b"
+    },
+    "n05": {
+      "match": "get",
+      "reason": "A1",
+      "label": "Obtain letter",
+      "model": "gemma3:12b"
+    }
+  },
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P08-T01",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T02",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T03",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T04",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T05",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T06",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_false"
+    },
+    {
+      "id": "P08-T07",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T08",
+      "status": "violated",
+      "witness": [
+        "write",
+        "get",
+        "get",
+        "fee",
+        "card"
+      ],
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T09",
+      "status": "violated",
+      "witness": [
+        "write",
+        "get",
+        "get",
+        "fee",
+        "card"
+      ],
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T10",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T11",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T12",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T13",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T14",
+      "status": "violated",
+      "witness": [
+        "write",
+        "get",
+        "get",
+        "fee",
+        "card"
+      ],
+      "scenario": "member_true"
+    },
+    {
+      "id": "P08-T15",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "member_true"
+    }
+  ],
+  "simulations": {
+    "member_false": {
+      "complete_paths": [
+        [
+          "write",
+          "get"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "write"
+        ],
+        [
+          "get"
+        ]
+      ],
+      "states": 5
+    },
+    "member_true": {
+      "complete_paths": [
+        [
+          "write",
+          "get",
+          "get",
+          "fee",
+          "card"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "write"
+        ],
+        [
+          "get"
+        ],
+        [
+          "fee"
+        ],
+        [
+          "card"
+        ]
+      ],
+      "states": 8
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

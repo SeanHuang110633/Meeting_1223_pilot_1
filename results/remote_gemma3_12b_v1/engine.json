@@ -1,0 +1,12 @@
+{
+  "model": "gemma3:12b",
+  "digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+  "version": "0.40.25",
+  "options": {
+    "num_ctx": 8192,
+    "num_predict": 3072,
+    "temperature": 0.3
+  },
+  "think": false,
+  "quant": "Q4_K_M"
+}

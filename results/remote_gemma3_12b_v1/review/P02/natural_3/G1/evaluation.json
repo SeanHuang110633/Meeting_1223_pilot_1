@@ -1,0 +1,7 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "edge: invalid source, target or guard"
+  ],
+  "requirements": []
+}

@@ -1,0 +1,9 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "edge: invalid source, target or guard"
+    ],
+    "critique": []
+  }
+}
