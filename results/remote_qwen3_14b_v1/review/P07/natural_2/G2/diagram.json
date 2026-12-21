@@ -1,0 +1,131 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "low_inventory",
+      "type": "action",
+      "label": "Low Inventory"
+    },
+    {
+      "id": "create_pr",
+      "type": "action",
+      "label": "Create P.R."
+    },
+    {
+      "id": "submit_po",
+      "type": "action",
+      "label": "Submit P.O."
+    },
+    {
+      "id": "ship_material",
+      "type": "action",
+      "label": "Ship Material"
+    },
+    {
+      "id": "check_shipment",
+      "type": "decision",
+      "label": "Check Shipment"
+    },
+    {
+      "id": "send_payment",
+      "type": "action",
+      "label": "Send Payment"
+    },
+    {
+      "id": "communicate_problem",
+      "type": "action",
+      "label": "Communicate Shipment Problem"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    },
+    {
+      "id": "fork",
+      "type": "fork",
+      "label": "Fork"
+    },
+    {
+      "id": "join",
+      "type": "join",
+      "label": "Join"
+    },
+    {
+      "id": "merge",
+      "type": "merge",
+      "label": "Merge"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "low_inventory",
+      "guard": ""
+    },
+    {
+      "source": "low_inventory",
+      "target": "create_pr",
+      "guard": ""
+    },
+    {
+      "source": "create_pr",
+      "target": "submit_po",
+      "guard": ""
+    },
+    {
+      "source": "submit_po",
+      "target": "ship_material",
+      "guard": ""
+    },
+    {
+      "source": "ship_material",
+      "target": "fork",
+      "guard": ""
+    },
+    {
+      "source": "fork",
+      "target": "check_shipment",
+      "guard": ""
+    },
+    {
+      "source": "fork",
+      "target": "communicate_problem",
+      "guard": "not accepted"
+    },
+    {
+      "source": "check_shipment",
+      "target": "merge",
+      "guard": "accepted"
+    },
+    {
+      "source": "check_shipment",
+      "target": "communicate_problem",
+      "guard": "not accepted"
+    },
+    {
+      "source": "communicate_problem",
+      "target": "join",
+      "guard": ""
+    },
+    {
+      "source": "merge",
+      "target": "send_payment",
+      "guard": ""
+    },
+    {
+      "source": "send_payment",
+      "target": "end",
+      "guard": ""
+    },
+    {
+      "source": "join",
+      "target": "ship_material",
+      "guard": ""
+    }
+  ]
+}

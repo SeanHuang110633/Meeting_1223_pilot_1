@@ -1,0 +1,10 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: upload_image (action)",
+    "degree: check_upload_success (decision)",
+    "degree: join_retry (join)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

@@ -1,0 +1,9 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: join1 (join)",
+    "degree: fork1 (fork)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

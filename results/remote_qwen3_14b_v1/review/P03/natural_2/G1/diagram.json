@@ -1,0 +1,106 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "enter_expenses",
+      "type": "action",
+      "label": "Enter Expenses"
+    },
+    {
+      "id": "generate_spreadsheet",
+      "type": "action",
+      "label": "Generate Spreadsheet"
+    },
+    {
+      "id": "approve_request",
+      "type": "decision",
+      "label": "Is Request Approved?"
+    },
+    {
+      "id": "pay_expenses",
+      "type": "action",
+      "label": "Pay Expenses"
+    },
+    {
+      "id": "check_approval_again",
+      "type": "decision",
+      "label": "Is Request Approved?"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    },
+    {
+      "id": "merge_after_rework",
+      "type": "merge",
+      "label": "Merge After Rework"
+    },
+    {
+      "id": "fork_after_approval",
+      "type": "fork",
+      "label": "Fork After Approval"
+    },
+    {
+      "id": "join_after_payment",
+      "type": "join",
+      "label": "Join After Payment"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "enter_expenses",
+      "guard": ""
+    },
+    {
+      "source": "enter_expenses",
+      "target": "generate_spreadsheet",
+      "guard": ""
+    },
+    {
+      "source": "generate_spreadsheet",
+      "target": "approve_request",
+      "guard": ""
+    },
+    {
+      "source": "approve_request",
+      "target": "pay_expenses",
+      "guard": "approved"
+    },
+    {
+      "source": "approve_request",
+      "target": "merge_after_rework",
+      "guard": "not approved"
+    },
+    {
+      "source": "merge_after_rework",
+      "target": "enter_expenses",
+      "guard": ""
+    },
+    {
+      "source": "pay_expenses",
+      "target": "check_approval_again",
+      "guard": ""
+    },
+    {
+      "source": "check_approval_again",
+      "target": "join_after_payment",
+      "guard": "approved"
+    },
+    {
+      "source": "check_approval_again",
+      "target": "merge_after_rework",
+      "guard": "not approved"
+    },
+    {
+      "source": "join_after_payment",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

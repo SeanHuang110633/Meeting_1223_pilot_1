@@ -1,0 +1,32 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: join1 (join)",
+      "degree: fork1 (fork)"
+    ],
+    "critique": [
+      {
+        "claim": "The workflow requires 'Check invoice accuracy' to occur before 'Trigger payment', but the graph does not enforce this precedence explicitly.",
+        "node_ids": [
+          "action2",
+          "end"
+        ]
+      },
+      {
+        "claim": "The workflow requires 'Check invoice formally' to occur before 'Check invoice accuracy', but the graph does not enforce this precedence explicitly.",
+        "node_ids": [
+          "action1",
+          "action2"
+        ]
+      },
+      {
+        "claim": "The workflow requires 'Approve purchase invoice' to occur before 'Trigger payment' whenever approval occurs, but the graph does not enforce this precedence explicitly.",
+        "node_ids": [
+          "action3",
+          "end"
+        ]
+      }
+    ]
+  }
+}

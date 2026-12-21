@@ -1,0 +1,43 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P06-T07",
+        "status": "violated",
+        "witness": [
+          "desc",
+          "upload",
+          "desc",
+          "upload"
+        ],
+        "scenario": "retry_ok"
+      },
+      {
+        "id": "P06-T10",
+        "status": "violated",
+        "witness": [
+          "desc",
+          "upload",
+          "desc",
+          "upload"
+        ],
+        "scenario": "retry_abort"
+      },
+      {
+        "id": "P06-T13",
+        "status": "violated",
+        "witness": [
+          "desc",
+          "upload",
+          "desc",
+          "upload",
+          "desc",
+          "upload"
+        ],
+        "scenario": "twice"
+      }
+    ]
+  }
+}

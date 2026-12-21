@@ -1,0 +1,10 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: ship_material (action)",
+    "degree: communicate_problem (action)",
+    "guard_on_unsupported_node: fork",
+    "degree: join (join)"
+  ],
+  "requirements": []
+}

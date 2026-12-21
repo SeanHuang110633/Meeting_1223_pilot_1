@@ -1,0 +1,319 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: n07 (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true,
+  "format_recheck": {
+    "repairs": [
+      {
+        "before": "n07",
+        "merge": "merge_n07"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "n01",
+          "type": "start",
+          "label": ""
+        },
+        {
+          "id": "n02",
+          "type": "action",
+          "label": "Check invoice formally"
+        },
+        {
+          "id": "n03",
+          "type": "action",
+          "label": "Check invoice accuracy"
+        },
+        {
+          "id": "n04",
+          "type": "decision",
+          "label": "Invoice amount?"
+        },
+        {
+          "id": "n05",
+          "type": "action",
+          "label": "Approve invoice"
+        },
+        {
+          "id": "n06",
+          "type": "merge",
+          "label": ""
+        },
+        {
+          "id": "n07",
+          "type": "action",
+          "label": "Trigger payment"
+        },
+        {
+          "id": "n08",
+          "type": "end",
+          "label": ""
+        },
+        {
+          "id": "merge_n07",
+          "type": "merge",
+          "label": ""
+        }
+      ],
+      "edges": [
+        {
+          "source": "n01",
+          "target": "n02",
+          "guard": ""
+        },
+        {
+          "source": "n02",
+          "target": "n03",
+          "guard": ""
+        },
+        {
+          "source": "n03",
+          "target": "n04",
+          "guard": ""
+        },
+        {
+          "source": "n04",
+          "target": "n05",
+          "guard": "amount > 5000"
+        },
+        {
+          "source": "n04",
+          "target": "n06",
+          "guard": "amount <= 5000"
+        },
+        {
+          "source": "n05",
+          "target": "merge_n07",
+          "guard": ""
+        },
+        {
+          "source": "n06",
+          "target": "merge_n07",
+          "guard": ""
+        },
+        {
+          "source": "n07",
+          "target": "n08",
+          "guard": ""
+        },
+        {
+          "source": "merge_n07",
+          "target": "n07",
+          "guard": ""
+        }
+      ]
+    },
+    "evaluation": {
+      "action_matches": {},
+      "format_status": "valid",
+      "format_errors": [],
+      "requirements": [
+        {
+          "id": "P01-T01",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T02",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T03",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T04",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T05",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T06",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "low"
+        },
+        {
+          "id": "P01-T07",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T08",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T09",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T10",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T11",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T12",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "boundary"
+        },
+        {
+          "id": "P01-T13",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T14",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T15",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T16",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T17",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T18",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        },
+        {
+          "id": "P01-T19",
+          "status": "supported_on_tested_paths",
+          "witness": null,
+          "scenario": "high"
+        }
+      ],
+      "simulations": {
+        "low": {
+          "complete_paths": [
+            [
+              "formal",
+              "accuracy",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [],
+          "enabled_action_sets": [
+            [
+              "formal"
+            ],
+            [
+              "accuracy"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 8
+        },
+        "boundary": {
+          "complete_paths": [
+            [
+              "formal",
+              "accuracy",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [],
+          "enabled_action_sets": [
+            [
+              "formal"
+            ],
+            [
+              "accuracy"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 8
+        },
+        "high": {
+          "complete_paths": [
+            [
+              "formal",
+              "accuracy",
+              "approve",
+              "pay"
+            ]
+          ],
+          "deadlocks": [],
+          "unknown": [],
+          "interpretations": {},
+          "repeated_decisions": [],
+          "unmapped_actions": [],
+          "enabled_action_sets": [
+            [
+              "formal"
+            ],
+            [
+              "accuracy"
+            ],
+            [
+              "approve"
+            ],
+            [
+              "pay"
+            ]
+          ],
+          "states": 8
+        }
+      },
+      "needs_human_review": true,
+      "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: check_shipment (decision)",
+    "degree: send_payment (action)",
+    "degree: join (join)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

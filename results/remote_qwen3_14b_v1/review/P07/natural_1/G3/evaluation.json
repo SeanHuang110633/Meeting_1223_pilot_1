@@ -1,0 +1,10 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: fork_check (fork)",
+    "degree: join_check (join)",
+    "unreachable: fork_check",
+    "no_path_to_final: fork_check"
+  ],
+  "requirements": []
+}

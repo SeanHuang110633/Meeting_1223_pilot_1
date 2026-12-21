@@ -1,0 +1,29 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "Expected 'Review CV' (cv) to execute once when invite is true, but the graph allows for multiple executions of 'Review CV' if the process is restarted.",
+        "node_ids": [
+          "n02"
+        ]
+      },
+      {
+        "claim": "Expected 'Arrange and conduct interview' (interview) to execute once when invite is true, but the graph allows for multiple executions of 'Schedule Interview' and 'Conduct Interview' if the process is restarted.",
+        "node_ids": [
+          "n05",
+          "n06"
+        ]
+      },
+      {
+        "claim": "Expected 'cv' to precede 'interview', but the graph does not enforce this precedence in all possible paths due to the possibility of restarting the process.",
+        "node_ids": [
+          "n02",
+          "n05",
+          "n06"
+        ]
+      }
+    ]
+  }
+}

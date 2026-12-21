@@ -1,0 +1,29 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: upload_image (action)"
+    ],
+    "critique": [
+      {
+        "claim": "Expected 'upload' to be executed twice in scenario 'retry_ok', but the graph allows only one retry upload, which may not account for all required executions.",
+        "node_ids": [
+          "upload_image",
+          "retry_upload"
+        ]
+      },
+      {
+        "claim": "The graph does not explicitly enforce that the 'Add Image Description' action occurs only once, even in scenarios with multiple uploads.",
+        "node_ids": [
+          "add_description"
+        ]
+      },
+      {
+        "claim": "The graph allows the 'retry_decision' node to be reached multiple times, but the scenario 'retry_abort' requires that 'retry' is selected once and then not selected, which may not be fully supported by the current structure.",
+        "node_ids": [
+          "retry_decision"
+        ]
+      }
+    ]
+  }
+}

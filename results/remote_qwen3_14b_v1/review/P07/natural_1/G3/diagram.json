@@ -1,0 +1,121 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "low_inventory",
+      "type": "action",
+      "label": "Low Inventory"
+    },
+    {
+      "id": "create_pr_1",
+      "type": "action",
+      "label": "Create P.R."
+    },
+    {
+      "id": "create_pr_2",
+      "type": "action",
+      "label": "Create P.R."
+    },
+    {
+      "id": "submit_po",
+      "type": "action",
+      "label": "Submit P.O."
+    },
+    {
+      "id": "ship_material",
+      "type": "action",
+      "label": "Ship Material"
+    },
+    {
+      "id": "check_shipment",
+      "type": "decision",
+      "label": "Check Shipment"
+    },
+    {
+      "id": "send_payment",
+      "type": "action",
+      "label": "Send Payment"
+    },
+    {
+      "id": "communicate_problem",
+      "type": "action",
+      "label": "Communicate Shipment Problem"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    },
+    {
+      "id": "fork_check",
+      "type": "fork",
+      "label": "Fork Check"
+    },
+    {
+      "id": "join_check",
+      "type": "join",
+      "label": "Join Check"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "low_inventory",
+      "guard": ""
+    },
+    {
+      "source": "low_inventory",
+      "target": "create_pr_1",
+      "guard": ""
+    },
+    {
+      "source": "create_pr_1",
+      "target": "create_pr_2",
+      "guard": ""
+    },
+    {
+      "source": "create_pr_2",
+      "target": "submit_po",
+      "guard": ""
+    },
+    {
+      "source": "submit_po",
+      "target": "ship_material",
+      "guard": ""
+    },
+    {
+      "source": "ship_material",
+      "target": "check_shipment",
+      "guard": ""
+    },
+    {
+      "source": "check_shipment",
+      "target": "send_payment",
+      "guard": "accepted"
+    },
+    {
+      "source": "check_shipment",
+      "target": "communicate_problem",
+      "guard": "not accepted"
+    },
+    {
+      "source": "communicate_problem",
+      "target": "join_check",
+      "guard": ""
+    },
+    {
+      "source": "send_payment",
+      "target": "end",
+      "guard": ""
+    },
+    {
+      "source": "join_check",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

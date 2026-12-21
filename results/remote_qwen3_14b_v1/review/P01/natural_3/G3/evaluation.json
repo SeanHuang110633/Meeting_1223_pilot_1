@@ -1,0 +1,210 @@
+{
+  "action_matches": {
+    "action1": {
+      "match": null,
+      "reason": "none",
+      "label": "Begin Purchase Order-to-Delivery Phase",
+      "model": "qwen3:14b"
+    },
+    "action4": {
+      "match": null,
+      "reason": "none",
+      "label": "Continue with Process",
+      "model": "qwen3:14b"
+    }
+  },
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P01-T01",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T06",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T07",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T08",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T09",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T10",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T11",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T12",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T13",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T14",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T15",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T16",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T17",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T18",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T19",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    }
+  ],
+  "simulations": {
+    "low": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Begin Purchase Order-to-Delivery Phase",
+          "formal",
+          "UNMAPPED:Continue with Process"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Begin Purchase Order-to-Delivery Phase",
+        "Continue with Process"
+      ],
+      "enabled_action_sets": [
+        [
+          "formal"
+        ]
+      ],
+      "states": 7
+    },
+    "boundary": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Begin Purchase Order-to-Delivery Phase",
+          "formal",
+          "UNMAPPED:Continue with Process"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Begin Purchase Order-to-Delivery Phase",
+        "Continue with Process"
+      ],
+      "enabled_action_sets": [
+        [
+          "formal"
+        ]
+      ],
+      "states": 7
+    },
+    "high": {
+      "complete_paths": [
+        [
+          "UNMAPPED:Begin Purchase Order-to-Delivery Phase",
+          "formal",
+          "approve"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Begin Purchase Order-to-Delivery Phase",
+        "Continue with Process"
+      ],
+      "enabled_action_sets": [
+        [
+          "formal"
+        ],
+        [
+          "approve"
+        ]
+      ],
+      "states": 7
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

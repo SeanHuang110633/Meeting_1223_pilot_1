@@ -1,0 +1,44 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "violations": [
+      {
+        "id": "P08-T03",
+        "status": "violated",
+        "witness": [
+          "write",
+          "get",
+          "second",
+          "fee",
+          "card"
+        ],
+        "scenario": "member_false"
+      },
+      {
+        "id": "P08-T04",
+        "status": "violated",
+        "witness": [
+          "write",
+          "get",
+          "second",
+          "fee",
+          "card"
+        ],
+        "scenario": "member_false"
+      },
+      {
+        "id": "P08-T05",
+        "status": "violated",
+        "witness": [
+          "write",
+          "get",
+          "second",
+          "fee",
+          "card"
+        ],
+        "scenario": "member_false"
+      }
+    ]
+  }
+}

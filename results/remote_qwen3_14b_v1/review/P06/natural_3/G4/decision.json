@@ -1,0 +1,41 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: upload_image (action)",
+      "degree: check_upload_success (decision)",
+      "degree: join_retry (join)"
+    ],
+    "critique": [
+      {
+        "claim": "Expected 'Add Image Description' to execute once before 'Upload Image' in all scenarios, but the graph allows 'Upload Image' to be executed before 'Add Image Description' in retry paths.",
+        "node_ids": [
+          "add_description",
+          "upload_image",
+          "retry_decision",
+          "merge_retry",
+          "fork_retry",
+          "join_retry"
+        ]
+      },
+      {
+        "claim": "Expected 'Upload Image' to be executed multiple times in retry scenarios (e.g., 'retry_ok', 'retry_abort', 'twice'), but the graph does not explicitly enforce a loop that allows multiple executions of 'Upload Image' based on the 'success' variable.",
+        "node_ids": [
+          "upload_image",
+          "check_upload_success",
+          "retry_decision",
+          "merge_retry",
+          "fork_retry",
+          "join_retry"
+        ]
+      },
+      {
+        "claim": "Expected 'Retry Upload?' decision to be based on the 'retry' variable, but the graph does not explicitly use the 'retry' variable in the guard of the edge from 'retry_decision' to 'end_error'.",
+        "node_ids": [
+          "retry_decision",
+          "end_error"
+        ]
+      }
+    ]
+  }
+}

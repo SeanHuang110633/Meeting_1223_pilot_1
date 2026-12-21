@@ -1,0 +1,65 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "Expected 'assess' to be executed before 'reject' (as per rule P05-T08), but the graph allows 'assess' to be executed after 'reject' in some paths.",
+        "node_ids": [
+          "n07",
+          "n08",
+          "n11"
+        ]
+      },
+      {
+        "claim": "Expected 'risk' to be completed before 'assess' (as per rule P05-T09), but the graph allows 'assess' to be executed before 'risk' completes.",
+        "node_ids": [
+          "n03",
+          "n04",
+          "n06",
+          "n07"
+        ]
+      },
+      {
+        "claim": "Expected 'risk' and 'credit' to be concurrent (as per rule P05-T10), but the graph does not explicitly enforce concurrency; it allows sequential execution.",
+        "node_ids": [
+          "n03",
+          "n04",
+          "n05"
+        ]
+      },
+      {
+        "claim": "Expected 'assess' to be executed before 'pack' (as per rule P05-T18), but the graph allows 'pack' to be executed before 'assess' completes in some paths.",
+        "node_ids": [
+          "n07",
+          "n08",
+          "n09"
+        ]
+      },
+      {
+        "claim": "Expected 'pack' to be executed before 'send' (as per rule P05-T19), but the graph allows 'send' to be executed before 'pack' completes in some paths.",
+        "node_ids": [
+          "n09",
+          "n10"
+        ]
+      },
+      {
+        "claim": "Expected 'risk' to be completed before 'assess' (as per rule P05-T20), but the graph allows 'assess' to be executed before 'risk' completes.",
+        "node_ids": [
+          "n03",
+          "n04",
+          "n06",
+          "n07"
+        ]
+      },
+      {
+        "claim": "Expected 'risk' and 'credit' to be concurrent (as per rule P05-T21), but the graph does not explicitly enforce concurrency; it allows sequential execution.",
+        "node_ids": [
+          "n03",
+          "n04",
+          "n05"
+        ]
+      }
+    ]
+  }
+}

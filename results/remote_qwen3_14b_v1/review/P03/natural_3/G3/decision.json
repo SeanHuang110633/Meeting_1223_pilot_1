@@ -1,0 +1,11 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: enter_expenses (action)",
+      "degree: approve_disapprove (decision)",
+      "degree: join_after_payment_check (join)"
+    ],
+    "violations": []
+  }
+}

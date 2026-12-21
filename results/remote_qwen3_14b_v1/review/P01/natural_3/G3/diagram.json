@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start Process"
+    },
+    {
+      "id": "action1",
+      "type": "action",
+      "label": "Begin Purchase Order-to-Delivery Phase"
+    },
+    {
+      "id": "action2",
+      "type": "action",
+      "label": "Formally Review Purchase Invoice"
+    },
+    {
+      "id": "decision1",
+      "type": "decision",
+      "label": "Is Invoice Amount > $5000?"
+    },
+    {
+      "id": "action3",
+      "type": "action",
+      "label": "Approve Purchase Invoice"
+    },
+    {
+      "id": "action4",
+      "type": "action",
+      "label": "Continue with Process"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End Process"
+    },
+    {
+      "id": "merge1",
+      "type": "merge",
+      "label": "Merge After Decision"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "action1",
+      "guard": ""
+    },
+    {
+      "source": "action1",
+      "target": "action2",
+      "guard": ""
+    },
+    {
+      "source": "action2",
+      "target": "decision1",
+      "guard": ""
+    },
+    {
+      "source": "decision1",
+      "target": "action3",
+      "guard": "amount > 5000"
+    },
+    {
+      "source": "decision1",
+      "target": "action4",
+      "guard": "amount <= 5000"
+    },
+    {
+      "source": "action3",
+      "target": "merge1",
+      "guard": ""
+    },
+    {
+      "source": "action4",
+      "target": "merge1",
+      "guard": ""
+    },
+    {
+      "source": "merge1",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

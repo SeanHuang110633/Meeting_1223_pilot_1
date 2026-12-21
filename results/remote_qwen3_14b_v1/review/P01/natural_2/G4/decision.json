@@ -1,0 +1,30 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: action2 (action)",
+      "degree: action3 (action)",
+      "degree: action4 (action)"
+    ],
+    "critique": [
+      {
+        "claim": "The workflow requires that 'formal' must occur before 'accuracy', and 'accuracy' must occur before 'pay'. However, in the current graph, 'action2' (Formally Review Purchase Invoice) is followed by a decision node, and 'action3' (Approve Purchase Invoice) and 'action4' (Continue with Process) are both connected to 'join1', which then connects to 'end'. This structure does not enforce the required precedence of 'formal' -> 'accuracy' -> 'pay'.",
+        "node_ids": [
+          "action2",
+          "action3",
+          "action4",
+          "join1",
+          "end"
+        ]
+      },
+      {
+        "claim": "The workflow requires that 'approval' must precede 'payment' whenever 'approval' occurs. However, in the current graph, 'action3' (Approve Purchase Invoice) is connected directly to 'join1', which then connects to 'end', and there is no explicit precedence enforced between 'approval' and 'pay'.",
+        "node_ids": [
+          "action3",
+          "join1",
+          "end"
+        ]
+      }
+    ]
+  }
+}

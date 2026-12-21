@@ -1,0 +1,10 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: enter_expenses (action)",
+    "degree: approve_disapprove (decision)",
+    "degree: join_after_payment_check (join)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

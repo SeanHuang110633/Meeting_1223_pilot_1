@@ -1,0 +1,32 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "Expected 'Review CV' (cv) to execute once when 'invite' is true, but the graph allows for multiple executions of 'Review CV' if the process is restarted.",
+        "node_ids": [
+          "n02"
+        ]
+      },
+      {
+        "claim": "Expected 'Schedule Interview' (interview) to execute once when 'invite' is true, but the graph does not enforce that 'Schedule Interview' is only executed once per 'Review CV' execution.",
+        "node_ids": [
+          "n05"
+        ]
+      },
+      {
+        "claim": "Expected 'Review CV' (cv) to execute once when 'invite' is false, but the graph allows for multiple executions of 'Review CV' if the process is restarted.",
+        "node_ids": [
+          "n02"
+        ]
+      },
+      {
+        "claim": "Expected 'Schedule Interview' (interview) to execute zero times when 'invite' is false, but the graph does not prevent 'Schedule Interview' from being executed if the process is restarted with 'invite' true.",
+        "node_ids": [
+          "n05"
+        ]
+      }
+    ]
+  }
+}

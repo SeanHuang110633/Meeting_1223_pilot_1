@@ -1,0 +1,11 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: upload_image (action)",
+      "degree: check_upload_success (decision)",
+      "degree: join_retry (join)"
+    ],
+    "violations": []
+  }
+}

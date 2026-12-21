@@ -1,0 +1,98 @@
+{
+  "action_matches": {
+    "n04": {
+      "match": null,
+      "reason": "missing",
+      "label": "Send Negative Email",
+      "model": "qwen3:14b"
+    },
+    "n05": {
+      "match": null,
+      "reason": "missing",
+      "label": "Schedule and Conduct Interview",
+      "model": "qwen3:14b"
+    }
+  },
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P04-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "invite_false"
+    },
+    {
+      "id": "P04-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "invite_false"
+    },
+    {
+      "id": "P04-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "invite_true"
+    },
+    {
+      "id": "P04-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "invite_true"
+    },
+    {
+      "id": "P04-T05",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "invite_true"
+    }
+  ],
+  "simulations": {
+    "invite_false": {
+      "complete_paths": [
+        [
+          "cv",
+          "UNMAPPED:Send Negative Email"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Send Negative Email",
+        "Schedule and Conduct Interview"
+      ],
+      "enabled_action_sets": [
+        [
+          "cv"
+        ]
+      ],
+      "states": 5
+    },
+    "invite_true": {
+      "complete_paths": [
+        [
+          "cv",
+          "UNMAPPED:Schedule and Conduct Interview"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [
+        "Send Negative Email",
+        "Schedule and Conduct Interview"
+      ],
+      "enabled_action_sets": [
+        [
+          "cv"
+        ]
+      ],
+      "states": 5
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

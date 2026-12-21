@@ -1,0 +1,246 @@
+{
+  "action_matches": {},
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P05-T01",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T02",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T03",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T04",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T05",
+      "status": "violated",
+      "witness": [
+        "risk",
+        "credit",
+        "assess",
+        "reject",
+        "pack",
+        "send"
+      ],
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T06",
+      "status": "violated",
+      "witness": [
+        "risk",
+        "credit",
+        "assess",
+        "reject",
+        "pack",
+        "send"
+      ],
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T07",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T08",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T09",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T10",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_false"
+    },
+    {
+      "id": "P05-T11",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T12",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T13",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T14",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T15",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T16",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T17",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T18",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T19",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T20",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    },
+    {
+      "id": "P05-T21",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "eligible_true"
+    }
+  ],
+  "simulations": {
+    "eligible_false": {
+      "complete_paths": [
+        [
+          "risk",
+          "credit",
+          "assess",
+          "reject",
+          "pack",
+          "send"
+        ],
+        [
+          "credit",
+          "risk",
+          "assess",
+          "reject",
+          "pack",
+          "send"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "credit",
+          "risk"
+        ],
+        [
+          "credit"
+        ],
+        [
+          "risk"
+        ],
+        [
+          "assess"
+        ],
+        [
+          "reject"
+        ],
+        [
+          "pack"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "states": 21
+    },
+    "eligible_true": {
+      "complete_paths": [
+        [
+          "risk",
+          "credit",
+          "assess",
+          "pack",
+          "send"
+        ],
+        [
+          "credit",
+          "risk",
+          "assess",
+          "pack",
+          "send"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "credit",
+          "risk"
+        ],
+        [
+          "credit"
+        ],
+        [
+          "risk"
+        ],
+        [
+          "assess"
+        ],
+        [
+          "pack"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "states": 19
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

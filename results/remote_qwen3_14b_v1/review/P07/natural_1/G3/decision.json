@@ -1,0 +1,10 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: check_shipment (decision)",
+      "guard_on_unsupported_node: fork_check"
+    ],
+    "violations": []
+  }
+}

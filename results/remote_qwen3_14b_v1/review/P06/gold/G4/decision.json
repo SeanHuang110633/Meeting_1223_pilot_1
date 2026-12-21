@@ -1,0 +1,31 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "Expected 'Add image description' to execute once before 'Upload image' in all scenarios, but the graph allows 'Upload image' to be executed before 'Add image description' if the merge node 'n03' is reached from another path.",
+        "node_ids": [
+          "n02",
+          "n03",
+          "n04"
+        ]
+      },
+      {
+        "claim": "The graph does not enforce that 'Upload image' is only executed after 'Add image description' in all scenarios, which may lead to 'Upload image' being executed before 'Add image description' in some cases.",
+        "node_ids": [
+          "n02",
+          "n03",
+          "n04"
+        ]
+      },
+      {
+        "claim": "The graph does not explicitly enforce that 'retry?' decision node 'n06' is only reached after a failed 'Upload image' (i.e., 'success?' decision node 'n05' must return 'not success') and that the retry choice is only made once per failed upload.",
+        "node_ids": [
+          "n05",
+          "n06"
+        ]
+      }
+    ]
+  }
+}

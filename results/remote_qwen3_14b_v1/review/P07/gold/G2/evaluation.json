@@ -1,0 +1,276 @@
+{
+  "decision_violations": [],
+  "action_matches": {},
+  "format_status": "valid",
+  "format_errors": [],
+  "requirements": [
+    {
+      "id": "P07-T01",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T02",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T03",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T04",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T05",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T06",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T07",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T08",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T09",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T10",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T11",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T12",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T13",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T14",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T15",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T16",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T17",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T18",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T19",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T20",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T21",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T22",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T23",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T24",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T25",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T26",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T27",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "reships_2"
+    }
+  ],
+  "simulations": {
+    "reships_0": {
+      "complete_paths": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "pay"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "pr"
+        ],
+        [
+          "po"
+        ],
+        [
+          "ship"
+        ],
+        [
+          "pay"
+        ]
+      ],
+      "states": 8
+    },
+    "reships_1": {
+      "complete_paths": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "ship",
+          "pay"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "pr"
+        ],
+        [
+          "po"
+        ],
+        [
+          "ship"
+        ],
+        [
+          "notify"
+        ],
+        [
+          "pay"
+        ]
+      ],
+      "states": 13
+    },
+    "reships_2": {
+      "complete_paths": [
+        [
+          "pr",
+          "po",
+          "ship",
+          "notify",
+          "ship",
+          "notify",
+          "ship",
+          "pay"
+        ]
+      ],
+      "deadlocks": [],
+      "unknown": [],
+      "interpretations": {},
+      "repeated_decisions": [],
+      "unmapped_actions": [],
+      "enabled_action_sets": [
+        [
+          "pr"
+        ],
+        [
+          "po"
+        ],
+        [
+          "ship"
+        ],
+        [
+          "notify"
+        ],
+        [
+          "pay"
+        ]
+      ],
+      "states": 18
+    }
+  },
+  "needs_human_review": true,
+  "scope": "Finite test scenarios; not full semantic correctness or soundness proof"
+}

@@ -1,0 +1,12 @@
+{
+  "model": "qwen3:14b",
+  "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+  "version": "0.40.25",
+  "options": {
+    "num_ctx": 8192,
+    "num_predict": 3072,
+    "temperature": 0.3
+  },
+  "think": false,
+  "quant": "Q4_K_M"
+}

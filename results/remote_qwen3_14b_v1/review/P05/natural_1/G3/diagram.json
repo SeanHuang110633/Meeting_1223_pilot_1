@@ -1,0 +1,126 @@
+{
+  "nodes": [
+    {
+      "id": "n01",
+      "type": "start",
+      "label": "Start Loan Application Process"
+    },
+    {
+      "id": "n02",
+      "type": "action",
+      "label": "Receive Loan Application"
+    },
+    {
+      "id": "n03",
+      "type": "fork",
+      "label": "Fork for Parallel Tasks"
+    },
+    {
+      "id": "n04",
+      "type": "action",
+      "label": "Assess Loan Risk"
+    },
+    {
+      "id": "n05",
+      "type": "action",
+      "label": "Check Credit History"
+    },
+    {
+      "id": "n06",
+      "type": "join",
+      "label": "Join Parallel Tasks"
+    },
+    {
+      "id": "n07",
+      "type": "action",
+      "label": "Assess Applicant Eligibility"
+    },
+    {
+      "id": "n08",
+      "type": "decision",
+      "label": "Is Applicant Eligible?"
+    },
+    {
+      "id": "n09",
+      "type": "action",
+      "label": "Prepare Acceptance Pack"
+    },
+    {
+      "id": "n10",
+      "type": "action",
+      "label": "Send Acceptance Pack"
+    },
+    {
+      "id": "n11",
+      "type": "end",
+      "label": "End (Application Rejected)"
+    },
+    {
+      "id": "n12",
+      "type": "end",
+      "label": "End (Application Accepted)"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n01",
+      "target": "n02",
+      "guard": ""
+    },
+    {
+      "source": "n02",
+      "target": "n03",
+      "guard": ""
+    },
+    {
+      "source": "n03",
+      "target": "n04",
+      "guard": ""
+    },
+    {
+      "source": "n03",
+      "target": "n05",
+      "guard": ""
+    },
+    {
+      "source": "n04",
+      "target": "n06",
+      "guard": ""
+    },
+    {
+      "source": "n05",
+      "target": "n06",
+      "guard": ""
+    },
+    {
+      "source": "n06",
+      "target": "n07",
+      "guard": ""
+    },
+    {
+      "source": "n07",
+      "target": "n08",
+      "guard": ""
+    },
+    {
+      "source": "n08",
+      "target": "n09",
+      "guard": "eligible"
+    },
+    {
+      "source": "n08",
+      "target": "n11",
+      "guard": "not eligible"
+    },
+    {
+      "source": "n09",
+      "target": "n10",
+      "guard": ""
+    },
+    {
+      "source": "n10",
+      "target": "n12",
+      "guard": ""
+    }
+  ]
+}

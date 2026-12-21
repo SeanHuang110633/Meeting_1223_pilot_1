@@ -1,0 +1,11 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: action2 (action)",
+      "degree: action3 (action)",
+      "degree: action4 (action)"
+    ],
+    "violations": []
+  }
+}

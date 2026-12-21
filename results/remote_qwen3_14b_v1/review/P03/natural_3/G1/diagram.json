@@ -1,0 +1,101 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "enter_expenses",
+      "type": "action",
+      "label": "Enter Expenses"
+    },
+    {
+      "id": "generate_spreadsheet",
+      "type": "action",
+      "label": "Generate Spreadsheet"
+    },
+    {
+      "id": "approve_disapprove",
+      "type": "decision",
+      "label": "Is Request Approved?"
+    },
+    {
+      "id": "pay_expenses",
+      "type": "action",
+      "label": "Pay Expenses"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    },
+    {
+      "id": "merge_after_rework",
+      "type": "merge",
+      "label": "Merge After Rework"
+    },
+    {
+      "id": "fork_after_payment_check",
+      "type": "fork",
+      "label": "Fork After Payment Check"
+    },
+    {
+      "id": "join_after_payment_check",
+      "type": "join",
+      "label": "Join After Payment Check"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "enter_expenses",
+      "guard": ""
+    },
+    {
+      "source": "enter_expenses",
+      "target": "generate_spreadsheet",
+      "guard": ""
+    },
+    {
+      "source": "generate_spreadsheet",
+      "target": "approve_disapprove",
+      "guard": ""
+    },
+    {
+      "source": "approve_disapprove",
+      "target": "pay_expenses",
+      "guard": "approved"
+    },
+    {
+      "source": "approve_disapprove",
+      "target": "merge_after_rework",
+      "guard": "not approved"
+    },
+    {
+      "source": "merge_after_rework",
+      "target": "enter_expenses",
+      "guard": ""
+    },
+    {
+      "source": "pay_expenses",
+      "target": "fork_after_payment_check",
+      "guard": ""
+    },
+    {
+      "source": "fork_after_payment_check",
+      "target": "approve_disapprove",
+      "guard": ""
+    },
+    {
+      "source": "fork_after_payment_check",
+      "target": "join_after_payment_check",
+      "guard": ""
+    },
+    {
+      "source": "join_after_payment_check",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

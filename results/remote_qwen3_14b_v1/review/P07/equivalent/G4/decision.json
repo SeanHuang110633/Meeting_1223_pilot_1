@@ -1,0 +1,28 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "Expected 'Ship material' to be executed before 'Communicate shipment problems' in scenario 'reships_1' and 'reships_2', but the graph allows 'Communicate shipment problems' to be executed before 'Ship material' in some cases.",
+        "node_ids": [
+          "n05",
+          "n07"
+        ]
+      },
+      {
+        "claim": "Expected 'Ship material' to be executed multiple times in scenarios 'reships_1' and 'reships_2', but the graph only allows 'Ship material' to be executed once.",
+        "node_ids": [
+          "n05"
+        ]
+      },
+      {
+        "claim": "Expected 'Communicate shipment problems' to be executed before 'Ship material' in scenarios 'reships_1' and 'reships_2', but the graph does not enforce this precedence.",
+        "node_ids": [
+          "n05",
+          "n07"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: action3 (action)",
+    "degree: action4 (action)",
+    "degree: join1 (join)",
+    "degree: fork1 (fork)",
+    "degree: action5 (action)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

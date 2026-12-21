@@ -1,0 +1,9 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: n04 (merge)",
+    "unreachable: n04",
+    "no_path_to_final: n04"
+  ],
+  "requirements": []
+}

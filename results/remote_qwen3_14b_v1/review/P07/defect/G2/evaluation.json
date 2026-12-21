@@ -1,0 +1,8 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: n11 (fork)"
+  ],
+  "requirements": [],
+  "needs_human_review": true
+}

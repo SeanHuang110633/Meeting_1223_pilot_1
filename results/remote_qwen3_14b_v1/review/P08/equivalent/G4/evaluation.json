@@ -1,0 +1,8 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: n04 (decision)",
+    "guard_missing: n04"
+  ],
+  "requirements": []
+}

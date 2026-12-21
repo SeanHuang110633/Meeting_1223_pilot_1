@@ -1,0 +1,13 @@
+{
+  "format_status": "invalid",
+  "format_errors": [
+    "degree: action3 (action)",
+    "degree: action4 (action)",
+    "degree: fork1 (fork)",
+    "degree: merge1 (merge)",
+    "degree: action6 (action)",
+    "unreachable: fork1, merge1",
+    "no_path_to_final: fork1, merge1"
+  ],
+  "requirements": []
+}

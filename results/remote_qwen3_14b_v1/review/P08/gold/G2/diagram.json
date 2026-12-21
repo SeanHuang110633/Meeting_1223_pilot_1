@@ -1,0 +1,111 @@
+{
+  "nodes": [
+    {
+      "id": "n01",
+      "type": "start",
+      "label": ""
+    },
+    {
+      "id": "n02",
+      "type": "action",
+      "label": "Write letter"
+    },
+    {
+      "id": "n03",
+      "type": "action",
+      "label": "Obtain first letter"
+    },
+    {
+      "id": "n04",
+      "type": "decision",
+      "label": "member?"
+    },
+    {
+      "id": "n05",
+      "type": "end",
+      "label": ""
+    },
+    {
+      "id": "n06",
+      "type": "action",
+      "label": "Obtain second letter"
+    },
+    {
+      "id": "n07",
+      "type": "action",
+      "label": "Pay fee"
+    },
+    {
+      "id": "n08",
+      "type": "action",
+      "label": "Receive card"
+    },
+    {
+      "id": "n09",
+      "type": "end",
+      "label": ""
+    },
+    {
+      "id": "n10",
+      "type": "decision",
+      "label": "member?"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n01",
+      "target": "n02",
+      "guard": ""
+    },
+    {
+      "source": "n02",
+      "target": "n03",
+      "guard": ""
+    },
+    {
+      "source": "n03",
+      "target": "n04",
+      "guard": ""
+    },
+    {
+      "source": "n04",
+      "target": "n06",
+      "guard": "member"
+    },
+    {
+      "source": "n04",
+      "target": "n05",
+      "guard": "not member"
+    },
+    {
+      "source": "n06",
+      "target": "n10",
+      "guard": ""
+    },
+    {
+      "source": "n10",
+      "target": "n06",
+      "guard": "member"
+    },
+    {
+      "source": "n10",
+      "target": "n05",
+      "guard": "not member"
+    },
+    {
+      "source": "n06",
+      "target": "n07",
+      "guard": ""
+    },
+    {
+      "source": "n07",
+      "target": "n08",
+      "guard": ""
+    },
+    {
+      "source": "n08",
+      "target": "n09",
+      "guard": ""
+    }
+  ]
+}

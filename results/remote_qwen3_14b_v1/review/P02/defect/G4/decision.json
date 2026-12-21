@@ -1,0 +1,25 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [],
+    "critique": [
+      {
+        "claim": "The workflow requires that 'invoice' and 'ship' must be independently enabled after 'order' is received, but the graph enforces a strict sequence where 'invoice' must be completed before 'ship' can be completed.",
+        "node_ids": [
+          "n03",
+          "n04",
+          "n06"
+        ]
+      },
+      {
+        "claim": "The workflow requires that 'payment' must occur after 'invoice', but the graph allows 'ship' to proceed to 'end' before 'payment' is completed, which could allow the process to end before 'payment' is received.",
+        "node_ids": [
+          "n04",
+          "n05",
+          "n06",
+          "n07"
+        ]
+      }
+    ]
+  }
+}

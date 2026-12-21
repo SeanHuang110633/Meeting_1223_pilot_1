@@ -1,0 +1,13 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: enter_expenses (action)",
+      "degree: fork_after_approval (fork)",
+      "degree: join_after_payment (join)",
+      "unreachable: fork_after_approval",
+      "no_path_to_final: fork_after_approval"
+    ],
+    "violations": []
+  }
+}

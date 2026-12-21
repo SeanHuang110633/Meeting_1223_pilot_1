@@ -1,0 +1,136 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start Process"
+    },
+    {
+      "id": "action1",
+      "type": "action",
+      "label": "Begin Purchase Order-to-Delivery Phase"
+    },
+    {
+      "id": "action2",
+      "type": "action",
+      "label": "Formally Review Purchase Invoice"
+    },
+    {
+      "id": "action5",
+      "type": "action",
+      "label": "Check Invoice Accuracy"
+    },
+    {
+      "id": "decision1",
+      "type": "decision",
+      "label": "Is Invoice Amount > $5000?"
+    },
+    {
+      "id": "action3",
+      "type": "action",
+      "label": "Approve Purchase Invoice"
+    },
+    {
+      "id": "action4",
+      "type": "action",
+      "label": "Continue with Process"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End Process"
+    },
+    {
+      "id": "join1",
+      "type": "join",
+      "label": "Join Process"
+    },
+    {
+      "id": "fork1",
+      "type": "fork",
+      "label": "Fork Process"
+    },
+    {
+      "id": "merge1",
+      "type": "merge",
+      "label": "Merge Process"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "action1",
+      "guard": ""
+    },
+    {
+      "source": "action1",
+      "target": "action2",
+      "guard": ""
+    },
+    {
+      "source": "action2",
+      "target": "action5",
+      "guard": ""
+    },
+    {
+      "source": "action5",
+      "target": "decision1",
+      "guard": ""
+    },
+    {
+      "source": "decision1",
+      "target": "action3",
+      "guard": "amount > 5000"
+    },
+    {
+      "source": "decision1",
+      "target": "action4",
+      "guard": "amount <= 5000"
+    },
+    {
+      "source": "action3",
+      "target": "join1",
+      "guard": ""
+    },
+    {
+      "source": "action4",
+      "target": "join1",
+      "guard": ""
+    },
+    {
+      "source": "join1",
+      "target": "end",
+      "guard": ""
+    },
+    {
+      "source": "action5",
+      "target": "fork1",
+      "guard": ""
+    },
+    {
+      "source": "fork1",
+      "target": "action3",
+      "guard": ""
+    },
+    {
+      "source": "fork1",
+      "target": "action4",
+      "guard": ""
+    },
+    {
+      "source": "action3",
+      "target": "merge1",
+      "guard": ""
+    },
+    {
+      "source": "action4",
+      "target": "merge1",
+      "guard": ""
+    },
+    {
+      "source": "merge1",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

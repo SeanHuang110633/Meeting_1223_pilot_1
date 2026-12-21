@@ -1,0 +1,10 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: join1 (join)",
+      "degree: fork1 (fork)"
+    ],
+    "violations": []
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "trigger": true,
+  "evidence": {
+    "format_errors": [
+      "degree: upload_image (action)"
+    ],
+    "critique": [
+      {
+        "claim": "Expected 'Upload Image' to be executed twice in scenario 'retry_ok', but the graph allows for only one execution of 'Upload Image' before reaching the 'retry_decision' node.",
+        "node_ids": [
+          "upload_image",
+          "retry_decision"
+        ]
+      },
+      {
+        "claim": "Expected 'Upload Image' to be executed twice in scenario 'retry_abort', but the graph allows for only one execution of 'Upload Image' before reaching the 'retry_decision' node.",
+        "node_ids": [
+          "upload_image",
+          "retry_decision"
+        ]
+      },
+      {
+        "claim": "Expected 'Upload Image' to be executed three times in scenario 'twice', but the graph allows for only one execution of 'Upload Image' before reaching the 'retry_decision' node.",
+        "node_ids": [
+          "upload_image",
+          "retry_decision"
+        ]
+      }
+    ]
+  }
+}
