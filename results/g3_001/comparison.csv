@@ -31,4 +31,4 @@ qwen3,P06,natural_2,failed,failed,failed,unchanged,behavior,behavior
 qwen3,P06,natural_3,invalid,invalid,invalid,unchanged,structure,structure
 qwen3,P07,natural_1,failed,invalid,failed,changed_failure,behavior,behavior
 qwen3,P07,natural_2,failed,failed,pending,unresolved,unresolved,behavior
-qwen3,P07,natural_3,invalid,invalid,INCOMPLETE,unresolved,,structure
+qwen3,P07,natural_3,invalid,invalid,invalid,unchanged,structure,structure

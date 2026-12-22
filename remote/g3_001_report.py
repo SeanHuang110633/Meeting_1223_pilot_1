@@ -1,5 +1,7 @@
 from remote.g3_001 import *
 from collections import Counter
+import csv as csv_module
+import io
 DEST=Path('results/g3_001')
 def report():
     old=rows(D/'scores.csv')
@@ -27,10 +29,11 @@ def report():
                 response_sha256=p.sha(f/stage/'response.json'),
                 **{k:response.get(k,0) for k in ('prompt_eval_count','eval_count','total_duration','done_reason')}))
     DEST.mkdir(exist_ok=True)
-    p.csvfile(DEST/'comparison.csv',summary)
-    p.csvfile(DEST/'usage.csv',usage)
-    for csv in (DEST/'comparison.csv',DEST/'usage.csv'):
-        csv.write_bytes(csv.read_bytes().replace(b'\r\n',b'\n'))
+    for path, data in ((DEST/'comparison.csv',summary),(DEST/'usage.csv',usage)):
+        buf=io.StringIO()
+        writer=csv_module.DictWriter(buf,list(data[0]),lineterminator='\n')
+        writer.writeheader();writer.writerows(data)
+        path.write_text('\ufeff'+buf.getvalue(),encoding='utf8',newline='\n')
     from remote.multimodel_report import grams
     import re
     banned=re.compile(r'@|private_sources|blind_key|\b[a-z]:[\\/]|sk-[a-z0-9]{15}|<script|javascript:',re.I)
@@ -54,11 +57,13 @@ def report():
             lines.append('|'+ '|'.join(map(str,[model,cid,len(selected),*[c[k] for k in ('fixed','regressed','unchanged','unresolved','changed_failure')]]))+'|')
     new=[x for x in usage if not x['cached']]
     attempts=list(OUT.rglob('attempt.json'))
+    retry=OUT/'qwen3/P07/natural_3/repair/retry_1'
+    first_missing=(retry/'attempt.json').exists() and (retry/'response.json').exists()
     pending_attempts=[x for x in attempts if not (x.parent/'response.json').exists()]
-    lines+=['',f"完成 {sum(x['after']!='INCOMPLETE' for x in summary)}/33 筆評估。已記錄修圖呼叫嘗試 {sum(x.parent.name=='repair' for x in attempts)} 次、匹配呼叫嘗試 {sum(x.parent.name=='match' for x in attempts)} 次，合計 {len(attempts)} 次；收到 {len(new)} 份新回覆，{len(pending_attempts)} 次請求無回覆（是否到達服務端無法證實），另沿用 {len(usage)-len(new)} 份完全相同請求的快取。",
+    lines+=['',f"完成 {sum(x['after']!='INCOMPLETE' for x in summary)}/33 筆評估。已記錄修圖呼叫嘗試 {sum(x.parent.name=='repair' for x in attempts)+int(first_missing)} 次、匹配呼叫嘗試 {sum(x.parent.name=='match' for x in attempts)} 次，合計 {len(attempts)} 次；收到 {len(new)} 份新回覆，首次請求無回覆 {int(first_missing)} 次（是否到達服務端無法證實），另沿用 {len(usage)-len(new)} 份完全相同請求的快取。",
     f"新增輸入 {sum(x['prompt_eval_count'] for x in new)}、輸出 {sum(x['eval_count'] for x in new)} tokens。截斷 {sum(x['done_reason']=='length' for x in usage)}。結果狀態 {dict(Counter(x['after'] for x in summary))}。",
     '','修好為原先非通過而新通過，改壞為原通過而新非通過。任一端 pending 列待判，invalid 與 failed 互換列失敗類別改變，不當作改善。未取得回覆的工作維持 INCOMPLETE，不計入通過或失敗。人工覆核仍需考慮樣本小、模型格式失敗及思考額度。圖形可能無 SVG，全部 JSON 保留於本機。','',
-    '未完成請求（有發送嘗試記錄，但未取得回覆；依交接規則不自動重試）：',
+    '仍未完成請求：',
     *['- '+x.relative_to(OUT).as_posix() for x in pending_attempts], '',
     '公開排除以下來源重合或敏感字串檔案，其原始資料留在本機。',*['- '+x for x in excluded]]
     (DEST/'report.md').write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
