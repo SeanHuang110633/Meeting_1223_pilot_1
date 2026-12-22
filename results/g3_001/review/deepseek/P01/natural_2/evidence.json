@@ -1,0 +1,55 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: action4 (action)"
+    ],
+    "violations": [],
+    "tested_after_inserting_merges": [
+      {
+        "before": "action4",
+        "merge": "merge_action4"
+      }
+    ]
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "low",
+        "node": "action4",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "decision1"
+        ],
+        "missing": [
+          "action3"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "boundary",
+        "node": "action4",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "decision1"
+        ],
+        "missing": [
+          "action3"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "high",
+        "node": "action4",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "action3"
+        ],
+        "missing": [
+          "decision1"
+        ]
+      }
+    ]
+  }
+}

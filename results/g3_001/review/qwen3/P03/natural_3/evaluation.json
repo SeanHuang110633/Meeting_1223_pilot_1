@@ -1,0 +1,12 @@
+{
+  "state": "invalid",
+  "layer": "structure",
+  "evidence": [
+    [
+      "approve_disapprove",
+      "decision",
+      2,
+      2
+    ]
+  ]
+}

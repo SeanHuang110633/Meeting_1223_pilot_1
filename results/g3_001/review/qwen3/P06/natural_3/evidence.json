@@ -1,0 +1,16 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: upload_image (action)",
+      "degree: check_upload_success (decision)",
+      "degree: join_retry (join)"
+    ],
+    "violations": []
+  },
+  "updated": {
+    "format_errors": [
+      "degree: check_upload_success (decision)"
+    ],
+    "violations": []
+  }
+}

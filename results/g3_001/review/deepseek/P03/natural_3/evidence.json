@@ -1,0 +1,203 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: enter_expenses (action)"
+    ],
+    "violations": [
+      {
+        "id": "P03-T03",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T07",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T10",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T11",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "first_approval"
+      },
+      {
+        "id": "P03-T15",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T19",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T22",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T23",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "one_rejection"
+      },
+      {
+        "id": "P03-T27",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T31",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T34",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      },
+      {
+        "id": "P03-T35",
+        "status": "violated",
+        "witness": [
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "enter",
+          "sheet",
+          "pay"
+        ],
+        "scenario": "two_rejections"
+      }
+    ],
+    "tested_after_inserting_merges": [
+      {
+        "before": "enter_expenses",
+        "merge": "merge_enter_expenses"
+      }
+    ]
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "first_approval",
+        "node": "enter_expenses",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision1",
+          "decision2"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "one_rejection",
+        "node": "enter_expenses",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision1",
+          "decision2"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "two_rejections",
+        "node": "enter_expenses",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision1",
+          "decision2"
+        ]
+      }
+    ]
+  }
+}

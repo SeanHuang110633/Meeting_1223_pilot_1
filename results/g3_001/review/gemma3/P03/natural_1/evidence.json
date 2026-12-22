@@ -1,0 +1,58 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: enter_expenses (action)"
+    ],
+    "violations": [],
+    "tested_after_inserting_merges": [
+      {
+        "before": "enter_expenses",
+        "merge": "merge_enter_expenses"
+      }
+    ]
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "first_approval",
+        "node": "enter_expenses",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision_approved",
+          "decision_approved_2"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "one_rejection",
+        "node": "enter_expenses",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision_approved",
+          "decision_approved_2"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "two_rejections",
+        "node": "enter_expenses",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision_approved",
+          "decision_approved_2"
+        ]
+      }
+    ]
+  }
+}

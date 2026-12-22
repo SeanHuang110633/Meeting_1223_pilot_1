@@ -1,0 +1,12 @@
+{
+  "state": "invalid",
+  "layer": "structure",
+  "evidence": [
+    [
+      "fork",
+      "fork",
+      2,
+      1
+    ]
+  ]
+}

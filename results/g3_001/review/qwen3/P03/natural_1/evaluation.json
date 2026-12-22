@@ -1,0 +1,12 @@
+{
+  "state": "invalid",
+  "layer": "structure",
+  "evidence": [
+    [
+      "review_request",
+      "decision",
+      2,
+      2
+    ]
+  ]
+}

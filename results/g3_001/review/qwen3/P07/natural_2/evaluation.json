@@ -1,0 +1,190 @@
+{
+  "state": "pending",
+  "layer": "unresolved",
+  "warnings": [
+    "degree: ship_material (action)",
+    "degree: communicate_problem (action)",
+    "guard_on_unsupported_node: fork",
+    "degree: join (join)"
+  ],
+  "evidence": [],
+  "blocked": {},
+  "unknown": {
+    "reships_0": [
+      "unsupported_or_exhausted_guard: fork"
+    ],
+    "reships_1": [
+      "unsupported_or_exhausted_guard: fork"
+    ],
+    "reships_2": [
+      "unsupported_or_exhausted_guard: fork"
+    ]
+  },
+  "unmapped": [
+    "Low Inventory"
+  ],
+  "requirements": [
+    {
+      "id": "P07-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T06",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T07",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T08",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_0"
+    },
+    {
+      "id": "P07-T09",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T10",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T11",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T12",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T13",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T14",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T15",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T16",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T17",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_1"
+    },
+    {
+      "id": "P07-T18",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T19",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T20",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T21",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T22",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T23",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T24",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T25",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T26",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    },
+    {
+      "id": "P07-T27",
+      "status": "pending",
+      "witness": null,
+      "scenario": "reships_2"
+    }
+  ]
+}

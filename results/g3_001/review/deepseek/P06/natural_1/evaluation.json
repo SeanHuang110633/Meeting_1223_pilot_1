@@ -1,0 +1,7 @@
+{
+  "state": "invalid",
+  "layer": "data",
+  "evidence": [
+    "schema: nodes and edges must be arrays"
+  ]
+}

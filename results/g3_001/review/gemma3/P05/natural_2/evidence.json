@@ -1,0 +1,15 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: receive_application (action)",
+      "degree: fork (fork)"
+    ],
+    "violations": []
+  },
+  "updated": {
+    "format_errors": [
+      "degree: fork (fork)"
+    ],
+    "violations": []
+  }
+}

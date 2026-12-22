@@ -1,0 +1,55 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: trigger_payment (action)"
+    ],
+    "violations": [],
+    "tested_after_inserting_merges": [
+      {
+        "before": "trigger_payment",
+        "merge": "merge_trigger_payment"
+      }
+    ]
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "low",
+        "node": "trigger_payment",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "continue_process"
+        ],
+        "missing": [
+          "approve_invoice"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "boundary",
+        "node": "trigger_payment",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "continue_process"
+        ],
+        "missing": [
+          "approve_invoice"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "high",
+        "node": "trigger_payment",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "approve_invoice"
+        ],
+        "missing": [
+          "continue_process"
+        ]
+      }
+    ]
+  }
+}

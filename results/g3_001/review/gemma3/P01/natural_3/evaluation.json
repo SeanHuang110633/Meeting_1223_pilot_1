@@ -1,0 +1,186 @@
+{
+  "state": "failed",
+  "layer": "behavior",
+  "warnings": [
+    "degree: trigger_payment (action)"
+  ],
+  "evidence": {
+    "low": [
+      [
+        "UNMAPPED:Purchase Order-to-Delivery",
+        "formal"
+      ]
+    ],
+    "boundary": [
+      [
+        "UNMAPPED:Purchase Order-to-Delivery",
+        "formal"
+      ]
+    ],
+    "high": [
+      [
+        "UNMAPPED:Purchase Order-to-Delivery",
+        "formal",
+        "approve"
+      ]
+    ]
+  },
+  "blocked": {
+    "low": [
+      {
+        "node": "trigger_payment",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "decision_amount"
+        ],
+        "missing": [
+          "approve_invoice"
+        ]
+      }
+    ],
+    "boundary": [
+      {
+        "node": "trigger_payment",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "decision_amount"
+        ],
+        "missing": [
+          "approve_invoice"
+        ]
+      }
+    ],
+    "high": [
+      {
+        "node": "trigger_payment",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "approve_invoice"
+        ],
+        "missing": [
+          "decision_amount"
+        ]
+      }
+    ]
+  },
+  "unknown": {},
+  "unmapped": [
+    "Purchase Order-to-Delivery"
+  ],
+  "requirements": [
+    {
+      "id": "P01-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T06",
+      "status": "pending",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T07",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T08",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T09",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T10",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T11",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T12",
+      "status": "pending",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T13",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T14",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T15",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T16",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T17",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T18",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T19",
+      "status": "pending",
+      "witness": null,
+      "scenario": "high"
+    }
+  ]
+}

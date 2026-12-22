@@ -1,0 +1,79 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: add_description_and_upload_image (action)"
+    ],
+    "violations": [],
+    "tested_after_inserting_merges": [
+      {
+        "before": "add_description_and_upload_image",
+        "merge": "merge_add_description_and_upload_image"
+      }
+    ]
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "first",
+        "node": "add_description_and_upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "retry_decision"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "abort",
+        "node": "add_description_and_upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "retry_decision"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "retry_ok",
+        "node": "add_description_and_upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "retry_decision"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "retry_abort",
+        "node": "add_description_and_upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "retry_decision"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "twice",
+        "node": "add_description_and_upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "retry_decision"
+        ]
+      }
+    ]
+  }
+}

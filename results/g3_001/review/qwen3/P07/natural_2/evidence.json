@@ -1,0 +1,52 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: ship_material (action)",
+      "degree: communicate_problem (action)",
+      "guard_on_unsupported_node: fork",
+      "degree: join (join)"
+    ],
+    "violations": []
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "reships_0",
+        "node": "ship_material",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "submit_po"
+        ],
+        "missing": [
+          "join"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "reships_1",
+        "node": "ship_material",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "submit_po"
+        ],
+        "missing": [
+          "join"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "reships_2",
+        "node": "ship_material",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "submit_po"
+        ],
+        "missing": [
+          "join"
+        ]
+      }
+    ]
+  }
+}

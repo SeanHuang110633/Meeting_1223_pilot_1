@@ -1,0 +1,75 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: upload_image (action)",
+      "degree: check_upload_status (action)",
+      "guard_on_unsupported_node: check_upload_status"
+    ],
+    "violations": []
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "first",
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "abort",
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "retry_ok",
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "retry_abort",
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "twice",
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      }
+    ]
+  }
+}

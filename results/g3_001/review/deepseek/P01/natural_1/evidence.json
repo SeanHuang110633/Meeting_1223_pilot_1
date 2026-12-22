@@ -1,0 +1,55 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: trigger (action)"
+    ],
+    "violations": [],
+    "tested_after_inserting_merges": [
+      {
+        "before": "trigger",
+        "merge": "merge_trigger"
+      }
+    ]
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "low",
+        "node": "trigger",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "decision"
+        ],
+        "missing": [
+          "approve"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "boundary",
+        "node": "trigger",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "decision"
+        ],
+        "missing": [
+          "approve"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "high",
+        "node": "trigger",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "approve"
+        ],
+        "missing": [
+          "decision"
+        ]
+      }
+    ]
+  }
+}

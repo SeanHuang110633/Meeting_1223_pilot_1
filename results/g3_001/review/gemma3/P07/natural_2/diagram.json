@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Low Inventory"
+    },
+    {
+      "id": "create_pr",
+      "type": "action",
+      "label": "Create P.R."
+    },
+    {
+      "id": "submit_po",
+      "type": "action",
+      "label": "Submit P.O."
+    },
+    {
+      "id": "ship_material",
+      "type": "action",
+      "label": "Ship Material"
+    },
+    {
+      "id": "check_shipment",
+      "type": "decision",
+      "label": "Check Shipment"
+    },
+    {
+      "id": "send_payment",
+      "type": "action",
+      "label": "Send Payment"
+    },
+    {
+      "id": "communicate_problems",
+      "type": "action",
+      "label": "Communicate Shipment Problems"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "create_pr",
+      "guard": ""
+    },
+    {
+      "source": "create_pr",
+      "target": "submit_po",
+      "guard": ""
+    },
+    {
+      "source": "submit_po",
+      "target": "ship_material",
+      "guard": ""
+    },
+    {
+      "source": "ship_material",
+      "target": "check_shipment",
+      "guard": ""
+    },
+    {
+      "source": "check_shipment",
+      "target": "send_payment",
+      "guard": "accepted"
+    },
+    {
+      "source": "check_shipment",
+      "target": "communicate_problems",
+      "guard": "not accepted"
+    },
+    {
+      "source": "communicate_problems",
+      "target": "ship_material",
+      "guard": ""
+    },
+    {
+      "source": "send_payment",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

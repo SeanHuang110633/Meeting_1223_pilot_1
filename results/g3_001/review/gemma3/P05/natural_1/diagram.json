@@ -1,0 +1,121 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Start"
+    },
+    {
+      "id": "receive_application",
+      "type": "action",
+      "label": "Receive Loan Application"
+    },
+    {
+      "id": "assess_risk",
+      "type": "action",
+      "label": "Assess Loan Risk"
+    },
+    {
+      "id": "check_credit_history",
+      "type": "action",
+      "label": "Check Credit History"
+    },
+    {
+      "id": "fork",
+      "type": "fork",
+      "label": "Fork"
+    },
+    {
+      "id": "assess_eligibility",
+      "type": "action",
+      "label": "Assess Eligibility"
+    },
+    {
+      "id": "decision",
+      "type": "decision",
+      "label": "Is Applicant Eligible?"
+    },
+    {
+      "id": "prepare_acceptance_pack",
+      "type": "action",
+      "label": "Prepare Acceptance Pack"
+    },
+    {
+      "id": "send_acceptance_pack",
+      "type": "action",
+      "label": "Send Acceptance Pack"
+    },
+    {
+      "id": "reject_application",
+      "type": "action",
+      "label": "Reject Application"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "label": "End"
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "receive_application",
+      "guard": ""
+    },
+    {
+      "source": "receive_application",
+      "target": "assess_risk",
+      "guard": ""
+    },
+    {
+      "source": "receive_application",
+      "target": "check_credit_history",
+      "guard": ""
+    },
+    {
+      "source": "assess_risk",
+      "target": "fork",
+      "guard": ""
+    },
+    {
+      "source": "check_credit_history",
+      "target": "fork",
+      "guard": ""
+    },
+    {
+      "source": "fork",
+      "target": "assess_eligibility",
+      "guard": ""
+    },
+    {
+      "source": "assess_eligibility",
+      "target": "decision",
+      "guard": ""
+    },
+    {
+      "source": "decision",
+      "target": "prepare_acceptance_pack",
+      "guard": "eligible"
+    },
+    {
+      "source": "decision",
+      "target": "reject_application",
+      "guard": "not eligible"
+    },
+    {
+      "source": "prepare_acceptance_pack",
+      "target": "send_acceptance_pack",
+      "guard": ""
+    },
+    {
+      "source": "reject_application",
+      "target": "end",
+      "guard": ""
+    },
+    {
+      "source": "send_acceptance_pack",
+      "target": "end",
+      "guard": ""
+    }
+  ]
+}

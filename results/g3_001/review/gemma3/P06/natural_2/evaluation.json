@@ -1,0 +1,196 @@
+{
+  "state": "failed",
+  "layer": "behavior",
+  "warnings": [
+    "degree: upload_image (action)",
+    "degree: check_upload_status (action)",
+    "guard_on_unsupported_node: check_upload_status"
+  ],
+  "evidence": {
+    "first": [
+      [
+        "desc"
+      ]
+    ],
+    "abort": [
+      [
+        "desc"
+      ]
+    ],
+    "retry_ok": [
+      [
+        "desc"
+      ]
+    ],
+    "retry_abort": [
+      [
+        "desc"
+      ]
+    ],
+    "twice": [
+      [
+        "desc"
+      ]
+    ]
+  },
+  "blocked": {
+    "first": [
+      {
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      }
+    ],
+    "abort": [
+      {
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      }
+    ],
+    "retry_ok": [
+      {
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      }
+    ],
+    "retry_abort": [
+      {
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      }
+    ],
+    "twice": [
+      {
+        "node": "upload_image",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "add_description"
+        ],
+        "missing": [
+          "retry_upload"
+        ]
+      }
+    ]
+  },
+  "unknown": {},
+  "unmapped": [
+    "Check upload status",
+    "Retry upload",
+    "Error occurred"
+  ],
+  "requirements": [
+    {
+      "id": "P06-T01",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first"
+    },
+    {
+      "id": "P06-T02",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first"
+    },
+    {
+      "id": "P06-T03",
+      "status": "pending",
+      "witness": null,
+      "scenario": "first"
+    },
+    {
+      "id": "P06-T04",
+      "status": "pending",
+      "witness": null,
+      "scenario": "abort"
+    },
+    {
+      "id": "P06-T05",
+      "status": "pending",
+      "witness": null,
+      "scenario": "abort"
+    },
+    {
+      "id": "P06-T06",
+      "status": "pending",
+      "witness": null,
+      "scenario": "abort"
+    },
+    {
+      "id": "P06-T07",
+      "status": "pending",
+      "witness": null,
+      "scenario": "retry_ok"
+    },
+    {
+      "id": "P06-T08",
+      "status": "pending",
+      "witness": null,
+      "scenario": "retry_ok"
+    },
+    {
+      "id": "P06-T09",
+      "status": "pending",
+      "witness": null,
+      "scenario": "retry_ok"
+    },
+    {
+      "id": "P06-T10",
+      "status": "pending",
+      "witness": null,
+      "scenario": "retry_abort"
+    },
+    {
+      "id": "P06-T11",
+      "status": "pending",
+      "witness": null,
+      "scenario": "retry_abort"
+    },
+    {
+      "id": "P06-T12",
+      "status": "pending",
+      "witness": null,
+      "scenario": "retry_abort"
+    },
+    {
+      "id": "P06-T13",
+      "status": "pending",
+      "witness": null,
+      "scenario": "twice"
+    },
+    {
+      "id": "P06-T14",
+      "status": "pending",
+      "witness": null,
+      "scenario": "twice"
+    },
+    {
+      "id": "P06-T15",
+      "status": "pending",
+      "witness": null,
+      "scenario": "twice"
+    }
+  ]
+}

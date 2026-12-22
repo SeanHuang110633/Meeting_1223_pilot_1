@@ -1,0 +1,49 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: send_payment (action)"
+    ],
+    "violations": []
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "reships_0",
+        "node": "send_payment",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "decision_shipment"
+        ],
+        "missing": [
+          "merge_shipment"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "reships_1",
+        "node": "send_payment",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "merge_shipment"
+        ],
+        "missing": [
+          "decision_shipment"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "reships_2",
+        "node": "send_payment",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "merge_shipment"
+        ],
+        "missing": [
+          "decision_shipment"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "state": "failed",
+  "layer": "requirements",
+  "warnings": [],
+  "evidence": [
+    {
+      "id": "P01-T01",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "pay"
+      ],
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T04",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "pay"
+      ],
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T07",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "pay"
+      ],
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T10",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "pay"
+      ],
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T13",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "approve",
+        "pay"
+      ],
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T16",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "approve",
+        "pay"
+      ],
+      "scenario": "high"
+    }
+  ],
+  "blocked": {},
+  "unknown": {},
+  "unmapped": [],
+  "requirements": [
+    {
+      "id": "P01-T01",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "pay"
+      ],
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T02",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T03",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T04",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "pay"
+      ],
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T05",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T06",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "low"
+    },
+    {
+      "id": "P01-T07",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "pay"
+      ],
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T08",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T09",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T10",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "pay"
+      ],
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T11",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T12",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "boundary"
+    },
+    {
+      "id": "P01-T13",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "approve",
+        "pay"
+      ],
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T14",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T15",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T16",
+      "status": "violated",
+      "witness": [
+        "accuracy",
+        "approve",
+        "pay"
+      ],
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T17",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T18",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "high"
+    },
+    {
+      "id": "P01-T19",
+      "status": "supported_on_tested_paths",
+      "witness": null,
+      "scenario": "high"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: action1 (action)"
+    ],
+    "violations": [],
+    "tested_after_inserting_merges": [
+      {
+        "before": "action1",
+        "merge": "merge_action1"
+      }
+    ]
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "first",
+        "node": "action1",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision2"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "abort",
+        "node": "action1",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision2"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "retry_ok",
+        "node": "action1",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision2"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "retry_abort",
+        "node": "action1",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision2"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "twice",
+        "node": "action1",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "start"
+        ],
+        "missing": [
+          "decision2"
+        ]
+      }
+    ]
+  }
+}

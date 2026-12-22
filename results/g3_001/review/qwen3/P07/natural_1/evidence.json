@@ -1,0 +1,50 @@
+{
+  "original": {
+    "format_errors": [
+      "degree: check_shipment (decision)",
+      "guard_on_unsupported_node: fork_check"
+    ],
+    "violations": []
+  },
+  "updated": {
+    "format_errors": [],
+    "violations": [
+      {
+        "kind": "blocked",
+        "scenario": "reships_0",
+        "node": "join_check",
+        "reason": "waiting_for_all_inputs",
+        "arrived": [
+          "check_shipment"
+        ],
+        "missing": [
+          "communicate_problem"
+        ]
+      },
+      {
+        "kind": "blocked",
+        "scenario": "reships_1",
+        "node": "check_shipment",
+        "reason": "no_enabled_exit"
+      },
+      {
+        "kind": "blocked",
+        "scenario": "reships_1",
+        "node": "check_shipment",
+        "reason": "no_enabled_exit"
+      },
+      {
+        "kind": "blocked",
+        "scenario": "reships_2",
+        "node": "check_shipment",
+        "reason": "no_enabled_exit"
+      },
+      {
+        "kind": "blocked",
+        "scenario": "reships_2",
+        "node": "check_shipment",
+        "reason": "no_enabled_exit"
+      }
+    ]
+  }
+}

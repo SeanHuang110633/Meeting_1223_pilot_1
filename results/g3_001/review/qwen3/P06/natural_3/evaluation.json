@@ -1,0 +1,12 @@
+{
+  "state": "invalid",
+  "layer": "structure",
+  "evidence": [
+    [
+      "check_upload_success",
+      "decision",
+      2,
+      2
+    ]
+  ]
+}
