@@ -1,0 +1,40 @@
+{
+  "activities": [
+    {
+      "id": "A",
+      "label": "Approve invoice"
+    },
+    {
+      "id": "B",
+      "label": "Pay invoice"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C1",
+      "template": "Precedence",
+      "args": [
+        "A",
+        "B"
+      ],
+      "condition": "true",
+      "scope": "case",
+      "evidence": [
+        "Before payment, the invoice must be approved"
+      ]
+    },
+    {
+      "id": "C2",
+      "template": "AtMostOne",
+      "args": [
+        "B"
+      ],
+      "condition": "true",
+      "scope": "case",
+      "evidence": [
+        "The invoice may be paid at most once."
+      ]
+    }
+  ],
+  "exceptions": []
+}

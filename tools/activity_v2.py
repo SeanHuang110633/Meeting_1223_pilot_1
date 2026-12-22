@@ -5,7 +5,7 @@ import re
 import activity as v1
 from activity import normalize, guard_value, check_rule, local_status
 
-def explore(graph, scenario, aliases, max_states=20000, max_steps=100, *, policy=None):
+def explore(graph, scenario, aliases, max_states=20000, max_steps=100, *, policy=None, formal=False):
     nodes, edges = graph["nodes"], graph["edges"]
     by_id = {n["id"]: n for n in nodes}
     inc = {n["id"]: [i for i,e in enumerate(edges) if e["target"] == n["id"]] for n in nodes}
@@ -53,6 +53,7 @@ def explore(graph, scenario, aliases, max_states=20000, max_steps=100, *, policy
             enabled_sets.append(enabled)
         if steps >= max_steps:
             unknown.append("step_limit"); continue
+        stalled = []
         advanced = False
         for nid, node in by_id.items():
             typ = node["type"]
@@ -86,6 +87,9 @@ def explore(graph, scenario, aliases, max_states=20000, max_steps=100, *, policy
                         unknown.append("unsupported_or_exhausted_guard: " + nid)
                         advanced = True
                         continue
+                    if not branches and formal:
+                        stalled.append(nid)
+                        continue
                     if not branches:
                         blocked.append(dict(node=nid,reason="no_enabled_exit"))
                         deadlocks.append(list(trace))
@@ -118,7 +122,9 @@ def explore(graph, scenario, aliases, max_states=20000, max_steps=100, *, policy
                 complete.append(list(trace))
             else:
                 deadlocks.append(list(trace))
+                blocked.extend(dict(node=k,reason="no_enabled_exit") for k in stalled)
                 for k, incoming in inc.items():
+                    if k in stalled: continue
                     if any(marking[i] for i in incoming):
                         blocked.append(dict(node=k,reason="waiting_for_all_inputs",
                             arrived=[edges[i]["source"] for i in incoming if marking[i]],
@@ -158,7 +164,7 @@ def score_valid(graph, specification, aliases, matches):
             "needs_human_review":True, "scope":"Finite test scenarios; not full semantic correctness or soundness proof"}
 
 
-def evaluate(graph, spec, matches=None):
+def preflight(graph):
     errors = v1.validate(graph)
     for error in errors:
         if error.startswith(('schema:', 'duplicate_id', 'edge:')):
@@ -183,6 +189,13 @@ def evaluate(graph, spec, matches=None):
         return dict(state='invalid',layer='structure',evidence=structural)
     if unsupported or any(e.startswith(('start_count','end_count')) for e in errors):
         return dict(state='pending',layer='scope',warnings=errors,evidence=unsupported)
+    return dict(state="ready",graph=graph,warnings=errors)
+
+
+def evaluate(graph, spec, matches=None):
+    initial=preflight(graph)
+    if initial['state']!='ready': return initial
+    graph,errors=initial['graph'],initial['warnings']
     aliases=copy.deepcopy(spec['aliases'])
     for key,m in (matches or {}).items():
         if m.get('match') in aliases:

@@ -1,0 +1,1 @@
+Before payment, the invoice must be approved. The invoice may be paid at most once.

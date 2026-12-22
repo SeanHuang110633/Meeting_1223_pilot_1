@@ -1,0 +1,2 @@
+case_id,source_sha256,version,constraint_id,criterion_ids,source_spans,evidence_note,activity_ids,template,arguments,condition,scope,basis,status,execution,test_ids,positive,negative,reviewer,decision_note
+P12,b295792ab6ec84c080a390b864b138209acccd1a0afcc59f9265235ee3911e21,1.0-draft,P12-C01,P12-R3,132-204,達門檻須評估,b=評估,AtLeastOne,b,amount >= 200 EUR,case,TEXT,CANDIDATE,AUTO,P12-T10|P12-T16|P12-T20|P12-T26,"200 EUR, ab","200 EUR, a",AI,既有測項為恰一次，需另核對上限

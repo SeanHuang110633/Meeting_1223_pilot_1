@@ -1,0 +1,59 @@
+{
+  "text": "For an amount > 5000, inspect package only after recording receipt.",
+  "version": "dev",
+  "reviewer": "fixture",
+  "approved": true,
+  "parents": {
+    "C1": [
+      "R1"
+    ]
+  },
+  "document": {
+    "activities": [
+      {
+        "id": "A",
+        "label": "Record receipt"
+      },
+      {
+        "id": "B",
+        "label": "Inspect package"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C1",
+        "template": "Precedence",
+        "args": [
+          "A",
+          "B"
+        ],
+        "condition": "amount > 5000",
+        "scope": "case",
+        "evidence": [
+          "For an amount > 5000, inspect package only after recording receipt."
+        ]
+      }
+    ],
+    "exceptions": []
+  },
+  "scenarios": [
+    {
+      "id": "boundary",
+      "values": {
+        "amount": 5000
+      }
+    },
+    {
+      "id": "high",
+      "values": {
+        "amount": 5001
+      }
+    }
+  ],
+  "variables": {
+    "amount": "Numeric shipment amount"
+  },
+  "criteria": [
+    "For an amount above 5000, record receipt before inspecting the package."
+  ]
+}

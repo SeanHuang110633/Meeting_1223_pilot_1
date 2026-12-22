@@ -1,0 +1,1 @@
+case_id,source_sha256,version,constraint_id,criterion_ids,source_spans,evidence_note,activity_ids,template,arguments,condition,scope,basis,status,execution,test_ids,positive,negative,reviewer,decision_note

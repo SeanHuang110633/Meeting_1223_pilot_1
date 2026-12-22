@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流程限制｜獨立標註</title>
+<style>body{margin:auto;max-width:1100px;padding:28px;background:#f2f4f5;color:#162c34;font:16px/1.6 system-ui}section{padding:18px;margin:15px 0;border-radius:12px;background:white}textarea,input,button,select{padding:9px;border:1px solid #a9babc;border-radius:6px;font:inherit;max-width:95%}button{background:#12564f;color:white;cursor:pointer}textarea{width:96%}pre{white-space:pre-wrap}label{display:inline-block;margin:4px}#msg{color:#923e17}button:disabled{opacity:.45}</style>
+<h1>流程限制 · 獨立標註</h1>資料只在此分頁使用。關閉或重整前請下載。使用一個分頁標一案。
+<section>① 原文 <input id="file" type="file" accept=".txt"><pre id="src">請載入 UTF-8 原文，反白選取證據後按下方按鈕。</pre>
+<button id="add">加入選取的原文</button><pre id="quotes"></pre></section>
+<section>② 活動表　每行一個 ID 和英文活動名稱，例如 A1 Check amount<textarea rows="4" id="acts"></textarea>
+③ 選擇模板，條件留 true 表示無條件。參數填活動 ID，用逗號分隔。<br>
+<select id="tpl"></select><input id="args" placeholder="A1,A2"><input id="num" type="number" min="1" placeholder="次數" hidden>
+<br><label>適用條件 <input id="cond" value="true"></label><label>範圍 <input id="scope" value="case"></label>
+<input id="reason" placeholder="歧義／未支援理由" hidden><br>
+<button id="save">加入清單</button> <button id="clear">清空證據</button> <span id="msg" role="alert"></span></section>
+<section>④ 核對清單　條件已附在模板內。下載後請用 validate 核對，再填 CSV 審核紀錄。<div id="list"></div><button id="download">下載文字參考 JSON</button></section>
+<script>
+const el=id=>document.getElementById(id), val=id=>el(id).value.trim(), msg=x=>el('msg').textContent=x
+const sizes={AtLeastOne:1,AtMostOne:1,Absence:1,Init:1,End:1,ExactCount:1,Precedence:2,Response:2,NotCoExistence:2,ConcurrentEnable:2,Synchronization:3,PerCycle:0,AMBIGUOUS:-1,UNSUPPORTED:-1}
+let evidence=[],items=[],text='',serial=0
+for(const t of Object.keys(sizes))el('tpl').add(new Option(t,t))
+el('tpl').onchange=()=>{let t=val('tpl');el('num').hidden=t!='ExactCount';el('reason').hidden=sizes[t]>=0;el('args').hidden=sizes[t]<0}
+el('file').onchange=async()=>{text=await el('file').files[0].text();el('src').textContent=text;el('file').disabled=true}
+el('add').onmousedown=e=>e.preventDefault()
+el('add').onclick=()=>{const s=getSelection(),v=s.toString();if(!v.trim()||!el('src').contains(s.anchorNode)||!el('src').contains(s.focusNode)||!text.includes(v))return msg('請先選取原文');evidence.push(v);el('quotes').textContent=evidence.join('\n');msg('')}
+el('clear').onclick=()=>{evidence=[];el('quotes').textContent=''}
+function activities(){
+ const a=val('acts').split('\n').filter(x=>x.trim()).map(line=>{let m=line.trim().match(/^([A-Za-z][A-Za-z0-9_]*)\s+(.+)$/);if(!m)throw Error('活動格式錯誤');return {id:m[1],label:m[2]}})
+ if(new Set(a.map(x=>x.id)).size!==a.length)throw Error('活動 ID 重複');return a
+}
+function draw(){let list=el('list');list.replaceChildren();items.forEach((r,i)=>{let p=document.createElement('pre'),b=document.createElement('button');p.textContent=JSON.stringify(r)+' ';b.textContent='移除';b.onclick=()=>{items.splice(i,1);draw()};p.append(b);list.append(p)})}
+el('save').onclick=()=>{try{
+ let t=val('tpl'),args=val('args').split(',').map(x=>x.trim()),a=activities()
+ if(!evidence.length)throw Error('缺證據')
+ if(sizes[t]<0){if(!val('reason'))throw Error('請填理由');items.push({status:t,reason:val('reason'),evidence})}
+ else{
+ if((sizes[t]?args.length!==sizes[t]:args.length<2)||args.some(i=>!a.some(x=>x.id===i)))throw Error('請核對參數數量與 ID')
+ let r={id:'C'+(++serial),template:t,args,condition:val('cond'),scope:val('scope'),evidence}
+ if(t==='ExactCount'){r.n=Number(val('num'));if(!Number.isInteger(r.n)||r.n<1)throw Error('請填正整數')}
+ items.push(r)}
+ draw();el('clear').click();msg('已加入')
+}catch(e){msg(e.message)}}
+el('download').onclick=()=>{try{
+ const data={activities:activities(),constraints:items.filter(x=>x.id),exceptions:items.filter(x=>x.status)}
+ if(!text||!items.length||items.some(x=>x.args?.some(id=>!data.activities.some(a=>a.id===id))))throw Error('請核對原文、清單與活動 ID')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='reference.json';a.click()
+}catch(e){msg(e.message)}}
+</script></html>
