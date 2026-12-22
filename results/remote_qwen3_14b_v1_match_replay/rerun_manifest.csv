@@ -1,0 +1,4 @@
+﻿job,stage,source,model,input_chars,input_sha256,complete,output_chars,seed,old_input_sha256
+663e4fe0141aa5cc,repair,P04/natural_1/G3/repair,qwen3:14b,3906,a9cb787bf07664f8277d2579a01023b89a6eafd95e9af6ecaca97f6433a65738,False,,107209982,
+65c7238c565c95e7,repair,P04/natural_2/G3/repair,qwen3:14b,3906,a9cb787bf07664f8277d2579a01023b89a6eafd95e9af6ecaca97f6433a65738,False,,106721848,
+5670101c58984ae6,repair,P04/natural_3/G3/repair,qwen3:14b,3906,a9cb787bf07664f8277d2579a01023b89a6eafd95e9af6ecaca97f6433a65738,False,,90636545,
