@@ -1,0 +1,1812 @@
+{
+  "remote_deepseek_r1_14b_v1/review/P01/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: trigger (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "trigger",
+          "merge": "merge_trigger"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "low",
+          "node": "trigger",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision"
+          ],
+          "missing": [
+            "approve"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "boundary",
+          "node": "trigger",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision"
+          ],
+          "missing": [
+            "approve"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "high",
+          "node": "trigger",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "approve"
+          ],
+          "missing": [
+            "decision"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_deepseek_r1_14b_v1/review/P01/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: action4 (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "action4",
+          "merge": "merge_action4"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "low",
+          "node": "action4",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision1"
+          ],
+          "missing": [
+            "action3"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "boundary",
+          "node": "action4",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision1"
+          ],
+          "missing": [
+            "action3"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "high",
+          "node": "action4",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "action3"
+          ],
+          "missing": [
+            "decision1"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_deepseek_r1_14b_v1/review/P01/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: trigger_payment (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "trigger_payment",
+          "merge": "merge_trigger_payment"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "low",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "continue_process"
+          ],
+          "missing": [
+            "approve_invoice"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "boundary",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "continue_process"
+          ],
+          "missing": [
+            "approve_invoice"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "high",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "approve_invoice"
+          ],
+          "missing": [
+            "continue_process"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_deepseek_r1_14b_v1/review/P03/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: enter_expenses (action)",
+        "degree: approve_no (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "enter_expenses",
+          "merge": "merge_enter_expenses"
+        },
+        {
+          "before": "approve_no",
+          "merge": "merge_approve_no"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first_approval",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "approve_no"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "one_rejection",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "approve_no"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "two_rejections",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "approve_no"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_deepseek_r1_14b_v1/review/P03/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: enter_expenses (action)",
+        "degree: request_disapproved (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "enter_expenses",
+          "merge": "merge_enter_expenses"
+        },
+        {
+          "before": "request_disapproved",
+          "merge": "merge_request_disapproved"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first_approval",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "request_disapproved"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "one_rejection",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "request_disapproved"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "two_rejections",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "request_disapproved"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_deepseek_r1_14b_v1/review/P03/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: enter_expenses (action)"
+      ],
+      "violations": [
+        {
+          "id": "P03-T03",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T07",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T10",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T11",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "first_approval"
+        },
+        {
+          "id": "P03-T15",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T19",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T22",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T23",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "one_rejection"
+        },
+        {
+          "id": "P03-T27",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T31",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T34",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "two_rejections"
+        },
+        {
+          "id": "P03-T35",
+          "status": "violated",
+          "witness": [
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "enter",
+            "sheet",
+            "pay"
+          ],
+          "scenario": "two_rejections"
+        }
+      ],
+      "tested_after_inserting_merges": [
+        {
+          "before": "enter_expenses",
+          "merge": "merge_enter_expenses"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first_approval",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision1",
+            "decision2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "one_rejection",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision1",
+            "decision2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "two_rejections",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision1",
+            "decision2"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_deepseek_r1_14b_v1/review/P06/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: action1 (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "action1",
+          "merge": "merge_action1"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first",
+          "node": "action1",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "abort",
+          "node": "action1",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_ok",
+          "node": "action1",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_abort",
+          "node": "action1",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "twice",
+          "node": "action1",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision2"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_deepseek_r1_14b_v1/review/P06/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: add_description_and_upload_image (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "add_description_and_upload_image",
+          "merge": "merge_add_description_and_upload_image"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first",
+          "node": "add_description_and_upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "retry_decision"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "abort",
+          "node": "add_description_and_upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "retry_decision"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_ok",
+          "node": "add_description_and_upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "retry_decision"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_abort",
+          "node": "add_description_and_upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "retry_decision"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "twice",
+          "node": "add_description_and_upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "retry_decision"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_deepseek_r1_14b_v1/review/P07/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: send_payment (action)"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "reships_0",
+          "node": "send_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision_shipment"
+          ],
+          "missing": [
+            "merge_shipment"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_1",
+          "node": "send_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "merge_shipment"
+          ],
+          "missing": [
+            "decision_shipment"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_2",
+          "node": "send_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "merge_shipment"
+          ],
+          "missing": [
+            "decision_shipment"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P01/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: trigger_payment (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "trigger_payment",
+          "merge": "merge_trigger_payment"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "low",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision_amount"
+          ],
+          "missing": [
+            "approve_invoice"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "boundary",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision_amount"
+          ],
+          "missing": [
+            "approve_invoice"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "high",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "approve_invoice"
+          ],
+          "missing": [
+            "decision_amount"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P01/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: trigger_payment (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "trigger_payment",
+          "merge": "merge_trigger_payment"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "low",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision_amount"
+          ],
+          "missing": [
+            "approve_invoice"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "boundary",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision_amount"
+          ],
+          "missing": [
+            "approve_invoice"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "high",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "approve_invoice"
+          ],
+          "missing": [
+            "decision_amount"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P01/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: trigger_payment (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "trigger_payment",
+          "merge": "merge_trigger_payment"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "low",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision_amount"
+          ],
+          "missing": [
+            "approve_invoice"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "boundary",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "decision_amount"
+          ],
+          "missing": [
+            "approve_invoice"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "high",
+          "node": "trigger_payment",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "approve_invoice"
+          ],
+          "missing": [
+            "decision_amount"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P03/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: enter_expenses (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "enter_expenses",
+          "merge": "merge_enter_expenses"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first_approval",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision_approved",
+            "decision_approved_2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "one_rejection",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision_approved",
+            "decision_approved_2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "two_rejections",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision_approved",
+            "decision_approved_2"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P03/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: enter_expenses (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "enter_expenses",
+          "merge": "merge_enter_expenses"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first_approval",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision_approved",
+            "decision_approved_2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "one_rejection",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision_approved",
+            "decision_approved_2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "two_rejections",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision_approved",
+            "decision_approved_2"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P03/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: enter_expenses (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "enter_expenses",
+          "merge": "merge_enter_expenses"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first_approval",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision_approved",
+            "decision_approved_2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "one_rejection",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision_approved",
+            "decision_approved_2"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "two_rejections",
+          "node": "enter_expenses",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "start"
+          ],
+          "missing": [
+            "decision_approved",
+            "decision_approved_2"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P05/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: receive_application (action)",
+        "degree: fork (fork)"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [
+        "degree: fork (fork)"
+      ],
+      "violations": []
+    }
+  },
+  "remote_gemma3_12b_v1/review/P05/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: receive_application (action)",
+        "degree: fork (fork)"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [
+        "degree: fork (fork)"
+      ],
+      "violations": []
+    }
+  },
+  "remote_gemma3_12b_v1/review/P05/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: receive_application (action)",
+        "degree: fork (fork)"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [
+        "degree: fork (fork)"
+      ],
+      "violations": []
+    }
+  },
+  "remote_gemma3_12b_v1/review/P06/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: upload_image (action)",
+        "guard_on_unsupported_node: check_upload"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_ok",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "twice",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P06/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: upload_image (action)",
+        "degree: check_upload_status (action)",
+        "guard_on_unsupported_node: check_upload_status"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_ok",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "twice",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P06/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: upload_image (action)",
+        "degree: check_upload_status (action)",
+        "guard_on_unsupported_node: check_upload_status"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_ok",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "twice",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P07/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: ship_material (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "ship_material",
+          "merge": "merge_ship_material"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "reships_0",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "communicate_problems"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_1",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "communicate_problems"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_2",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "communicate_problems"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P07/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: ship_material (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "ship_material",
+          "merge": "merge_ship_material"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "reships_0",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "communicate_problems"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_1",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "communicate_problems"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_2",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "communicate_problems"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_gemma3_12b_v1/review/P07/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: ship_material (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "ship_material",
+          "merge": "merge_ship_material"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "reships_0",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "communicate_problems"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_1",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "communicate_problems"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_2",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "communicate_problems"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_qwen3_14b_v1/review/P03/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: enter_expenses (action)",
+        "degree: review_request (decision)",
+        "degree: join_after_approval (join)"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [
+        "degree: review_request (decision)"
+      ],
+      "violations": []
+    }
+  },
+  "remote_qwen3_14b_v1/review/P03/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: enter_expenses (action)",
+        "degree: fork_after_approval (fork)",
+        "degree: join_after_payment (join)",
+        "unreachable: fork_after_approval",
+        "no_path_to_final: fork_after_approval"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [
+        "degree: fork_after_approval (fork)"
+      ],
+      "violations": []
+    }
+  },
+  "remote_qwen3_14b_v1/review/P03/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: enter_expenses (action)",
+        "degree: approve_disapprove (decision)",
+        "degree: join_after_payment_check (join)"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [
+        "degree: approve_disapprove (decision)"
+      ],
+      "violations": []
+    }
+  },
+  "remote_qwen3_14b_v1/review/P06/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: upload_image (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "upload_image",
+          "merge": "merge_upload_image"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_ok",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "twice",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_qwen3_14b_v1/review/P06/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: upload_image (action)"
+      ],
+      "violations": [],
+      "tested_after_inserting_merges": [
+        {
+          "before": "upload_image",
+          "merge": "merge_upload_image"
+        }
+      ]
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "first",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_ok",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "retry_abort",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "twice",
+          "node": "upload_image",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "add_description"
+          ],
+          "missing": [
+            "retry_upload"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_qwen3_14b_v1/review/P06/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: upload_image (action)",
+        "degree: check_upload_success (decision)",
+        "degree: join_retry (join)"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [
+        "degree: check_upload_success (decision)"
+      ],
+      "violations": []
+    }
+  },
+  "remote_qwen3_14b_v1/review/P07/natural_1/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: check_shipment (decision)",
+        "guard_on_unsupported_node: fork_check"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "reships_0",
+          "node": "join_check",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "check_shipment"
+          ],
+          "missing": [
+            "communicate_problem"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_1",
+          "node": "check_shipment",
+          "reason": "no_enabled_exit"
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_1",
+          "node": "check_shipment",
+          "reason": "no_enabled_exit"
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_2",
+          "node": "check_shipment",
+          "reason": "no_enabled_exit"
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_2",
+          "node": "check_shipment",
+          "reason": "no_enabled_exit"
+        }
+      ]
+    }
+  },
+  "remote_qwen3_14b_v1/review/P07/natural_2/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: ship_material (action)",
+        "degree: communicate_problem (action)",
+        "guard_on_unsupported_node: fork",
+        "degree: join (join)"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [],
+      "violations": [
+        {
+          "kind": "blocked",
+          "scenario": "reships_0",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "join"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_1",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "join"
+          ]
+        },
+        {
+          "kind": "blocked",
+          "scenario": "reships_2",
+          "node": "ship_material",
+          "reason": "waiting_for_all_inputs",
+          "arrived": [
+            "submit_po"
+          ],
+          "missing": [
+            "join"
+          ]
+        }
+      ]
+    }
+  },
+  "remote_qwen3_14b_v1/review/P07/natural_3/G3/decision.json": {
+    "original": {
+      "format_errors": [
+        "degree: check_shipment (decision)",
+        "degree: send_payment (action)",
+        "degree: join (join)"
+      ],
+      "violations": []
+    },
+    "updated": {
+      "format_errors": [
+        "degree: check_shipment (decision)"
+      ],
+      "violations": []
+    }
+  }
+}

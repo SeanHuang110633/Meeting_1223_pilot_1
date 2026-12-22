@@ -1,0 +1,12 @@
+{
+  "results/validator_v2_pilot/adjudication.md": "fb335b952da7dc662b75cafa469f228191114303dd1fcb2b0eeb91a3676e63c6",
+  "results/validator_v2_pilot/candidates.csv": "953ba10d8013f8a437a6c4ffe644a435ba1257fe0d538a6fa01ab07f91caf032",
+  "results/validator_v2_pilot/controls.csv": "6f81a355703e0155ab21a21a03927115ef69cbdb773ef578fe248be18615cd01",
+  "results/validator_v2_pilot/decisions.csv": "537575e474124d5e41a1f26806c60012de65d67d016ad39324ed842b1478a090",
+  "results/validator_v2_pilot/evidence.json": "65b9ebad0fa86afed16a8f859fc4ecdbff2e5248edcb43bef688a9ba23fb6b24",
+  "results/validator_v2_pilot/matches.json": "c701e714139beab57a35a9be427a92c87240fac8670a59a2135f4bf79bb2a4b2",
+  "results/validator_v2_pilot/old_decisions.json": "ca389b57b671a9a8d4d80f511761494b044e4596b4cd15dbfddd78c2fe329ddb",
+  "results/validator_v2_pilot/report.md": "8fea6725501cd341a79eb45784c6708d4f89c8f80b0f60a4b50034e439514083",
+  "results/validator_v2_pilot/rerun.csv": "2c75a5b08dac2d6ca0cc7ca825d2f9ca3f7d92bbf8e9df10381f5bb1db3965b6",
+  "results/validator_v2_pilot/scores.csv": "f7c3f90cffdf341790ac14fa9d8c2b6659eccfdedab6e2f22bfe2f3f6e320567"
+}
