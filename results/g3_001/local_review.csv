@@ -1,0 +1,34 @@
+﻿model,case,start,G1,old_G3,updated_G3,layer,review,same_G1,same_old_G3,reason
+deepseek,P01,natural_1,failed,invalid,failed,requirements,pass,no,n/a,沿用 P01 合併審查裁決，已在付款前新增 merge，三種金額均通過
+deepseek,P01,natural_2,failed,invalid,invalid,data,invalid,n/a,n/a,公開圖為 null，無可讀圖
+deepseek,P01,natural_3,failed,invalid,invalid,data,invalid,n/a,n/a,公開圖為 null，無可讀圖，輸出截斷
+deepseek,P03,natural_1,failed,invalid,invalid,data,invalid,n/a,n/a,公開圖為 null，無可讀圖
+deepseek,P03,natural_2,failed,failed,invalid,data,invalid,n/a,n/a,公開圖為 null，無可讀圖，輸出截斷
+deepseek,P03,natural_3,failed,invalid,failed,behavior,failed,yes,n/a,"first_approval 情境的 enter_expenses 等待 decision1, decision2"
+deepseek,P06,natural_1,failed,failed,invalid,data,invalid,n/a,n/a,公開圖為 null，無可讀圖
+deepseek,P06,natural_2,failed,failed,invalid,data,invalid,n/a,n/a,公開圖為 null，無可讀圖
+deepseek,P07,natural_1,failed,invalid,invalid,data,invalid,n/a,n/a,公開圖為 null，無可讀圖
+gemma3,P01,natural_1,failed,failed,failed,behavior,failed,yes,yes,low 情境的 trigger_payment 等待 approve_invoice
+gemma3,P01,natural_2,failed,failed,failed,behavior,failed,yes,yes,low 情境的 trigger_payment 等待 approve_invoice
+gemma3,P01,natural_3,failed,failed,failed,behavior,failed,no,no,low 情境的 trigger_payment 等待 approve_invoice
+gemma3,P03,natural_1,failed,failed,failed,behavior,failed,yes,yes,"first_approval 情境的 enter_expenses 等待 decision_approved, decision_approved_2"
+gemma3,P03,natural_2,failed,failed,failed,behavior,failed,yes,yes,"first_approval 情境的 enter_expenses 等待 decision_approved, decision_approved_2"
+gemma3,P03,natural_3,failed,failed,failed,behavior,failed,yes,yes,"first_approval 情境的 enter_expenses 等待 decision_approved, decision_approved_2"
+gemma3,P05,natural_1,invalid,invalid,invalid,structure,invalid,yes,yes,fork (fork) 2 入 1 出
+gemma3,P05,natural_2,invalid,invalid,invalid,structure,invalid,yes,yes,fork (fork) 2 入 1 出
+gemma3,P05,natural_3,invalid,invalid,invalid,structure,invalid,yes,yes,fork (fork) 2 入 1 出
+gemma3,P06,natural_1,failed,failed,failed,behavior,failed,yes,no,first 情境的 upload_image 等待 retry_upload
+gemma3,P06,natural_2,failed,failed,failed,behavior,failed,yes,yes,first 情境的 upload_image 等待 retry_upload
+gemma3,P06,natural_3,failed,failed,failed,behavior,failed,yes,yes,first 情境的 upload_image 等待 retry_upload
+gemma3,P07,natural_1,failed,failed,failed,behavior,failed,yes,yes,reships_0 情境的 ship_material 等待 communicate_problems
+gemma3,P07,natural_2,failed,failed,failed,behavior,failed,yes,yes,reships_0 情境的 ship_material 等待 communicate_problems
+gemma3,P07,natural_3,failed,failed,failed,behavior,failed,yes,yes,reships_0 情境的 ship_material 等待 communicate_problems
+qwen3,P03,natural_1,invalid,invalid,invalid,structure,invalid,yes,yes,review_request (decision) 2 入 2 出
+qwen3,P03,natural_2,invalid,failed,failed,behavior,failed,no,yes,first_approval 情境的 enter_expenses 等待 merge_after_rework
+qwen3,P03,natural_3,invalid,failed,invalid,structure,invalid,yes,no,approve_disapprove (decision) 2 入 2 出
+qwen3,P06,natural_1,failed,pending,failed,behavior,failed,yes,no,first 情境的 upload_image 等待 retry_upload
+qwen3,P06,natural_2,failed,failed,failed,behavior,failed,yes,yes,first 情境的 upload_image 等待 retry_upload
+qwen3,P06,natural_3,invalid,invalid,invalid,structure,invalid,yes,yes,check_upload_success (decision) 2 入 2 出
+qwen3,P07,natural_1,failed,invalid,failed,behavior,failed,no,no,reships_0 情境的 join_check 等待 communicate_problem
+qwen3,P07,natural_2,failed,failed,pending,unresolved,failed,no,no,create_pr_1 → create_pr_2 連續請購兩次，違反 P07-R1
+qwen3,P07,natural_3,invalid,invalid,invalid,structure,invalid,no,no,check_shipment (decision) 2 入 2 出
